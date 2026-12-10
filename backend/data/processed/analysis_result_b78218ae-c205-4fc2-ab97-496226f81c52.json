@@ -1,0 +1,26 @@
+{
+  "run_id": "b78218ae-c205-4fc2-ab97-496226f81c52",
+  "started_at": "2026-12-08T09:20:04.476398+00:00",
+  "approval_status": "PENDING_PRODUCT_OWNER_REVIEW",
+  "jira_write_enabled": false,
+  "jira_write_performed": false,
+  "source_document": {
+    "filename": "ClaimFlow_Changed_Business_Requirements.docx",
+    "file_type": ".docx",
+    "sha256": "8fcec6d9f1039baee683343ed8fb159c0cf4cad5f721109d8b08df109e01a5ff"
+  },
+  "completed_at": "2026-12-08T09:20:04.564617+00:00",
+  "status": "ANALYSIS_FAILED",
+  "failed_stage": "jira_fetch",
+  "error_type": "ValueError",
+  "error": "Missing environment variables: JIRA_BASE_URL, JIRA_EMAIL, JIRA_API_TOKEN, JIRA_PROJECT_KEY",
+  "validation": {
+    "is_valid": false,
+    "status": "ANALYSIS_FAILED",
+    "errors": [
+      "jira_fetch: Missing environment variables: JIRA_BASE_URL, JIRA_EMAIL, JIRA_API_TOKEN, JIRA_PROJECT_KEY"
+    ],
+    "warnings": [],
+    "review_items": []
+  }
+}

@@ -1,341 +1,129 @@
+"""Story proposals for Product Owner review. Nothing is written to Jira.
 
-import json
-import re
+* Existing stories are never overwritten: every proposal is an append-only patch (a clearly separated,
+  headed section) plus the verbatim acceptance criteria of the change request.
+* Every affected story either gets a proposal or an explicit blocker (blocked_proposals).
+* Dependency-only and unchanged stories get no functional update.
+* Candidate stories whose boundary is unresolved are reported under deferred_candidates, not created.
+"""
+from constants import (ACCEPTANCE_CRITERION, ASSUMPTION, DEP_UNCHANGED, DIRECT, FUNCTIONAL_CLASSIFICATIONS,
+                       INDIRECT, OPEN_QUESTION, REVIEW_REQUIRED, REVIEW_STATUS, UNCERTAIN)
+from text_utils import normalize_text
 
-from llm_service import generate_response
+
+def get_requirement_category(requirement: dict) -> str:
+    return str(requirement.get("category") or "").strip().upper()
 
 
-def generate_story_proposals(
-    requirements: list[dict],
-    jira_issues: list[dict],
-    change_analysis: dict,
-    missing_stories: list[dict]
-) -> dict:
+def get_confirmed_requirements(requirements: list) -> list:
+    return [r for r in requirements if r.get("origin") not in (ASSUMPTION, OPEN_QUESTION, "STORY_REFERENCE")]
 
-    """
-    Generate proposed updates to existing Jira issues
-    and candidate new stories.
 
-    This function does not modify Jira.
-    All proposals require Product Owner review.
-    """
+def _dependency_implications(issue_key, dependency_changes):
+    out = []
+    for record in dependency_changes or []:
+        if record.get("change_type") == DEP_UNCHANGED:
+            continue
+        if issue_key in (record.get("dependent"), record.get("prerequisite")):
+            role = "DEPENDENT" if record.get("dependent") == issue_key else "PREREQUISITE"
+            out.append({"name": record["name"], "change_type": record["change_type"], "role_of_story": role,
+                        "condition": record.get("condition"), "requirement_ids": record.get("related_requirements", [])})
+    return out
 
-    # ---------------------------------------------------------
-    # 1. Validate input
-    # ---------------------------------------------------------
 
+def _addendum(issue, impact, criteria_by_cr, statements):
+    lines = [f"--- PROPOSED CHANGE (pending Product Owner review; not applied) ---"]
+    for cr_id, statement in statements.items():
+        lines.append(f"{cr_id}: {statement['source_text']}")
+        for criterion in criteria_by_cr.get(cr_id, []):
+            lines.append(f"  - {criterion['text']}")
+    return "\n".join(lines)
+
+
+def generate_story_proposals(requirements: list, jira_issues: list, change_analysis: dict, missing_stories: list,
+                             dependency_changes: list = None) -> dict:
     if not isinstance(requirements, list) or not requirements:
         raise ValueError("Requirements must be a non-empty list.")
-
-    if not isinstance(jira_issues, list):
-        raise ValueError("Jira issues must be a list.")
-
     if not isinstance(change_analysis, dict):
         raise ValueError("Change analysis must be a dictionary.")
-
     if not isinstance(missing_stories, list):
         raise ValueError("Missing stories must be a list.")
-
-    valid_issue_map = {
-        issue.get("issue_key"): issue
-        for issue in jira_issues
-        if issue.get("issue_key")
-    }
-
-    valid_issue_keys = set(valid_issue_map.keys())
-
-    valid_requirement_ids = {
-        requirement.get("requirement_id")
-        for requirement in requirements
-        if requirement.get("requirement_id")
-    }
-
-    candidate_titles = {
-        story.get("title")
-        for story in missing_stories
-        if story.get("title")
-    }
-
-    # ---------------------------------------------------------
-    # 2. Identify affected Jira issues
-    # ---------------------------------------------------------
-
-    direct_impacts = change_analysis.get("direct_impacts", [])
-    indirect_impacts = change_analysis.get("indirect_impacts", [])
-
-    def extract_issue_keys(impacts):
-
-        keys = set()
-
-        for item in impacts:
-
-            if isinstance(item, str):
-                keys.add(item)
-
-            elif isinstance(item, dict):
-                issue_key = item.get("issue_key")
-
-                if issue_key:
-                    keys.add(issue_key)
-
-        return keys
-
-    direct_issue_keys = extract_issue_keys(direct_impacts)
-    indirect_issue_keys = extract_issue_keys(indirect_impacts)
-
-    affected_issue_keys = direct_issue_keys | indirect_issue_keys
-
-    unknown_affected_keys = affected_issue_keys - valid_issue_keys
-
-    if unknown_affected_keys:
-        raise ValueError(
-            f"Impact analysis contains unknown Jira issues: "
-            f"{unknown_affected_keys}"
-        )
-
-    # ---------------------------------------------------------
-    # 3. Prepare prompt
-    # ---------------------------------------------------------
-
-    prompt = f"""
-You are an experienced Product Owner and Agile Business Analyst.
-
-Generate proposed Jira changes based on the updated requirements
-and the impact analysis.
-
-UPDATED REQUIREMENTS:
-{json.dumps(requirements, indent=2)}
-
-ALL EXISTING JIRA ISSUES:
-{json.dumps(jira_issues, indent=2)}
-
-IMPACT ANALYSIS:
-{json.dumps(change_analysis, indent=2)}
-
-CANDIDATE MISSING STORIES:
-{json.dumps(missing_stories, indent=2)}
-
-YOUR TASKS:
-
-A. EXISTING JIRA ISSUE UPDATES
-
-Review the directly and indirectly affected issues.
-
-For each affected issue:
-
-1. Check whether an actual change to its summary or description
-   is necessary.
-
-2. Do not propose an update merely because an issue was classified
-   as affected.
-
-3. Preserve existing functionality, business rules and acceptance
-   criteria that are not affected by the change.
-
-4. Do not remove existing information simply to make the
-   description shorter.
-
-5. Incorporate the changed requirements without contradicting
-   existing valid requirements.
-
-6. Keep the existing issue's purpose and issue type intact.
-   Do not convert an Epic into a Story or vice versa.
-
-7. Do not propose technical implementation details that are
-   unsupported by the supplied information.
-
-8. Explain precisely what changed and why.
-
-B. NEW JIRA STORIES
-
-Use the supplied candidate missing stories.
-
-For each candidate:
-
-1. Generate a clear, actionable user story.
-2. Include relevant acceptance criteria in the proposed description.
-3. Preserve the candidate's intended functionality.
-4. Do not duplicate existing Jira functionality.
-5. Do not invent additional functionality.
-6. Link the proposal to its exact source candidate title.
-
-C. GENERAL RULES
-
-- Use only existing Jira issue keys supplied in the input.
-- Use only requirement IDs supplied in the input.
-- Never invent Jira issue keys.
-- Do not propose updates for unaffected issues.
-- Do not create new stories unrelated to the supplied candidates.
-- Do not create duplicate proposals.
-- Do not automatically approve any proposal.
-- Do not assume that a dependency automatically needs a new story.
-- If no changes are justified, return empty lists.
-
-RETURN ONLY VALID JSON:
-
-{{
-    "updated_stories": [
-        {{
-            "issue_key": "Existing Jira issue key",
-            "proposed_summary": "Updated summary",
-            "proposed_description": "Complete proposed description preserving unaffected content",
-            "reason": "Why this update is necessary",
-            "related_requirements": ["REQ-001"],
-            "review_status": "REQUIRES_PRODUCT_OWNER_REVIEW"
-        }}
-    ],
-    "new_stories": [
-        {{
-            "source_candidate_title": "Exact title from candidate missing stories",
-            "proposed_summary": "New story summary",
-            "proposed_description": "User story with acceptance criteria",
-            "reason": "Why this story is needed",
-            "related_requirements": ["REQ-001"],
-            "review_status": "REQUIRES_PRODUCT_OWNER_REVIEW"
-        }}
-    ]
-}}
-"""
-
-    # ---------------------------------------------------------
-    # 4. Generate proposals using the local AI model
-    # ---------------------------------------------------------
-
-    response_text = generate_response(prompt)
-
-    cleaned_response = re.sub(
-        r"^```(?:json)?\s*|\s*```$",
-        "",
-        response_text.strip(),
-        flags=re.IGNORECASE
-    )
-
-    # ---------------------------------------------------------
-    # 5. Parse AI response
-    # ---------------------------------------------------------
-
-    try:
-        result = json.loads(cleaned_response)
-
-    except json.JSONDecodeError as error:
-        raise ValueError(
-            "The AI returned invalid JSON for story generation."
-        ) from error
-
-    if not isinstance(result, dict):
-        raise ValueError("Unexpected AI response format.")
-
-    updated_stories = result.get("updated_stories")
-    new_stories = result.get("new_stories")
-
-    if not isinstance(updated_stories, list):
-        raise ValueError("Invalid updated_stories list.")
-
-    if not isinstance(new_stories, list):
-        raise ValueError("Invalid new_stories list.")
-
-    # ---------------------------------------------------------
-    # 6. Validate existing issue update proposals
-    # ---------------------------------------------------------
-
-    seen_updated_keys = set()
-
-    for story in updated_stories:
-
-        if not isinstance(story, dict):
-            raise ValueError("Invalid existing story proposal.")
-
-        issue_key = story.get("issue_key")
-
-        if issue_key not in valid_issue_keys:
-            raise ValueError("AI returned an unknown Jira issue.")
-
-        if issue_key not in affected_issue_keys:
-            raise ValueError(
-                f"AI proposed updating unaffected issue: {issue_key}"
-            )
-
-        if issue_key in seen_updated_keys:
-            raise ValueError(
-                f"Duplicate update proposal for {issue_key}."
-            )
-
-        seen_updated_keys.add(issue_key)
-
-        for field in ["proposed_summary", "proposed_description", "reason"]:
-
-            if not isinstance(story.get(field), str) or not story[field].strip():
-                raise ValueError(
-                    f"Updated story has an invalid '{field}' field."
-                )
-
-        related_requirements = story.get("related_requirements")
-
-        if not isinstance(related_requirements, list):
-            raise ValueError("Invalid related_requirements format.")
-
-        if not set(related_requirements).issubset(valid_requirement_ids):
-            raise ValueError(
-                "Updated story references an unknown requirement."
-            )
-
-        if story.get("review_status") != "REQUIRES_PRODUCT_OWNER_REVIEW":
-           raise ValueError(
-           f"Invalid existing story review status for "
-           f"{story.get('issue_key')}. "
-           f"Received: {story.get('review_status')!r}"
-        )
-        
-    # ---------------------------------------------------------
-    # 7. Validate new story proposals
-    # ---------------------------------------------------------
-
-    seen_candidate_titles = set()
-
-    for story in new_stories:
-
-        if not isinstance(story, dict):
-            raise ValueError("Invalid new story proposal.")
-
-        source_title = story.get("source_candidate_title")
-
-        if source_title not in candidate_titles:
-            raise ValueError(
-                "New story does not reference a valid missing story candidate."
-            )
-
-        if source_title in seen_candidate_titles:
-            raise ValueError(
-                "Duplicate proposal for the same missing story candidate."
-            )
-
-        seen_candidate_titles.add(source_title)
-
-        for field in ["proposed_summary", "proposed_description", "reason"]:
-
-            if not isinstance(story.get(field), str) or not story[field].strip():
-                raise ValueError(
-                    f"New story has an invalid '{field}' field."
-                )
-
-        related_requirements = story.get("related_requirements")
-
-        if not isinstance(related_requirements, list):
-            raise ValueError("Invalid related_requirements format.")
-
-        if not set(related_requirements).issubset(valid_requirement_ids):
-            raise ValueError(
-                "New story references an unknown requirement."
-            )
-
-        if story.get("review_status") != "REQUIRES_PRODUCT_OWNER_REVIEW":
-            raise ValueError("Invalid new story review status.")
-
-    # ---------------------------------------------------------
-    # 8. Return validated proposals
-    # ---------------------------------------------------------
-
-    return {
-        "updated_stories": updated_stories,
-        "new_stories": new_stories
-    }
+    issues = {i["issue_key"]: i for i in jira_issues if i.get("issue_key")}
+    by_id = {r["requirement_id"]: r for r in requirements}
+    statements = {r["parent_change_request"]: r for r in requirements if r.get("origin") == "CHANGE_REQUEST"}
+
+    updated, blocked = [], []
+    for impact in change_analysis.get("impacts", []):
+        key, cls = impact["issue_key"], impact["classification"]
+        if key not in issues:
+            raise ValueError(f"Impact analysis contains unknown Jira issue: {key}")
+        functional = [a for a in impact.get("assessments", []) if a["classification"] in FUNCTIONAL_CLASSIFICATIONS]
+        review = [a for a in impact.get("assessments", []) if a["classification"] in (REVIEW_REQUIRED, UNCERTAIN)]
+        cr_ids = sorted({a["change_request_id"] for a in functional})
+        unresolved = [r for r in requirements if r.get("origin") in (OPEN_QUESTION, ASSUMPTION) and (
+            r.get("parent_change_request") in (cr_ids or [a["change_request_id"] for a in review])
+            or set(r.get("related_change_requests") or []) & set(cr_ids or [a["change_request_id"] for a in review])
+            or r["requirement_id"] in impact.get("blocking_open_questions", []))]
+        unresolved_out = [{"requirement_id": r["requirement_id"], "origin": r["origin"], "text": r["source_text"]}
+                          for r in unresolved]
+
+        if cls in FUNCTIONAL_CLASSIFICATIONS:
+            criteria_by_cr = {}
+            for cr in cr_ids:
+                stmt = statements[cr]
+                criteria_by_cr[cr] = [{"requirement_id": c["requirement_id"], "text": c["source_text"]}
+                                      for c in requirements if c.get("parent_requirement_id") == stmt["requirement_id"]
+                                      and c.get("origin") == ACCEPTANCE_CRITERION]
+            addendum = _addendum(issues[key], impact, criteria_by_cr, {cr: statements[cr] for cr in cr_ids})
+            existing = issues[key].get("description", "") or ""
+            direct_stories_for_cr = {cr: [i["issue_key"] for i in change_analysis["impacts"]
+                                          if cr in i.get("parent_change_requests", [])
+                                          and i["classification"] in FUNCTIONAL_CLASSIFICATIONS] for cr in cr_ids}
+            updated.append({
+                "issue_key": key, "existing_summary": issues[key].get("summary", ""),
+                "proposed_summary": issues[key].get("summary", ""), "summary_change": None,
+                "description_patch": {"operation": "APPEND_SECTION", "existing_description_preserved": True,
+                                      "section_text": addendum, "applied": False},
+                "proposed_description": (existing + "\n\n" + addendum).strip(),
+                "reason": impact["reason"], "classification": cls,
+                "related_requirements": sorted(set(impact["related_requirements"]) | {
+                    c["requirement_id"] for cr in cr_ids for c in criteria_by_cr[cr]}),
+                "parent_change_requests": cr_ids,
+                "acceptance_criteria": [c for cr in cr_ids for c in criteria_by_cr[cr]],
+                "acceptance_criteria_note": ("Criteria are copied verbatim from the change request; "
+                                             "applicability to each affected story needs confirmation."
+                                             if any(len(v) > 1 for v in direct_stories_for_cr.values()) else None),
+                "dependency_implications": _dependency_implications(key, dependency_changes),
+                "evidence": [a["requirement_evidence"] for a in functional],
+                "rationale": [a["explanation"] for a in functional],
+                "assumptions": [u for u in unresolved_out if u["origin"] == ASSUMPTION],
+                "unresolved_questions": [u for u in unresolved_out if u["origin"] == OPEN_QUESTION],
+                "needs_clarification_before_implementation": bool(unresolved_out),
+                "review_status": REVIEW_STATUS, "status": "PROPOSED_FOR_REVIEW", "jira_write_performed": False,
+            })
+        elif cls in (REVIEW_REQUIRED, UNCERTAIN):
+            blocked.append({
+                "issue_key": key, "classification": cls, "status": "BLOCKED_PENDING_CLARIFICATION",
+                "blocker": impact["reason"] or "Impact could not be established.",
+                "blocking_open_questions": impact.get("blocking_open_questions", []),
+                "unresolved_questions": [u for u in unresolved_out if u["origin"] == OPEN_QUESTION],
+                "related_requirements": impact["related_requirements"],
+                "review_status": REVIEW_STATUS,
+            })
+
+    new_stories, deferred = [], []
+    for candidate in missing_stories:
+        entry = {"candidate_id": candidate["candidate_id"], "status": candidate["status"],
+                 "proposed_summary": candidate["title"], "proposed_description": candidate["description"],
+                 "acceptance_criteria": candidate["acceptance_criteria"],
+                 "related_requirements": candidate["related_requirements"],
+                 "parent_change_requests": candidate["parent_change_requests"],
+                 "related_dependencies": candidate["related_dependencies"],
+                 "reason": candidate["reason"], "blocking_open_questions": candidate["blocking_open_questions"],
+                 "review_status": REVIEW_STATUS, "jira_write_performed": False}
+        (new_stories if candidate["creates_new_story"] else deferred).append(entry)
+
+    return {"updated_stories": updated, "new_stories": new_stories, "blocked_proposals": blocked,
+            "deferred_candidates": deferred,
+            "summary": {"updates": len(updated), "blocked": len(blocked), "new_stories": len(new_stories),
+                        "deferred_candidates": len(deferred)}}

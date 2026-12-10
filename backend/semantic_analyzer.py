@@ -1,463 +1,423 @@
+"""Semantic impact analysis: which existing stories must change because of which change request?
 
+Design
+------
+* Every (existing story x change request) pair is assessed separately. A 7B local
+  model is far more reliable on one focused comparison than on a whole project.
+* The LLM is an analytical assistant, not the source of truth. Its answer is
+  reconciled with deterministic evidence:
+    - the document's own dependency statements (who is the dependent story of a
+      changed dependency, who is merely a prerequisite),
+    - verbatim quote verification against the requirement and the Jira text,
+    - open questions that put a story boundary in doubt.
+* A clearly relevant story can therefore never silently end up as "unaffected".
+* Uncertainty is kept (UNCERTAIN / REVIEW_REQUIRED) instead of being collapsed
+  into "not affected".
+
+analyze_semantic_relevance() returns a flat list of assessments (one per story and
+change request); change_detector.detect_changes() aggregates them per story.
+"""
 import json
-import re
 
-from llm_service import generate_response
+import llm_service
+from constants import (ACCEPTANCE_CRITERION, ASSUMPTION, CHANGE_REQUEST, CLASSIFICATIONS, DEPENDENCY_CONSTRAINT,
+                       DEPENDENCY_ONLY, DIRECT, FUNCTIONAL_CLASSIFICATIONS, INDIRECT, NO_CHANGE, OPEN_QUESTION,
+                       REVIEW_REQUIRED, REVIEW_STATUS, UNCERTAIN)
+from dependency_statements import extract_dependency_statements, structural_roles
+from json_utils import parse_json_object
+from llm_service import LLMUnavailableError
+from story_alias_resolver import build_alias_map, find_boundary_questions
+from text_utils import best_sentences, containment, quote_in_text, tokenize
 
+BATCH_SIZE = 1  # retained for backward compatibility; each story/change-request pair is assessed alone
+MAX_ATTEMPTS = 2
 
-# Number of Jira issues analysed in each Ollama request.
-BATCH_SIZE = 2
-
-
-def _parse_json_response(response_text: str) -> dict:
-    """Parse and validate the basic JSON response structure."""
-
-    if not isinstance(response_text, str) or not response_text.strip():
-        raise ValueError("The AI returned an empty response.")
-
-    cleaned = re.sub(
-        r"^```(?:json)?\s*|\s*```$",
-        "",
-        response_text.strip(),
-        flags=re.IGNORECASE
-    )
-
-    try:
-        result = json.loads(cleaned)
-    except json.JSONDecodeError as error:
-        raise ValueError("The AI returned invalid JSON.") from error
-
-    if not isinstance(result, dict):
-        raise ValueError("AI response must be a JSON object.")
-
-    if not isinstance(result.get("results"), list):
-        raise ValueError("AI response does not contain a results list.")
-
-    return result
+LEGACY_NAMES = {"DIRECT": DIRECT, "INDIRECT": INDIRECT, "NOT_AFFECTED": NO_CHANGE, "NO_CHANGE": NO_CHANGE,
+                "FUNCTIONAL_CHANGE": DIRECT, "NO_FUNCTIONAL_IMPACT": NO_CHANGE}
 
 
-def _analyse_batch(
-    requirements: list[dict],
-    jira_issues: list[dict],
-    all_jira_issues: list[dict],
-    batch_number: int
-) -> list[dict]:
-    """Analyse one batch of Jira issues."""
+def _is_epic(issue: dict) -> bool:
+    return str(issue.get("issue_type", "")).strip().lower() == "epic"
 
-    target_issue_keys = {
-        issue["issue_key"] for issue in jira_issues
-    }
 
-    valid_requirement_ids = {
-        requirement["requirement_id"]
-        for requirement in requirements
-    }
+# ---------------------------------------------------------------------------
+# Context assembly
+# ---------------------------------------------------------------------------
 
-    prompt = f"""
-You are an expert software requirements change impact analyst.
+def build_change_request_contexts(requirements: list) -> list:
+    """One context per change request: statement, child acceptance criteria, dependency constraints."""
+    contexts = []
+    for statement in (r for r in requirements if r.get("origin") == CHANGE_REQUEST):
+        cr_id = statement.get("parent_change_request") or statement["requirement_id"]
+        children = [r for r in requirements if r.get("parent_requirement_id") == statement["requirement_id"]
+                    and r.get("origin") == ACCEPTANCE_CRITERION]
+        dependency = [r for r in requirements if r.get("origin") == DEPENDENCY_CONSTRAINT
+                      and r.get("parent_change_request") == cr_id]
+        unresolved = [r for r in requirements if r.get("origin") in (OPEN_QUESTION, ASSUMPTION)
+                      and (r.get("parent_change_request") == cr_id or cr_id in (r.get("related_change_requests") or []))]
+        text = "\n".join([statement.get("change_from_current_behaviour", ""), statement["source_text"]]
+                         + [c["source_text"] for c in children] + [d["source_text"] for d in dependency])
+        contexts.append({"change_request_id": cr_id, "title": statement.get("change_request_title", ""),
+                         "statement": statement, "acceptance_criteria": children,
+                         "dependency_constraints": dependency, "unresolved": unresolved,
+                         "behaviour_text": "\n".join([statement["source_text"]] + [c["source_text"] for c in children]),
+                         "evidence_text": text})
+    return contexts
 
-Your task is to determine whether each TARGET JIRA ISSUE actually
-requires modification because of the CONFIRMED REQUIREMENTS.
 
-CONFIRMED REQUIREMENTS:
-{json.dumps(requirements, indent=2)}
+def _story_text(issue: dict) -> str:
+    return f"{issue.get('summary', '')}\n{issue.get('description', '')}".strip()
 
-ALL JIRA ISSUES (context only):
-{json.dumps(all_jira_issues, indent=2)}
 
-TARGET JIRA ISSUES:
-{json.dumps(jira_issues, indent=2)}
+# ---------------------------------------------------------------------------
+# LLM interaction
+# ---------------------------------------------------------------------------
 
-IMPORTANT:
-Analyse only the target issues.
-Return exactly one result for each target issue.
+def build_pair_prompt(cr: dict, issue: dict) -> str:
+    supporting = [{"requirement_id": r["requirement_id"], "text": r["source_text"]}
+                  for r in cr["acceptance_criteria"] + cr["dependency_constraints"]]
+    unresolved = [{"requirement_id": r["requirement_id"], "text": r["source_text"]} for r in cr["unresolved"]]
+    return f"""You are a senior requirements change-impact analyst.
+Decide whether ONE existing Jira story must change because of ONE change request.
 
-CLASSIFICATION RULES:
+TARGET_STORY_KEY: {issue['issue_key']}
+CHANGE_REQUEST_ID: {cr['change_request_id']}
 
-1. DIRECT:
-Classify an issue as DIRECT only when its own existing functionality,
-business rules, scope or acceptance criteria must change.
+CHANGE REQUEST STATEMENT ({cr['statement']['requirement_id']}):
+{cr['statement']['source_text']}
 
-2. INDIRECT:
-Classify an issue as INDIRECT only when a specific dependency or
-interaction means that it may need modification because another
-affected component changes.
+CURRENT BEHAVIOUR BEFORE THE CHANGE (as stated in the document):
+{cr['statement'].get('change_from_current_behaviour') or 'not stated'}
 
-3. NOT_AFFECTED:
-Use NOT_AFFECTED when no concrete modification is justified.
+EXPECTED BEHAVIOUR / ACCEPTANCE CRITERIA / DEPENDENCY STATEMENTS (confirmed, part of the change request):
+{json.dumps(supporting, indent=2, ensure_ascii=False)}
 
-REQUIRED ANALYSIS:
+UNRESOLVED (open questions and assumptions: NOT confirmed facts, never use them as the reason for a change):
+{json.dumps(unresolved, indent=2, ensure_ascii=False)}
 
-For every target issue:
+EXISTING JIRA STORY {issue['issue_key']}:
+Summary: {issue.get('summary', '')}
+Description: {issue.get('description', '') or 'no description'}
 
-A. Examine its actual summary, description and acceptance criteria.
+HOW TO DECIDE
+- Compare the change request with the RESPONSIBILITY of this story (what it is meant to do).
+  The story description does NOT have to contain the new behaviour already: the purpose of this
+  analysis is to find out what must change.
+- DIRECT_FUNCTIONAL_CHANGE: the changed behaviour belongs to this story's own responsibility
+  (e.g. the story performs the decision, assessment, assignment or verification that the change alters,
+  or must now enforce a new condition, gate, path or output).
+- INDIRECT_FUNCTIONAL_CHANGE: the story's own interface or expected output must change because of a
+  change elsewhere.
+- DEPENDENCY_ONLY: the story only supplies a prerequisite result to another story that changes.
+- NO_FUNCTIONAL_CHANGE: nothing in the change request alters this story.
+- UNCERTAIN: the available information is insufficient.
+- REVIEW_REQUIRED: relevant, but a Product Owner decision is needed.
+- Do not decide from keyword similarity alone. Do not invent requirements or story content.
 
-B. Identify what the issue currently implements.
+Return JSON only:
+{{"classification": "one of {sorted(CLASSIFICATIONS)}",
+  "related_requirement_ids": ["IDs from the change request statement or its criteria"],
+  "requirement_quote": "exact words copied from the change request text above",
+  "story_quote": "exact words copied from the story responsibility above, or NOT_SPECIFIED",
+  "current_behaviour": "what the story currently covers",
+  "required_behaviour": "what the change request requires",
+  "gap": "the difference, or why there is none",
+  "recommended_change": "the change needed in this story, or why none",
+  "explanation": "why this classification",
+  "uncertainty": "what is unclear, or none",
+  "confidence": 0.0}}"""
 
-C. Compare its existing behaviour with the confirmed requirements.
 
-D. Identify the exact behaviour or acceptance criterion that must
-   change, if any.
+def _validate_llm_item(item: dict, valid_ids: set) -> dict:
+    if not isinstance(item, dict):
+        raise ValueError("The response is not a JSON object.")
+    raw = str(item.get("classification", "")).strip().upper()
+    classification = LEGACY_NAMES.get(raw, raw)
+    if classification not in CLASSIFICATIONS:
+        raise ValueError(f"Invalid classification: {item.get('classification')!r}.")
+    ids = item.get("related_requirement_ids", [])
+    if not isinstance(ids, list) or not all(isinstance(i, str) for i in ids):
+        raise ValueError("related_requirement_ids must be a list of strings.")
+    confidence = item.get("confidence", 0.5)
+    if isinstance(confidence, bool) or not isinstance(confidence, (int, float)) or not 0 <= confidence <= 1:
+        raise ValueError("confidence must be a number between 0 and 1.")
+    for field in ("explanation", "gap", "current_behaviour", "required_behaviour", "recommended_change"):
+        if field in item and not isinstance(item[field], str):
+            raise ValueError(f"{field} must be text.")
+    return {"classification": classification,
+            "related_requirement_ids": [i for i in ids if i in valid_ids],
+            "requirement_quote": str(item.get("requirement_quote") or ""),
+            "story_quote": str(item.get("story_quote") or ""),
+            "current_behaviour": str(item.get("current_behaviour") or ""),
+            "required_behaviour": str(item.get("required_behaviour") or ""),
+            "gap": str(item.get("gap") or ""), "recommended_change": str(item.get("recommended_change") or ""),
+            "explanation": str(item.get("explanation") or ""), "uncertainty": str(item.get("uncertainty") or ""),
+            "confidence": float(confidence)}
 
-E. Explain why the change is necessary.
 
-STRICT RULES:
-
-- Do not classify an issue as affected merely because it uses
-  similar keywords.
-- Do not classify an issue as affected merely because it belongs
-  to an affected Epic.
-- Do not classify an issue as affected merely because it is linked
-  to another affected issue.
-- Do not invent missing acceptance criteria.
-- Do not assume existing functionality needs modification when
-  the new requirement is already satisfied.
-- Do not treat assumptions or open questions as confirmed
-  implementation requirements.
-- Do not invent new business rules.
-- Do not assume a particular timezone, banking-day definition,
-  transaction state or account-level scope.
-- Do not assume customer-facing messages need changes unless
-  confirmed requirements explicitly change their behaviour.
-- A testing issue may be DIRECT when specific new test scenarios
-  are required by confirmed requirements.
-- An Epic may be DIRECT only when its own scope or description
-  needs modification.
-- Do not use a generic explanation as evidence.
-
-REQUIREMENT REFERENCES:
-
-- Use only the supplied confirmed requirement IDs.
-- DIRECT and INDIRECT issues must reference at least one
-  relevant requirement ID.
-- NOT_AFFECTED issues must have an empty related_requirements list.
-- Never return an empty requirement list for an affected issue.
-
-EVIDENCE:
-
-The evidence must identify:
-1. Existing functionality from the Jira issue.
-2. The relevant new confirmed requirement.
-3. The exact difference between them.
-
-If no concrete difference exists, classify the issue as NOT_AFFECTED.
-
-OUTPUT FORMAT:
-
-Return valid JSON only:
-
-{{
-    "results": [
-        {{
-            "issue_key": "Existing Jira issue key",
-            "classification": "DIRECT",
-            "related_requirements": ["REQ-001"],
-            "confidence": 0.90,
-            "evidence": "Specific existing behaviour and the exact difference introduced by the confirmed requirement.",
-            "reason": "The precise modification required and why it is necessary."
-        }}
-    ]
-}}
-
-Expected target issue keys:
-{json.dumps(sorted(target_issue_keys))}
-
-Available confirmed requirement IDs:
-{json.dumps(sorted(valid_requirement_ids))}
-
-Return exactly one result for every expected target issue.
-Do not omit or duplicate issue keys.
-Do not include Markdown or explanations outside the JSON.
-"""
-
-    # Allow one retry if the AI returns an invalid response.
-    last_error = None
-
-    for attempt in range(2):
-
-        print(
-            f"\nAnalysing batch {batch_number} "
-            f"(attempt {attempt + 1}/2)..."
-        )
-
-        prompt_for_attempt = prompt
-
-        # Include the previous validation error in the retry prompt.
-        if attempt == 1:
-            prompt_for_attempt += f"""
-
-YOUR PREVIOUS RESPONSE FAILED VALIDATION.
-
-The exact validation error was:
-{last_error}
-
-Correct this error in your new response.
-
-IMPORTANT:
-- DIRECT and INDIRECT issues must reference at least one valid
-  requirement ID.
-- Available requirement IDs are:
-  {json.dumps(sorted(valid_requirement_ids))}
-- If an issue has no justified impact, classify it as NOT_AFFECTED
-  and return an empty related_requirements list.
-- Do not invent requirement IDs.
-- Return exactly one result for each target issue.
-- Return valid JSON only.
-"""
-
-        response_text = generate_response(prompt_for_attempt)
-
+def _ask_llm(cr: dict, issue: dict, valid_ids: set):
+    """Return (validated_item | None, error_message | None). LLMUnavailableError propagates."""
+    prompt, error = build_pair_prompt(cr, issue), None
+    for attempt in range(1, MAX_ATTEMPTS + 1):
+        attempt_prompt = prompt if error is None else (
+            prompt + f"\n\nYOUR PREVIOUS ANSWER WAS REJECTED: {error}\nReturn corrected JSON only.")
+        response = llm_service.generate_response(attempt_prompt, json_mode=True)
         try:
-            result = _parse_json_response(response_text)
-            results = result["results"]
-
-            returned_keys = [
-                item.get("issue_key")
-                for item in results
-                if isinstance(item, dict)
-            ]
-
-            # Check for missing, unexpected or duplicate issues.
-            if (
-                len(returned_keys) != len(target_issue_keys)
-                or set(returned_keys) != target_issue_keys
-                or len(returned_keys) != len(set(returned_keys))
-            ):
-                raise ValueError(
-                    f"Incomplete batch response. "
-                    f"Expected: {sorted(target_issue_keys)}, "
-                    f"Received: {sorted(str(key) for key in returned_keys)}"
-                )
-
-            # Validate each result.
-            for item in results:
-
-                if not isinstance(item, dict):
-                    raise ValueError("Invalid issue result.")
-
-                issue_key = item.get("issue_key")
-
-                if item.get("classification") not in {
-                    "DIRECT",
-                    "INDIRECT",
-                    "NOT_AFFECTED"
-                }:
-                    raise ValueError(
-                        f"Invalid classification for {issue_key}."
-                    )
-
-                related_requirements = item.get("related_requirements")
-
-                if not isinstance(related_requirements, list):
-                    raise ValueError(
-                        f"Invalid requirement references for {issue_key}."
-                    )
-
-                if len(related_requirements) != len(set(related_requirements)):
-                    raise ValueError(
-                        f"Duplicate requirement references for {issue_key}."
-                    )
-
-                if not set(related_requirements).issubset(
-                    valid_requirement_ids
-                ):
-                    raise ValueError(
-                        f"Unknown or unconfirmed requirement ID for {issue_key}."
-                    )
-
-                if (
-                    item["classification"] in {"DIRECT", "INDIRECT"}
-                    and not related_requirements
-                ):
-                    raise ValueError(
-                        f"Affected issue {issue_key} "
-                        "has no related requirement IDs."
-                    )
-
-                if (
-                    item["classification"] == "NOT_AFFECTED"
-                    and related_requirements
-                ):
-                    raise ValueError(
-                        f"Unaffected issue {issue_key} "
-                        "must have an empty requirement list."
-                    )
-
-                confidence = item.get("confidence")
-
-                if (
-                    isinstance(confidence, bool)
-                    or not isinstance(confidence, (int, float))
-                    or not 0 <= confidence <= 1
-                ):
-                    raise ValueError(
-                        f"Invalid confidence score for {issue_key}."
-                    )
-
-                for field in ["evidence", "reason"]:
-
-                    if (
-                        not isinstance(item.get(field), str)
-                        or not item[field].strip()
-                    ):
-                        raise ValueError(
-                            f"Missing {field} for {issue_key}."
-                        )
-
-            return results
-
-        except ValueError as error:
-
-            last_error = str(error)
-
-            print(f"Batch validation failed: {last_error}")
-
-            if attempt == 1:
-                raise ValueError(
-                    f"Semantic analysis failed for batch {batch_number}: "
-                    f"{last_error}"
-                ) from error
-
-    raise RuntimeError("Unexpected batch analysis failure.")
+            return _validate_llm_item(parse_json_object(response), valid_ids), None
+        except ValueError as exc:
+            error = str(exc)
+            print(f"  {issue['issue_key']} / {cr['change_request_id']}: attempt {attempt} rejected: {error}")
+    return None, error
 
 
-def analyze_semantic_relevance(
-    requirements: list[dict],
-    jira_issues: list[dict],
-    batch_size: int = BATCH_SIZE
-) -> list[dict]:
+# ---------------------------------------------------------------------------
+# Deterministic reconciliation (pure function, unit-tested)
+# ---------------------------------------------------------------------------
+
+DISAGREEMENT_SOURCES = {"STRUCTURAL_DISAGREEMENT", "UNCORROBORATED_MODEL_CLAIM_DISCARDED"}
+
+
+def reconcile_classification(llm_class, role, evidence_ok, shares_vocabulary, title_overlap_high, boundary,
+                             cr_has_structure=False):
+    """Combine the LLM answer with structural evidence from the document.
+
+    Returns (classification, source, reasons).
+
+    role              None or a role from dependency_statements.structural_roles
+    cr_has_structure  True when the document states explicit dependency changes for this change request. In that
+                      case the document itself tells which stories change; a story it never mentions cannot be
+                      promoted to a functional change by the model alone (the claim is discarded but recorded).
     """
-    Analyse the impact of updated requirements on existing Jira issues.
+    reasons, source = [], "LLM"
+    functional = llm_class in FUNCTIONAL_CLASSIFICATIONS
 
-    Jira issues are processed in smaller batches to reduce omissions
-    from local language models.
+    if role == "DEPENDENT_CHANGED":
+        if functional:
+            final, source = llm_class, "LLM_CORROBORATED_BY_DOCUMENT_STRUCTURE"
+        elif shares_vocabulary:
+            final, source = DIRECT, "STRUCTURAL_OVERRIDE"
+            reasons.append(f"The model answered {llm_class or 'nothing'}, but the document changes a dependency "
+                           "of this story and the change request describes behaviour in this story's domain.")
+        else:
+            final, source = REVIEW_REQUIRED, "STRUCTURAL_CONFLICT"
+            reasons.append("The document changes a dependency of this story but no shared responsibility "
+                           "vocabulary could be verified.")
+    elif role == "PREREQUISITE_CHANGED":
+        if functional:
+            final, source = DEPENDENCY_ONLY, "STRUCTURAL_DISAGREEMENT"
+            reasons.append("The model proposed a functional change, but the document describes this story only "
+                           "as a prerequisite of a changed dependency; treated as dependency-only.")
+        elif llm_class == REVIEW_REQUIRED:
+            final = REVIEW_REQUIRED
+        else:
+            final, source = DEPENDENCY_ONLY, "STRUCTURAL"
+    elif role == "UNCHANGED_PARTICIPANT":
+        if functional:
+            final, source = NO_CHANGE, "STRUCTURAL_DISAGREEMENT"
+            reasons.append("The model proposed a functional change, but the document states that this story's "
+                           "dependency relationship is unchanged; the claim is recorded, not applied.")
+        elif llm_class in (REVIEW_REQUIRED, UNCERTAIN):
+            final = llm_class
+        else:
+            final, source = NO_CHANGE, "STRUCTURAL"
+    else:
+        if llm_class is None:
+            final, source = UNCERTAIN, "LLM_UNAVAILABLE"
+        elif functional and cr_has_structure:
+            final, source = NO_CHANGE, "UNCORROBORATED_MODEL_CLAIM_DISCARDED"
+            reasons.append("The model proposed a functional change, but the document names the stories affected by "
+                           "this change request and does not name this one; the claim is recorded, not applied.")
+        elif functional:
+            if evidence_ok and shares_vocabulary:
+                final = llm_class
+                reasons.append("Functional impact is supported by the model and verified quotes only; the document "
+                               "contains no explicit dependency statement for this change request.")
+            else:
+                final, source = REVIEW_REQUIRED, "EVIDENCE_NOT_VERIFIED"
+                reasons.append("The model proposed a functional change but its evidence could not be verified "
+                               "against the requirement and story text.")
+        elif llm_class == NO_CHANGE and title_overlap_high:
+            final, source = REVIEW_REQUIRED, "CONSISTENCY_CHECK"
+            reasons.append("The story's subject matter appears in the change request, so 'no change' cannot be "
+                           "accepted without review.")
+        else:
+            final = llm_class
 
-    Returns exactly one validated result per Jira issue.
+    if boundary and final in (NO_CHANGE, DEPENDENCY_ONLY, UNCERTAIN):
+        final, source = REVIEW_REQUIRED, "OPEN_QUESTION_BOUNDARY"
+        reasons.insert(0, "An open question asks whether a proposed capability belongs to this story or is separate.")
+    return final, source, reasons
+
+
+def _locate_quote(quote: str, cr: dict):
+    """The single requirement record of this change request that contains the quote verbatim, else None."""
+    records = [cr["statement"]] + cr["acceptance_criteria"] + cr["dependency_constraints"]
+    hits = [r for r in records if quote_in_text(quote, r["source_text"])]
+    return hits[0] if len(hits) == 1 else None
+
+
+# ---------------------------------------------------------------------------
+# Assessment assembly
+# ---------------------------------------------------------------------------
+
+def _assess_pair(cr: dict, issue: dict, role, boundary_ids: list, valid_ids: set, statements_for_story: list,
+                 cr_has_structure: bool = False) -> dict:
+    story_text = _story_text(issue)
+    llm, error = _ask_llm(cr, issue, valid_ids)
+    llm_class = llm["classification"] if llm else None
+
+    located = _locate_quote(llm["requirement_quote"], cr) if llm else None
+    req_quote_ok = located is not None
+    story_quote = (llm or {}).get("story_quote", "")
+    story_quote_ok = quote_in_text(story_quote, story_text)
+    shares_vocab = len(tokenize(story_text) & tokenize(cr["behaviour_text"])) >= 2
+    title_overlap_high = containment(issue.get("summary", ""), cr["behaviour_text"]) >= 0.6
+
+    classification, source, reasons = reconcile_classification(
+        llm_class, role, req_quote_ok and (story_quote_ok or story_quote.strip().upper() == "NOT_SPECIFIED"),
+        shares_vocab, title_overlap_high, bool(boundary_ids), cr_has_structure)
+
+    # Evidence is always real text: a verified model quote, otherwise deterministic fall-backs.
+    if req_quote_ok:
+        requirement_evidence = {"requirement_id": located["requirement_id"], "quote": llm["requirement_quote"],
+                                "verified": True, "basis": "MODEL_QUOTE_VERIFIED"}
+    else:
+        requirement_evidence = {"requirement_id": cr["statement"]["requirement_id"],
+                                "quote": cr["statement"]["source_text"], "verified": True,
+                                "basis": "CHANGE_REQUEST_STATEMENT"}
+    dependency_evidence, seen_ids = [], set()
+    for statement in statements_for_story:
+        for ev in statement["evidence"]:
+            if ev["requirement_id"] not in seen_ids and len(dependency_evidence) < 3:
+                seen_ids.add(ev["requirement_id"])
+                dependency_evidence.append({"requirement_id": ev["requirement_id"], "text": ev["text"]})
+    if story_quote_ok:
+        responsibility = {"quote": story_quote, "source": "JIRA_TEXT", "verified": True}
+    else:
+        sentences = best_sentences(story_text, cr["behaviour_text"], 2) or [issue.get("summary", "")]
+        responsibility = {"quote": " ".join(sentences), "source": "JIRA_TEXT_BEST_MATCH", "verified": False,
+                          "note": "Real Jira text selected by overlap with the change request; the model did not "
+                                  "supply a verifiable quote."}
+
+    functional = classification in FUNCTIONAL_CLASSIFICATIONS
+    # The model's self-reported confidence is not calibrated: it is capped and never reported as certainty.
+    confidence = min((llm or {}).get("confidence", 0.3 if llm is None else 0.5), 0.9)
+    if source in {"STRUCTURAL_OVERRIDE", "STRUCTURAL_CONFLICT", "EVIDENCE_NOT_VERIFIED", "CONSISTENCY_CHECK",
+                  "OPEN_QUESTION_BOUNDARY"}:
+        confidence = min(confidence, 0.6)
+    elif functional and role is None:
+        confidence = min(confidence, 0.7)
+    if llm is None:
+        confidence = 0.3
+        reasons.append(f"The model response could not be validated: {error}")
+
+    if functional:
+        required_behaviour = (llm or {}).get("required_behaviour") or cr["statement"]["source_text"]
+        recommended = (llm or {}).get("recommended_change") if llm_class in FUNCTIONAL_CLASSIFICATIONS else ""
+        recommended = recommended or ("Update the story so that it satisfies: " + cr["statement"]["source_text"])
+        explanation = (llm or {}).get("explanation") if llm_class in FUNCTIONAL_CLASSIFICATIONS else ""
+        explanation = explanation or (
+            f"{issue['issue_key']} is the dependent story of a dependency changed by {cr['change_request_id']} and "
+            "the change request describes behaviour within its responsibility.")
+    elif classification == DEPENDENCY_ONLY:
+        required_behaviour = "The story's existing output is consumed as a prerequisite by another changed story."
+        recommended = "No functional change to this story; the dependency is handled in dependency analysis."
+        explanation = (f"{cr['change_request_id']} changes a dependency in which {issue['issue_key']} is only the "
+                       "prerequisite.")
+    elif classification == NO_CHANGE:
+        required_behaviour = (llm or {}).get("required_behaviour") or "No change to this story is required."
+        recommended = "No change justified by the available evidence."
+        explanation = (llm or {}).get("explanation") or "The change request does not alter this story's responsibility."
+        if source in DISAGREEMENT_SOURCES:
+            explanation = reasons[0]
+    else:
+        required_behaviour = (llm or {}).get("required_behaviour") or cr["statement"]["source_text"]
+        recommended = "Product Owner clarification required before any change is proposed."
+        explanation = "; ".join(reasons) or (llm or {}).get("explanation") or "Impact could not be established."
+
+    needs_review = (functional or classification in {REVIEW_REQUIRED, UNCERTAIN, DEPENDENCY_ONLY}
+                    or (bool(reasons) and source not in DISAGREEMENT_SOURCES) or bool(boundary_ids))
+    model_disagreement = llm_class is not None and llm_class != classification
+    model_suggestion = None
+    if model_disagreement:
+        model_suggestion = {"classification": llm_class, "explanation": (llm or {}).get("explanation", ""),
+                            "recommended_change": (llm or {}).get("recommended_change", "")}
+    uncertainty = (llm or {}).get("uncertainty", "")
+    if boundary_ids:
+        uncertainty = (uncertainty + " " if uncertainty and uncertainty.lower() != "none" else "") + \
+            "Open question(s) " + ", ".join(boundary_ids) + " leave the story boundary unresolved."
+    if functional and cr["unresolved"]:
+        uncertainty = (uncertainty + " " if uncertainty and uncertainty.lower() != "none" else "") + \
+            "Unresolved: " + ", ".join(r["requirement_id"] for r in cr["unresolved"]) + "."
+
+    return {
+        "assessment_id": f"{issue['issue_key']}/{cr['change_request_id']}",
+        "issue_key": issue["issue_key"], "issue_summary": issue.get("summary", ""),
+        "change_request_id": cr["change_request_id"], "parent_change_request": cr["change_request_id"],
+        "requirement_id": cr["statement"]["requirement_id"],
+        "supporting_requirement_ids": [r["requirement_id"] for r in cr["acceptance_criteria"]
+                                       + cr["dependency_constraints"]],
+        "classification": classification, "classification_source": source,
+        "llm_classification": llm_class, "structural_role": role,
+        "requirement_evidence": requirement_evidence, "dependency_evidence": dependency_evidence,
+        "story_responsibility_evidence": responsibility,
+        "current_behaviour": (llm or {}).get("current_behaviour") or responsibility["quote"],
+        "required_behaviour": required_behaviour,
+        "gap": (llm or {}).get("gap") or "", "recommended_change": recommended, "explanation": explanation,
+        "reasons": reasons, "confidence": round(float(confidence), 2), "uncertainty": uncertainty.strip(),
+        "needs_review": needs_review, "blocking_open_questions": boundary_ids,
+        "model_disagreement": model_disagreement, "model_suggestion": model_suggestion,
+        "review_status": REVIEW_STATUS if needs_review else "NO_REVIEW_FLAGGED",
+    }
+
+
+def analyze_semantic_relevance(requirements: list, jira_issues: list, batch_size: int = BATCH_SIZE,
+                               alias_map: dict = None) -> list:
+    """Assess every non-Epic Jira issue against every change request.
+
+    Raises LLMUnavailableError when the local model cannot be reached (the pipeline then reports
+    ANALYSIS_FAILED instead of producing a misleading result).
     """
-
-    # ---------------------------------------------------------
-    # 1. Validate inputs
-    # ---------------------------------------------------------
-
     if not requirements:
         raise ValueError("No requirements were provided.")
-
     if not jira_issues:
         raise ValueError("No Jira issues were provided.")
+    keys = [i.get("issue_key") for i in jira_issues]
+    if any(not k for k in keys) or len(keys) != len(set(keys)):
+        raise ValueError("Jira issues must have unique, non-empty keys.")
+    ids = [r.get("requirement_id") for r in requirements]
+    if any(not i for i in ids) or len(ids) != len(set(ids)):
+        raise ValueError("Requirement IDs must be unique and non-empty.")
 
-    if (
-        isinstance(batch_size, bool)
-        or not isinstance(batch_size, int)
-        or batch_size < 1
-    ):
-        raise ValueError("Batch size must be a positive integer.")
+    contexts = build_change_request_contexts(requirements)
+    if not contexts:
+        raise ValueError("No change requests were found in the extracted requirements.")
+    stories = [i for i in jira_issues if not _is_epic(i)]
+    if not stories:
+        raise ValueError("No non-Epic Jira issues are available for analysis.")
 
-    issue_keys = [
-        issue.get("issue_key")
-        for issue in jira_issues
-    ]
+    alias_map = alias_map or build_alias_map(requirements, jira_issues)
+    statements = extract_dependency_statements(requirements, alias_map)
+    roles = structural_roles(statements)
+    boundaries = find_boundary_questions(requirements, alias_map)
+    valid_ids = set(ids)
+    cr_structure = {c["change_request_id"]: any(
+        c["change_request_id"] in s["parent_change_requests"] and s["change_type"] in ("ADDED", "CONDITIONAL", "REMOVED")
+        for s in statements) for c in contexts}
 
-    if any(not key for key in issue_keys):
-        raise ValueError("A Jira issue is missing its issue key.")
-
-    if len(issue_keys) != len(set(issue_keys)):
-        raise ValueError("Duplicate Jira issue keys were provided.")
-
-    requirement_ids = [
-        requirement.get("requirement_id")
-        for requirement in requirements
-    ]
-
-    if any(not req_id for req_id in requirement_ids):
-        raise ValueError("A requirement is missing its ID.")
-
-    if len(requirement_ids) != len(set(requirement_ids)):
-        raise ValueError("Duplicate requirement IDs were provided.")
-
-    # ---------------------------------------------------------
-    # 2. Separate confirmed requirements
-    # ---------------------------------------------------------
-
-    confirmed_requirements = [
-        requirement
-        for requirement in requirements
-        if requirement.get("category") not in {
-            "ASSUMPTION",
-            "OPEN_QUESTION"
-        }
-    ]
-
-    if not confirmed_requirements:
-        raise ValueError(
-            "No confirmed requirements are available for impact analysis."
-        )
-
-    # ---------------------------------------------------------
-    # 3. Divide Jira issues into batches
-    # ---------------------------------------------------------
-
-    batches = [
-        jira_issues[index:index + batch_size]
-        for index in range(0, len(jira_issues), batch_size)
-    ]
-
-    print(
-        f"\nStarting semantic analysis: "
-        f"{len(jira_issues)} Jira issues in {len(batches)} batches."
-    )
-
-    # ---------------------------------------------------------
-    # 4. Analyse each batch
-    # ---------------------------------------------------------
-
-    all_results = []
-
-    for batch_number, batch in enumerate(batches, start=1):
-
-        batch_results = _analyse_batch(
-            confirmed_requirements,
-            batch,
-            jira_issues,
-            batch_number
-        )
-
-        all_results.extend(batch_results)
-
-        print(
-            f"Batch {batch_number} completed: "
-            f"{len(batch_results)} issues analysed."
-        )
-
-    # ---------------------------------------------------------
-    # 5. Validate combined results
-    # ---------------------------------------------------------
-
-    returned_keys = [
-        item["issue_key"]
-        for item in all_results
-    ]
-
-    if len(returned_keys) != len(set(returned_keys)):
-        raise ValueError(
-            "Combined analysis contains duplicate Jira issues."
-        )
-
-    missing_keys = set(issue_keys) - set(returned_keys)
-    unexpected_keys = set(returned_keys) - set(issue_keys)
-
-    if missing_keys:
-        raise ValueError(
-            f"Jira issues missing from analysis: {sorted(missing_keys)}"
-        )
-
-    if unexpected_keys:
-        raise ValueError(
-            f"Unexpected Jira issues in analysis: {sorted(unexpected_keys)}"
-        )
-
-    print(
-        f"\nSemantic analysis completed successfully: "
-        f"{len(all_results)} Jira issues analysed."
-    )
-
-    return all_results
+    print(f"\nSemantic analysis: {len(stories)} stories x {len(contexts)} change requests")
+    assessments = []
+    for cr in contexts:
+        for issue in stories:
+            role = roles.get((issue["issue_key"], cr["change_request_id"]))
+            boundary_ids = [b["requirement_id"] for b in boundaries
+                            if issue["issue_key"] in b["issue_keys"]
+                            and (not b["change_requests"] or cr["change_request_id"] in b["change_requests"])]
+            story_statements = [s for s in statements if cr["change_request_id"] in s["parent_change_requests"]
+                                and issue["issue_key"] in (s["dependent"]["id"], s["prerequisite"]["id"])]
+            assessment = _assess_pair(cr, issue, role, boundary_ids, valid_ids, story_statements,
+                                      cr_structure[cr["change_request_id"]])
+            assessments.append(assessment)
+            print(f"  {assessment['assessment_id']}: {assessment['classification']} "
+                  f"(model: {assessment['llm_classification']}, source: {assessment['classification_source']})")
+    return assessments

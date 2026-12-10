@@ -1,0 +1,3469 @@
+{
+  "run_id": "96f53410-1c2f-46d4-8e3d-1d512206f029",
+  "started_at": "2026-12-08T09:43:58.697534+00:00",
+  "approval_status": "PENDING_PRODUCT_OWNER_REVIEW",
+  "jira_write_enabled": false,
+  "jira_write_performed": false,
+  "source_document": {
+    "filename": "ClaimFlow_Changed_Business_Requirements.docx",
+    "file_type": ".docx",
+    "sha256": "8fcec6d9f1039baee683343ed8fb159c0cf4cad5f721109d8b08df109e01a5ff"
+  },
+  "completed_at": "2026-12-08T09:49:45.976255+00:00",
+  "status": "NEEDS_PRODUCT_OWNER_REVIEW",
+  "jira_project_key": "SDBP",
+  "jira_issues_analyzed": 7,
+  "summary": {
+    "story_impacts": {
+      "SDBP-2": "DIRECT_FUNCTIONAL_CHANGE",
+      "SDBP-3": "DEPENDENCY_ONLY",
+      "SDBP-4": "DIRECT_FUNCTIONAL_CHANGE",
+      "SDBP-5": "REVIEW_REQUIRED",
+      "SDBP-6": "DIRECT_FUNCTIONAL_CHANGE",
+      "SDBP-7": "NO_FUNCTIONAL_CHANGE"
+    },
+    "dependency_changes": {
+      "baseline": 5,
+      "unchanged": 4,
+      "proposed_new": 2,
+      "proposed_removed": 0,
+      "proposed_conditional": 1,
+      "awaiting_clarification": 0,
+      "rejected": 2
+    },
+    "proposals": {
+      "updates": 3,
+      "blocked": 1,
+      "new_stories": 0,
+      "deferred_candidates": 1
+    },
+    "model_disagreements": 10,
+    "validation_status": "NEEDS_PRODUCT_OWNER_REVIEW",
+    "open_review_items": 7
+  },
+  "story_alias_map": {
+    "labels": {
+      "U1": {
+        "issue_key": "SDBP-2",
+        "title": "Claim Approval and Settlement Decision",
+        "match_score": 1.0,
+        "method": "TITLE_MATCH",
+        "requirement_id": "REQ-001"
+      },
+      "U2": {
+        "issue_key": "SDBP-3",
+        "title": "Insurance Policy Coverage Verification",
+        "match_score": 1.0,
+        "method": "TITLE_MATCH",
+        "requirement_id": "REQ-002"
+      },
+      "U3": {
+        "issue_key": "SDBP-4",
+        "title": "Fraud Risk Assessment",
+        "match_score": 1.0,
+        "method": "TITLE_MATCH",
+        "requirement_id": "REQ-003"
+      },
+      "U4": {
+        "issue_key": "SDBP-5",
+        "title": "Claim Evidence Verification",
+        "match_score": 1.0,
+        "method": "TITLE_MATCH",
+        "requirement_id": "REQ-004"
+      },
+      "U5": {
+        "issue_key": "SDBP-6",
+        "title": "Repair Assignment and Contractor Selection",
+        "match_score": 1.0,
+        "method": "TITLE_MATCH",
+        "requirement_id": "REQ-005"
+      },
+      "U6": {
+        "issue_key": "SDBP-7",
+        "title": "Contractor Availability and Cost Assessment",
+        "match_score": 1.0,
+        "method": "TITLE_MATCH",
+        "requirement_id": "REQ-006"
+      }
+    },
+    "candidates": {
+      "U7": {
+        "candidate_id": "U7",
+        "title": "Enhanced Evidence Verification for High-Risk Claims",
+        "requirement_id": "REQ-035"
+      }
+    },
+    "ambiguous_labels": [],
+    "unmapped_labels": []
+  },
+  "requirements": [
+    {
+      "requirement_id": "REQ-001",
+      "category": "CONTEXT",
+      "origin": "STORY_REFERENCE",
+      "description": "U1 – Claim Approval and Settlement Decision",
+      "source": "2. Existing system context / story list",
+      "source_text": "U1 – Claim Approval and Settlement Decision",
+      "section_heading": "2. Existing system context",
+      "parent_change_request": null,
+      "parent_requirement_id": null,
+      "extraction_method": "STRUCTURAL",
+      "needs_review": false,
+      "flags": [],
+      "possible_duplicate_of": [],
+      "story_label": "U1",
+      "story_title": "Claim Approval and Settlement Decision",
+      "line_number": 15
+    },
+    {
+      "requirement_id": "REQ-002",
+      "category": "CONTEXT",
+      "origin": "STORY_REFERENCE",
+      "description": "U2 – Insurance Policy Coverage Verification",
+      "source": "2. Existing system context / story list",
+      "source_text": "U2 – Insurance Policy Coverage Verification",
+      "section_heading": "2. Existing system context",
+      "parent_change_request": null,
+      "parent_requirement_id": null,
+      "extraction_method": "STRUCTURAL",
+      "needs_review": false,
+      "flags": [],
+      "possible_duplicate_of": [],
+      "story_label": "U2",
+      "story_title": "Insurance Policy Coverage Verification",
+      "line_number": 16
+    },
+    {
+      "requirement_id": "REQ-003",
+      "category": "CONTEXT",
+      "origin": "STORY_REFERENCE",
+      "description": "U3 – Fraud Risk Assessment",
+      "source": "2. Existing system context / story list",
+      "source_text": "U3 – Fraud Risk Assessment",
+      "section_heading": "2. Existing system context",
+      "parent_change_request": null,
+      "parent_requirement_id": null,
+      "extraction_method": "STRUCTURAL",
+      "needs_review": false,
+      "flags": [],
+      "possible_duplicate_of": [],
+      "story_label": "U3",
+      "story_title": "Fraud Risk Assessment",
+      "line_number": 17
+    },
+    {
+      "requirement_id": "REQ-004",
+      "category": "CONTEXT",
+      "origin": "STORY_REFERENCE",
+      "description": "U4 – Claim Evidence Verification",
+      "source": "2. Existing system context / story list",
+      "source_text": "U4 – Claim Evidence Verification",
+      "section_heading": "2. Existing system context",
+      "parent_change_request": null,
+      "parent_requirement_id": null,
+      "extraction_method": "STRUCTURAL",
+      "needs_review": false,
+      "flags": [],
+      "possible_duplicate_of": [],
+      "story_label": "U4",
+      "story_title": "Claim Evidence Verification",
+      "line_number": 18
+    },
+    {
+      "requirement_id": "REQ-005",
+      "category": "CONTEXT",
+      "origin": "STORY_REFERENCE",
+      "description": "U5 – Repair Assignment and Contractor Selection",
+      "source": "2. Existing system context / story list",
+      "source_text": "U5 – Repair Assignment and Contractor Selection",
+      "section_heading": "2. Existing system context",
+      "parent_change_request": null,
+      "parent_requirement_id": null,
+      "extraction_method": "STRUCTURAL",
+      "needs_review": false,
+      "flags": [],
+      "possible_duplicate_of": [],
+      "story_label": "U5",
+      "story_title": "Repair Assignment and Contractor Selection",
+      "line_number": 19
+    },
+    {
+      "requirement_id": "REQ-006",
+      "category": "CONTEXT",
+      "origin": "STORY_REFERENCE",
+      "description": "U6 – Contractor Availability and Cost Assessment",
+      "source": "2. Existing system context / story list",
+      "source_text": "U6 – Contractor Availability and Cost Assessment",
+      "section_heading": "2. Existing system context",
+      "parent_change_request": null,
+      "parent_requirement_id": null,
+      "extraction_method": "STRUCTURAL",
+      "needs_review": false,
+      "flags": [],
+      "possible_duplicate_of": [],
+      "story_label": "U6",
+      "story_title": "Contractor Availability and Cost Assessment",
+      "line_number": 20
+    },
+    {
+      "requirement_id": "REQ-007",
+      "category": "BUSINESS_RULE",
+      "origin": "CHANGE_REQUEST",
+      "description": "Claims with a verified value below €500 and low-risk policy characteristics may be automatically approved without a separate fraud risk assessment.",
+      "source": "3. CR-001 – Simplified processing for low-value claims / business requirement",
+      "source_text": "Claims with a verified value below €500 and low-risk policy characteristics may be automatically approved without a separate fraud risk assessment.",
+      "section_heading": "3. CR-001 – Simplified processing for low-value claims",
+      "parent_change_request": "CR-001",
+      "parent_requirement_id": null,
+      "extraction_method": "STRUCTURAL",
+      "needs_review": false,
+      "flags": [],
+      "possible_duplicate_of": [],
+      "change_request_id": "CR-001",
+      "change_request_title": "Simplified processing for low-value claims",
+      "line_number": 23,
+      "change_from_current_behaviour": "Previously, all claims were required to undergo fraud risk assessment before approval. The proposed change introduces an exception path for qualifying low-value claims."
+    },
+    {
+      "requirement_id": "REQ-008",
+      "category": "FUNCTIONAL",
+      "origin": "ACCEPTANCE_CRITERION",
+      "description": "Obtain the policy coverage decision before approving a claim.",
+      "source": "3. CR-001 – Simplified processing for low-value claims / expected behaviour / acceptance criteria",
+      "source_text": "Obtain the policy coverage decision before approving a claim.",
+      "section_heading": "3. CR-001 – Simplified processing for low-value claims",
+      "parent_change_request": "CR-001",
+      "parent_requirement_id": "REQ-007",
+      "extraction_method": "STRUCTURAL",
+      "needs_review": false,
+      "flags": [],
+      "possible_duplicate_of": [],
+      "line_number": 27
+    },
+    {
+      "requirement_id": "REQ-009",
+      "category": "BUSINESS_RULE",
+      "origin": "ACCEPTANCE_CRITERION",
+      "description": "Use the verified claim value when evaluating the €500 threshold.",
+      "source": "3. CR-001 – Simplified processing for low-value claims / expected behaviour / acceptance criteria",
+      "source_text": "Use the verified claim value when evaluating the €500 threshold.",
+      "section_heading": "3. CR-001 – Simplified processing for low-value claims",
+      "parent_change_request": "CR-001",
+      "parent_requirement_id": "REQ-007",
+      "extraction_method": "STRUCTURAL",
+      "needs_review": false,
+      "flags": [],
+      "possible_duplicate_of": [],
+      "line_number": 28
+    },
+    {
+      "requirement_id": "REQ-010",
+      "category": "BUSINESS_RULE",
+      "origin": "ACCEPTANCE_CRITERION",
+      "description": "A claim below €500 may bypass the separate fraud risk assessment only when it also satisfies the defined low-risk policy characteristics.",
+      "source": "3. CR-001 – Simplified processing for low-value claims / expected behaviour / acceptance criteria",
+      "source_text": "A claim below €500 may bypass the separate fraud risk assessment only when it also satisfies the defined low-risk policy characteristics.",
+      "section_heading": "3. CR-001 – Simplified processing for low-value claims",
+      "parent_change_request": "CR-001",
+      "parent_requirement_id": "REQ-007",
+      "extraction_method": "STRUCTURAL",
+      "needs_review": false,
+      "flags": [],
+      "possible_duplicate_of": [],
+      "line_number": 29
+    },
+    {
+      "requirement_id": "REQ-011",
+      "category": "FUNCTIONAL",
+      "origin": "ACCEPTANCE_CRITERION",
+      "description": "Claims outside the automatic approval criteria must continue through fraud risk assessment.",
+      "source": "3. CR-001 – Simplified processing for low-value claims / expected behaviour / acceptance criteria",
+      "source_text": "Claims outside the automatic approval criteria must continue through fraud risk assessment.",
+      "section_heading": "3. CR-001 – Simplified processing for low-value claims",
+      "parent_change_request": "CR-001",
+      "parent_requirement_id": "REQ-007",
+      "extraction_method": "STRUCTURAL",
+      "needs_review": false,
+      "flags": [],
+      "possible_duplicate_of": [],
+      "line_number": 30
+    },
+    {
+      "requirement_id": "REQ-012",
+      "category": "FUNCTIONAL",
+      "origin": "ACCEPTANCE_CRITERION",
+      "description": "Record whether the claim followed the automatic approval path or the fraud-assessment path.",
+      "source": "3. CR-001 – Simplified processing for low-value claims / expected behaviour / acceptance criteria",
+      "source_text": "Record whether the claim followed the automatic approval path or the fraud-assessment path.",
+      "section_heading": "3. CR-001 – Simplified processing for low-value claims",
+      "parent_change_request": "CR-001",
+      "parent_requirement_id": "REQ-007",
+      "extraction_method": "STRUCTURAL",
+      "needs_review": false,
+      "flags": [],
+      "possible_duplicate_of": [],
+      "line_number": 31
+    },
+    {
+      "requirement_id": "REQ-013",
+      "category": "CONSTRAINT",
+      "origin": "DEPENDENCY_CONSTRAINT",
+      "description": "U1 continues to depend on U2 for policy coverage verification.",
+      "source": "3. CR-001 – Simplified processing for low-value claims / potential dependency impact",
+      "source_text": "U1 continues to depend on U2 for policy coverage verification.",
+      "section_heading": "3. CR-001 – Simplified processing for low-value claims",
+      "parent_change_request": "CR-001",
+      "parent_requirement_id": "REQ-007",
+      "extraction_method": "STRUCTURAL",
+      "needs_review": false,
+      "flags": [],
+      "possible_duplicate_of": [],
+      "line_number": 33
+    },
+    {
+      "requirement_id": "REQ-014",
+      "category": "CONSTRAINT",
+      "origin": "DEPENDENCY_CONSTRAINT",
+      "description": "U1's dependency on U3 becomes conditional: U3 is required for claims outside the automatic approval criteria.",
+      "source": "3. CR-001 – Simplified processing for low-value claims / potential dependency impact",
+      "source_text": "U1's dependency on U3 becomes conditional: U3 is required for claims outside the automatic approval criteria.",
+      "section_heading": "3. CR-001 – Simplified processing for low-value claims",
+      "parent_change_request": "CR-001",
+      "parent_requirement_id": "REQ-007",
+      "extraction_method": "STRUCTURAL",
+      "needs_review": false,
+      "flags": [],
+      "possible_duplicate_of": [],
+      "line_number": 34
+    },
+    {
+      "requirement_id": "REQ-015",
+      "category": "OPEN_QUESTION",
+      "origin": "OPEN_QUESTION",
+      "description": "The source of verified claim value and the definition of low-risk characteristics must be confirmed.",
+      "source": "3. CR-001 – Simplified processing for low-value claims / potential dependency impact",
+      "source_text": "The source of verified claim value and the definition of low-risk characteristics must be confirmed.",
+      "section_heading": "3. CR-001 – Simplified processing for low-value claims",
+      "parent_change_request": "CR-001",
+      "parent_requirement_id": "REQ-007",
+      "extraction_method": "STRUCTURAL",
+      "needs_review": true,
+      "flags": [],
+      "possible_duplicate_of": [],
+      "line_number": 35,
+      "link_basis": "EXPLICIT_SECTION",
+      "related_change_requests": [
+        "CR-001"
+      ]
+    },
+    {
+      "requirement_id": "REQ-016",
+      "category": "BUSINESS_RULE",
+      "origin": "CHANGE_REQUEST",
+      "description": "A repair contractor may only be assigned after the insurer confirms that the reported damage is covered by the customer's insurance policy.",
+      "source": "4. CR-002 – Coverage approval required before repair assignment / business requirement",
+      "source_text": "A repair contractor may only be assigned after the insurer confirms that the reported damage is covered by the customer's insurance policy.",
+      "section_heading": "4. CR-002 – Coverage approval required before repair assignment",
+      "parent_change_request": "CR-002",
+      "parent_requirement_id": null,
+      "extraction_method": "STRUCTURAL",
+      "needs_review": false,
+      "flags": [],
+      "possible_duplicate_of": [],
+      "change_request_id": "CR-002",
+      "change_request_title": "Coverage approval required before repair assignment",
+      "line_number": 38,
+      "change_from_current_behaviour": "Previously, repair assignment could proceed using verified damage evidence and contractor availability. The proposed change makes policy coverage approval an explicit prerequisite."
+    },
+    {
+      "requirement_id": "REQ-017",
+      "category": "FUNCTIONAL",
+      "origin": "ACCEPTANCE_CRITERION",
+      "description": "Obtain a positive coverage decision before creating a repair assignment.",
+      "source": "4. CR-002 – Coverage approval required before repair assignment / expected behaviour / acceptance criteria",
+      "source_text": "Obtain a positive coverage decision before creating a repair assignment.",
+      "section_heading": "4. CR-002 – Coverage approval required before repair assignment",
+      "parent_change_request": "CR-002",
+      "parent_requirement_id": "REQ-016",
+      "extraction_method": "STRUCTURAL",
+      "needs_review": false,
+      "flags": [],
+      "possible_duplicate_of": [],
+      "line_number": 42
+    },
+    {
+      "requirement_id": "REQ-018",
+      "category": "BUSINESS_RULE",
+      "origin": "ACCEPTANCE_CRITERION",
+      "description": "A claim with rejected, expired, pending or otherwise unconfirmed coverage must not proceed to contractor assignment.",
+      "source": "4. CR-002 – Coverage approval required before repair assignment / expected behaviour / acceptance criteria",
+      "source_text": "A claim with rejected, expired, pending or otherwise unconfirmed coverage must not proceed to contractor assignment.",
+      "section_heading": "4. CR-002 – Coverage approval required before repair assignment",
+      "parent_change_request": "CR-002",
+      "parent_requirement_id": "REQ-016",
+      "extraction_method": "STRUCTURAL",
+      "needs_review": false,
+      "flags": [],
+      "possible_duplicate_of": [],
+      "line_number": 43
+    },
+    {
+      "requirement_id": "REQ-019",
+      "category": "FUNCTIONAL",
+      "origin": "ACCEPTANCE_CRITERION",
+      "description": "The repair assignment must reference the relevant claim and coverage decision.",
+      "source": "4. CR-002 – Coverage approval required before repair assignment / expected behaviour / acceptance criteria",
+      "source_text": "The repair assignment must reference the relevant claim and coverage decision.",
+      "section_heading": "4. CR-002 – Coverage approval required before repair assignment",
+      "parent_change_request": "CR-002",
+      "parent_requirement_id": "REQ-016",
+      "extraction_method": "STRUCTURAL",
+      "needs_review": false,
+      "flags": [],
+      "possible_duplicate_of": [],
+      "line_number": 44
+    },
+    {
+      "requirement_id": "REQ-020",
+      "category": "FUNCTIONAL",
+      "origin": "ACCEPTANCE_CRITERION",
+      "description": "If coverage is corrected or withdrawn before assignment, re-evaluate whether assignment can proceed.",
+      "source": "4. CR-002 – Coverage approval required before repair assignment / expected behaviour / acceptance criteria",
+      "source_text": "If coverage is corrected or withdrawn before assignment, re-evaluate whether assignment can proceed.",
+      "section_heading": "4. CR-002 – Coverage approval required before repair assignment",
+      "parent_change_request": "CR-002",
+      "parent_requirement_id": "REQ-016",
+      "extraction_method": "STRUCTURAL",
+      "needs_review": false,
+      "flags": [],
+      "possible_duplicate_of": [],
+      "line_number": 45
+    },
+    {
+      "requirement_id": "REQ-021",
+      "category": "CONSTRAINT",
+      "origin": "DEPENDENCY_CONSTRAINT",
+      "description": "U5 gains a new dependency on U2 – Insurance Policy Coverage Verification.",
+      "source": "4. CR-002 – Coverage approval required before repair assignment / potential dependency impact",
+      "source_text": "U5 gains a new dependency on U2 – Insurance Policy Coverage Verification.",
+      "section_heading": "4. CR-002 – Coverage approval required before repair assignment",
+      "parent_change_request": "CR-002",
+      "parent_requirement_id": "REQ-016",
+      "extraction_method": "STRUCTURAL",
+      "needs_review": false,
+      "flags": [],
+      "possible_duplicate_of": [],
+      "line_number": 47
+    },
+    {
+      "requirement_id": "REQ-022",
+      "category": "CONSTRAINT",
+      "origin": "DEPENDENCY_CONSTRAINT",
+      "description": "U5 continues to depend on U4 for verified damage information and U6 for contractor availability and cost assessment.",
+      "source": "4. CR-002 – Coverage approval required before repair assignment / potential dependency impact",
+      "source_text": "U5 continues to depend on U4 for verified damage information and U6 for contractor availability and cost assessment.",
+      "section_heading": "4. CR-002 – Coverage approval required before repair assignment",
+      "parent_change_request": "CR-002",
+      "parent_requirement_id": "REQ-016",
+      "extraction_method": "STRUCTURAL",
+      "needs_review": false,
+      "flags": [],
+      "possible_duplicate_of": [],
+      "line_number": 48
+    },
+    {
+      "requirement_id": "REQ-023",
+      "category": "FUNCTIONAL",
+      "origin": "CHANGE_REQUEST",
+      "description": "Claims classified as high risk must undergo additional document verification before the final fraud investigation recommendation is issued.",
+      "source": "5. CR-003 – Additional evidence verification for high-risk claims / business requirement",
+      "source_text": "Claims classified as high risk must undergo additional document verification before the final fraud investigation recommendation is issued.",
+      "section_heading": "5. CR-003 – Additional evidence verification for high-risk claims",
+      "parent_change_request": "CR-003",
+      "parent_requirement_id": null,
+      "extraction_method": "STRUCTURAL",
+      "needs_review": false,
+      "flags": [],
+      "possible_duplicate_of": [],
+      "change_request_id": "CR-003",
+      "change_request_title": "Additional evidence verification for high-risk claims",
+      "line_number": 51,
+      "change_from_current_behaviour": "Previously, fraud risk assessment used the evidence verification output available from U4. The proposed change introduces an additional verification stage for high-risk claims."
+    },
+    {
+      "requirement_id": "REQ-024",
+      "category": "FUNCTIONAL",
+      "origin": "ACCEPTANCE_CRITERION",
+      "description": "Identify claims classified as high risk.",
+      "source": "5. CR-003 – Additional evidence verification for high-risk claims / expected behaviour / acceptance criteria",
+      "source_text": "Identify claims classified as high risk.",
+      "section_heading": "5. CR-003 – Additional evidence verification for high-risk claims",
+      "parent_change_request": "CR-003",
+      "parent_requirement_id": "REQ-023",
+      "extraction_method": "STRUCTURAL",
+      "needs_review": false,
+      "flags": [],
+      "possible_duplicate_of": [],
+      "line_number": 55
+    },
+    {
+      "requirement_id": "REQ-025",
+      "category": "FUNCTIONAL",
+      "origin": "ACCEPTANCE_CRITERION",
+      "description": "Route high-risk claims for additional document verification.",
+      "source": "5. CR-003 – Additional evidence verification for high-risk claims / expected behaviour / acceptance criteria",
+      "source_text": "Route high-risk claims for additional document verification.",
+      "section_heading": "5. CR-003 – Additional evidence verification for high-risk claims",
+      "parent_change_request": "CR-003",
+      "parent_requirement_id": "REQ-023",
+      "extraction_method": "STRUCTURAL",
+      "needs_review": false,
+      "flags": [],
+      "possible_duplicate_of": [],
+      "line_number": 56
+    },
+    {
+      "requirement_id": "REQ-026",
+      "category": "FUNCTIONAL",
+      "origin": "ACCEPTANCE_CRITERION",
+      "description": "Associate the additional verification result with the original claim.",
+      "source": "5. CR-003 – Additional evidence verification for high-risk claims / expected behaviour / acceptance criteria",
+      "source_text": "Associate the additional verification result with the original claim.",
+      "section_heading": "5. CR-003 – Additional evidence verification for high-risk claims",
+      "parent_change_request": "CR-003",
+      "parent_requirement_id": "REQ-023",
+      "extraction_method": "STRUCTURAL",
+      "needs_review": false,
+      "flags": [],
+      "possible_duplicate_of": [],
+      "line_number": 57
+    },
+    {
+      "requirement_id": "REQ-027",
+      "category": "FUNCTIONAL",
+      "origin": "ACCEPTANCE_CRITERION",
+      "description": "Do not finalise the fraud investigation recommendation until the additional verification result is available.",
+      "source": "5. CR-003 – Additional evidence verification for high-risk claims / expected behaviour / acceptance criteria",
+      "source_text": "Do not finalise the fraud investigation recommendation until the additional verification result is available.",
+      "section_heading": "5. CR-003 – Additional evidence verification for high-risk claims",
+      "parent_change_request": "CR-003",
+      "parent_requirement_id": "REQ-023",
+      "extraction_method": "STRUCTURAL",
+      "needs_review": false,
+      "flags": [],
+      "possible_duplicate_of": [],
+      "line_number": 58
+    },
+    {
+      "requirement_id": "REQ-028",
+      "category": "FUNCTIONAL",
+      "origin": "ACCEPTANCE_CRITERION",
+      "description": "Claims not classified as high risk may continue using the existing evidence verification process, subject to the approved workflow.",
+      "source": "5. CR-003 – Additional evidence verification for high-risk claims / expected behaviour / acceptance criteria",
+      "source_text": "Claims not classified as high risk may continue using the existing evidence verification process, subject to the approved workflow.",
+      "section_heading": "5. CR-003 – Additional evidence verification for high-risk claims",
+      "parent_change_request": "CR-003",
+      "parent_requirement_id": "REQ-023",
+      "extraction_method": "STRUCTURAL",
+      "needs_review": false,
+      "flags": [],
+      "possible_duplicate_of": [],
+      "line_number": 59
+    },
+    {
+      "requirement_id": "REQ-029",
+      "category": "CONSTRAINT",
+      "origin": "DEPENDENCY_CONSTRAINT",
+      "description": "U3 gains a dependency on a new capability, provisionally U7 – Enhanced Evidence Verification for High-Risk Claims.",
+      "source": "5. CR-003 – Additional evidence verification for high-risk claims / potential dependency impact",
+      "source_text": "U3 gains a dependency on a new capability, provisionally U7 – Enhanced Evidence Verification for High-Risk Claims.",
+      "section_heading": "5. CR-003 – Additional evidence verification for high-risk claims",
+      "parent_change_request": "CR-003",
+      "parent_requirement_id": "REQ-023",
+      "extraction_method": "STRUCTURAL",
+      "needs_review": false,
+      "flags": [],
+      "possible_duplicate_of": [],
+      "line_number": 61
+    },
+    {
+      "requirement_id": "REQ-030",
+      "category": "CONSTRAINT",
+      "origin": "DEPENDENCY_CONSTRAINT",
+      "description": "U3 continues to depend on U4 for initial claim evidence verification.",
+      "source": "5. CR-003 – Additional evidence verification for high-risk claims / potential dependency impact",
+      "source_text": "U3 continues to depend on U4 for initial claim evidence verification.",
+      "section_heading": "5. CR-003 – Additional evidence verification for high-risk claims",
+      "parent_change_request": "CR-003",
+      "parent_requirement_id": "REQ-023",
+      "extraction_method": "STRUCTURAL",
+      "needs_review": false,
+      "flags": [],
+      "possible_duplicate_of": [],
+      "line_number": 62
+    },
+    {
+      "requirement_id": "REQ-031",
+      "category": "CONSTRAINT",
+      "origin": "DEPENDENCY_CONSTRAINT",
+      "description": "U7 is proposed because the baseline does not explicitly describe this additional verification stage.",
+      "source": "5. CR-003 – Additional evidence verification for high-risk claims / potential dependency impact",
+      "source_text": "U7 is proposed because the baseline does not explicitly describe this additional verification stage.",
+      "section_heading": "5. CR-003 – Additional evidence verification for high-risk claims",
+      "parent_change_request": "CR-003",
+      "parent_requirement_id": "REQ-023",
+      "extraction_method": "STRUCTURAL",
+      "needs_review": false,
+      "flags": [],
+      "possible_duplicate_of": [],
+      "line_number": 63
+    },
+    {
+      "requirement_id": "REQ-032",
+      "category": "CONSTRAINT",
+      "origin": "DEPENDENCY_CONSTRAINT",
+      "description": "U1 – Claim Approval: initial prerequisites U2, U3; proposed prerequisites U2; U3 conditionally; change: U3 becomes conditional under CR-001",
+      "source": "6. Dependency baseline and proposed changes / dependency table row",
+      "source_text": "U1 – Claim Approval | U2, U3 | U2; U3 conditionally | U3 becomes conditional under CR-001",
+      "section_heading": "6. Dependency baseline and proposed changes",
+      "parent_change_request": "CR-001",
+      "parent_requirement_id": null,
+      "extraction_method": "STRUCTURAL",
+      "needs_review": false,
+      "flags": [],
+      "possible_duplicate_of": [],
+      "line_number": 71,
+      "table_row": {
+        "dependent": "U1 – Claim Approval",
+        "initial": "U2, U3",
+        "proposed": "U2; U3 conditionally",
+        "change": "U3 becomes conditional under CR-001"
+      }
+    },
+    {
+      "requirement_id": "REQ-033",
+      "category": "CONSTRAINT",
+      "origin": "DEPENDENCY_CONSTRAINT",
+      "description": "U3 – Fraud Risk Assessment: initial prerequisites U4; proposed prerequisites U4, U7; change: New dependency under CR-003",
+      "source": "6. Dependency baseline and proposed changes / dependency table row",
+      "source_text": "U3 – Fraud Risk Assessment | U4 | U4, U7 | New dependency under CR-003",
+      "section_heading": "6. Dependency baseline and proposed changes",
+      "parent_change_request": "CR-003",
+      "parent_requirement_id": null,
+      "extraction_method": "STRUCTURAL",
+      "needs_review": false,
+      "flags": [],
+      "possible_duplicate_of": [],
+      "line_number": 71,
+      "table_row": {
+        "dependent": "U3 – Fraud Risk Assessment",
+        "initial": "U4",
+        "proposed": "U4, U7",
+        "change": "New dependency under CR-003"
+      }
+    },
+    {
+      "requirement_id": "REQ-034",
+      "category": "CONSTRAINT",
+      "origin": "DEPENDENCY_CONSTRAINT",
+      "description": "U5 – Repair Assignment: initial prerequisites U6, U4; proposed prerequisites U6, U4, U2; change: New dependency under CR-002",
+      "source": "6. Dependency baseline and proposed changes / dependency table row",
+      "source_text": "U5 – Repair Assignment | U6, U4 | U6, U4, U2 | New dependency under CR-002",
+      "section_heading": "6. Dependency baseline and proposed changes",
+      "parent_change_request": "CR-002",
+      "parent_requirement_id": null,
+      "extraction_method": "STRUCTURAL",
+      "needs_review": false,
+      "flags": [],
+      "possible_duplicate_of": [],
+      "line_number": 71,
+      "table_row": {
+        "dependent": "U5 – Repair Assignment",
+        "initial": "U6, U4",
+        "proposed": "U6, U4, U2",
+        "change": "New dependency under CR-002"
+      }
+    },
+    {
+      "requirement_id": "REQ-035",
+      "category": "FUNCTIONAL",
+      "origin": "PROPOSED_STORY_SPECIFICATION",
+      "description": "As a claims investigation specialist, I want additional evidence documents for high-risk claims to be verified so that the fraud investigation recommendation is based on sufficiently reviewed information.",
+      "source": "7. Proposed new user story U7 > Enhanced Evidence Verification for High-Risk Claims / story",
+      "source_text": "As a claims investigation specialist, I want additional evidence documents for high-risk claims to be verified so that the fraud investigation recommendation is based on sufficiently reviewed information.",
+      "section_heading": "7. Proposed new user story U7 > Enhanced Evidence Verification for High-Risk Claims",
+      "parent_change_request": "CR-003",
+      "parent_requirement_id": null,
+      "extraction_method": "STRUCTURAL",
+      "needs_review": true,
+      "flags": [],
+      "possible_duplicate_of": [],
+      "line_number": 74,
+      "candidate_label": "U7",
+      "candidate_title": "Enhanced Evidence Verification for High-Risk Claims",
+      "related_change_requests": [
+        "CR-003"
+      ]
+    },
+    {
+      "requirement_id": "REQ-036",
+      "category": "FUNCTIONAL",
+      "origin": "ACCEPTANCE_CRITERION",
+      "description": "Receive a request containing the claim reference and evidence requiring additional verification.",
+      "source": "7. Proposed new user story U7 > Enhanced Evidence Verification for High-Risk Claims / acceptance criteria",
+      "source_text": "Receive a request containing the claim reference and evidence requiring additional verification.",
+      "section_heading": "7. Proposed new user story U7 > Enhanced Evidence Verification for High-Risk Claims",
+      "parent_change_request": "CR-003",
+      "parent_requirement_id": "REQ-035",
+      "extraction_method": "STRUCTURAL",
+      "needs_review": false,
+      "flags": [],
+      "possible_duplicate_of": [],
+      "parent_story_candidate": "U7",
+      "line_number": 76
+    },
+    {
+      "requirement_id": "REQ-037",
+      "category": "FUNCTIONAL",
+      "origin": "ACCEPTANCE_CRITERION",
+      "description": "Check that requested documents are associated with the correct claim.",
+      "source": "7. Proposed new user story U7 > Enhanced Evidence Verification for High-Risk Claims / acceptance criteria",
+      "source_text": "Check that requested documents are associated with the correct claim.",
+      "section_heading": "7. Proposed new user story U7 > Enhanced Evidence Verification for High-Risk Claims",
+      "parent_change_request": "CR-003",
+      "parent_requirement_id": "REQ-035",
+      "extraction_method": "STRUCTURAL",
+      "needs_review": false,
+      "flags": [],
+      "possible_duplicate_of": [],
+      "parent_story_candidate": "U7",
+      "line_number": 77
+    },
+    {
+      "requirement_id": "REQ-038",
+      "category": "FUNCTIONAL",
+      "origin": "ACCEPTANCE_CRITERION",
+      "description": "Identify missing, unreadable or inconsistent information and record the verification outcome.",
+      "source": "7. Proposed new user story U7 > Enhanced Evidence Verification for High-Risk Claims / acceptance criteria",
+      "source_text": "Identify missing, unreadable or inconsistent information and record the verification outcome.",
+      "section_heading": "7. Proposed new user story U7 > Enhanced Evidence Verification for High-Risk Claims",
+      "parent_change_request": "CR-003",
+      "parent_requirement_id": "REQ-035",
+      "extraction_method": "STRUCTURAL",
+      "needs_review": false,
+      "flags": [],
+      "possible_duplicate_of": [],
+      "parent_story_candidate": "U7",
+      "line_number": 78
+    },
+    {
+      "requirement_id": "REQ-039",
+      "category": "FUNCTIONAL",
+      "origin": "ACCEPTANCE_CRITERION",
+      "description": "Make the verification result available to U3.",
+      "source": "7. Proposed new user story U7 > Enhanced Evidence Verification for High-Risk Claims / acceptance criteria",
+      "source_text": "Make the verification result available to U3.",
+      "section_heading": "7. Proposed new user story U7 > Enhanced Evidence Verification for High-Risk Claims",
+      "parent_change_request": "CR-003",
+      "parent_requirement_id": "REQ-035",
+      "extraction_method": "STRUCTURAL",
+      "needs_review": false,
+      "flags": [],
+      "possible_duplicate_of": [],
+      "parent_story_candidate": "U7",
+      "line_number": 79
+    },
+    {
+      "requirement_id": "REQ-040",
+      "category": "FUNCTIONAL",
+      "origin": "ACCEPTANCE_CRITERION",
+      "description": "Do not mark verification complete when required documents are missing or unreadable.",
+      "source": "7. Proposed new user story U7 > Enhanced Evidence Verification for High-Risk Claims / acceptance criteria",
+      "source_text": "Do not mark verification complete when required documents are missing or unreadable.",
+      "section_heading": "7. Proposed new user story U7 > Enhanced Evidence Verification for High-Risk Claims",
+      "parent_change_request": "CR-003",
+      "parent_requirement_id": "REQ-035",
+      "extraction_method": "STRUCTURAL",
+      "needs_review": false,
+      "flags": [],
+      "possible_duplicate_of": [],
+      "parent_story_candidate": "U7",
+      "line_number": 80
+    },
+    {
+      "requirement_id": "REQ-041",
+      "category": "FUNCTIONAL",
+      "origin": "ACCEPTANCE_CRITERION",
+      "description": "Maintain a traceable record of the verification result.",
+      "source": "7. Proposed new user story U7 > Enhanced Evidence Verification for High-Risk Claims / acceptance criteria",
+      "source_text": "Maintain a traceable record of the verification result.",
+      "section_heading": "7. Proposed new user story U7 > Enhanced Evidence Verification for High-Risk Claims",
+      "parent_change_request": "CR-003",
+      "parent_requirement_id": "REQ-035",
+      "extraction_method": "STRUCTURAL",
+      "needs_review": false,
+      "flags": [],
+      "possible_duplicate_of": [],
+      "parent_story_candidate": "U7",
+      "line_number": 81
+    },
+    {
+      "requirement_id": "REQ-042",
+      "category": "CONSTRAINT",
+      "origin": "DEPENDENCY_CONSTRAINT",
+      "description": "Proposed dependency: U7 is required by U3 for claims classified as high risk.",
+      "source": "7. Proposed new user story U7 > Enhanced Evidence Verification for High-Risk Claims / proposed dependency",
+      "source_text": "Proposed dependency: U7 is required by U3 for claims classified as high risk.",
+      "section_heading": "7. Proposed new user story U7 > Enhanced Evidence Verification for High-Risk Claims",
+      "parent_change_request": "CR-003",
+      "parent_requirement_id": "REQ-035",
+      "extraction_method": "STRUCTURAL",
+      "needs_review": false,
+      "flags": [],
+      "possible_duplicate_of": [],
+      "related_change_requests": [
+        "CR-003"
+      ],
+      "line_number": 82,
+      "candidate_label": "U7"
+    },
+    {
+      "requirement_id": "REQ-043",
+      "category": "OPEN_QUESTION",
+      "origin": "OPEN_QUESTION",
+      "description": "Does “below €500” exclude claims valued at exactly €500?",
+      "source": "8. Assumptions and open questions / assumptions and open questions",
+      "source_text": "Does “below €500” exclude claims valued at exactly €500? The wording currently means strictly less than €500.",
+      "section_heading": "8. Assumptions and open questions",
+      "parent_change_request": "CR-001",
+      "parent_requirement_id": null,
+      "extraction_method": "STRUCTURAL",
+      "needs_review": true,
+      "flags": [],
+      "possible_duplicate_of": [],
+      "related_change_requests": [
+        "CR-001"
+      ],
+      "link_basis": "SHARED_FIGURE",
+      "line_number": 84
+    },
+    {
+      "requirement_id": "REQ-044",
+      "category": "ASSUMPTION",
+      "origin": "ASSUMPTION",
+      "description": "The wording currently means strictly less than €500.",
+      "source": "8. Assumptions and open questions / assumption embedded in open question",
+      "source_text": "The wording currently means strictly less than €500.",
+      "section_heading": "8. Assumptions and open questions",
+      "parent_change_request": "CR-001",
+      "parent_requirement_id": null,
+      "extraction_method": "STRUCTURAL",
+      "needs_review": true,
+      "flags": [],
+      "possible_duplicate_of": [],
+      "related_change_requests": [
+        "CR-001"
+      ],
+      "link_basis": "SHARED_FIGURE",
+      "related_open_question": "REQ-043",
+      "line_number": 84
+    },
+    {
+      "requirement_id": "REQ-045",
+      "category": "OPEN_QUESTION",
+      "origin": "OPEN_QUESTION",
+      "description": "What precise policy characteristics qualify a claim as low risk for automatic approval?",
+      "source": "8. Assumptions and open questions / assumptions and open questions",
+      "source_text": "What precise policy characteristics qualify a claim as low risk for automatic approval?",
+      "section_heading": "8. Assumptions and open questions",
+      "parent_change_request": null,
+      "parent_requirement_id": null,
+      "extraction_method": "STRUCTURAL",
+      "needs_review": true,
+      "flags": [],
+      "possible_duplicate_of": [],
+      "related_change_requests": [
+        "CR-001"
+      ],
+      "link_basis": "LEXICAL_SIMILARITY",
+      "line_number": 85
+    },
+    {
+      "requirement_id": "REQ-046",
+      "category": "OPEN_QUESTION",
+      "origin": "OPEN_QUESTION",
+      "description": "Which component supplies the verified claim value used by CR-001?",
+      "source": "8. Assumptions and open questions / assumptions and open questions",
+      "source_text": "Which component supplies the verified claim value used by CR-001?",
+      "section_heading": "8. Assumptions and open questions",
+      "parent_change_request": "CR-001",
+      "parent_requirement_id": null,
+      "extraction_method": "STRUCTURAL",
+      "needs_review": true,
+      "flags": [],
+      "possible_duplicate_of": [],
+      "related_change_requests": [
+        "CR-001"
+      ],
+      "link_basis": "EXPLICIT_CR_REFERENCE",
+      "line_number": 86
+    },
+    {
+      "requirement_id": "REQ-047",
+      "category": "OPEN_QUESTION",
+      "origin": "OPEN_QUESTION",
+      "description": "Does CR-001 bypass only the separate fraud risk assessment, or any other investigation controls as well?",
+      "source": "8. Assumptions and open questions / assumptions and open questions",
+      "source_text": "Does CR-001 bypass only the separate fraud risk assessment, or any other investigation controls as well?",
+      "section_heading": "8. Assumptions and open questions",
+      "parent_change_request": "CR-001",
+      "parent_requirement_id": null,
+      "extraction_method": "STRUCTURAL",
+      "needs_review": true,
+      "flags": [],
+      "possible_duplicate_of": [],
+      "related_change_requests": [
+        "CR-001"
+      ],
+      "link_basis": "EXPLICIT_CR_REFERENCE",
+      "line_number": 87
+    },
+    {
+      "requirement_id": "REQ-048",
+      "category": "OPEN_QUESTION",
+      "origin": "OPEN_QUESTION",
+      "description": "Which coverage statuses count as confirmed approval for CR-002?",
+      "source": "8. Assumptions and open questions / assumptions and open questions",
+      "source_text": "Which coverage statuses count as confirmed approval for CR-002?",
+      "section_heading": "8. Assumptions and open questions",
+      "parent_change_request": "CR-002",
+      "parent_requirement_id": null,
+      "extraction_method": "STRUCTURAL",
+      "needs_review": true,
+      "flags": [],
+      "possible_duplicate_of": [],
+      "related_change_requests": [
+        "CR-002"
+      ],
+      "link_basis": "EXPLICIT_CR_REFERENCE",
+      "line_number": 88
+    },
+    {
+      "requirement_id": "REQ-049",
+      "category": "OPEN_QUESTION",
+      "origin": "OPEN_QUESTION",
+      "description": "What documents and verification checks are required by U7?",
+      "source": "8. Assumptions and open questions / assumptions and open questions",
+      "source_text": "What documents and verification checks are required by U7?",
+      "section_heading": "8. Assumptions and open questions",
+      "parent_change_request": "CR-003",
+      "parent_requirement_id": null,
+      "extraction_method": "STRUCTURAL",
+      "needs_review": true,
+      "flags": [],
+      "possible_duplicate_of": [],
+      "related_change_requests": [
+        "CR-003"
+      ],
+      "link_basis": "STORY_LABEL_REFERENCE",
+      "line_number": 89
+    },
+    {
+      "requirement_id": "REQ-050",
+      "category": "OPEN_QUESTION",
+      "origin": "OPEN_QUESTION",
+      "description": "Can a high-risk claim proceed if additional verification is inconclusive, or must it remain on hold for manual review?",
+      "source": "8. Assumptions and open questions / assumptions and open questions",
+      "source_text": "Can a high-risk claim proceed if additional verification is inconclusive, or must it remain on hold for manual review?",
+      "section_heading": "8. Assumptions and open questions",
+      "parent_change_request": null,
+      "parent_requirement_id": null,
+      "extraction_method": "STRUCTURAL",
+      "needs_review": true,
+      "flags": [],
+      "possible_duplicate_of": [],
+      "related_change_requests": [
+        "CR-003"
+      ],
+      "link_basis": "LEXICAL_SIMILARITY",
+      "line_number": 90
+    },
+    {
+      "requirement_id": "REQ-051",
+      "category": "OPEN_QUESTION",
+      "origin": "OPEN_QUESTION",
+      "description": "Should U7 be a separate Jira story or an extension of U4?",
+      "source": "8. Assumptions and open questions / assumptions and open questions",
+      "source_text": "Should U7 be a separate Jira story or an extension of U4? Product Owner confirmation is required.",
+      "section_heading": "8. Assumptions and open questions",
+      "parent_change_request": "CR-003",
+      "parent_requirement_id": null,
+      "extraction_method": "STRUCTURAL",
+      "needs_review": true,
+      "flags": [],
+      "possible_duplicate_of": [],
+      "related_change_requests": [
+        "CR-003"
+      ],
+      "link_basis": "STORY_LABEL_REFERENCE",
+      "line_number": 91,
+      "note": "Product Owner confirmation is required."
+    },
+    {
+      "requirement_id": "REQ-052",
+      "category": "CONSTRAINT",
+      "origin": "SCOPE_CONSTRAINT",
+      "description": "These changes describe proposed business behaviour and do not authorise automatic Jira updates.",
+      "source": "9. Scope and implementation safeguards / scope",
+      "source_text": "These changes describe proposed business behaviour and do not authorise automatic Jira updates.",
+      "section_heading": "9. Scope and implementation safeguards",
+      "parent_change_request": null,
+      "parent_requirement_id": null,
+      "extraction_method": "STRUCTURAL",
+      "needs_review": false,
+      "flags": [],
+      "possible_duplicate_of": [],
+      "line_number": 93
+    },
+    {
+      "requirement_id": "REQ-053",
+      "category": "CONSTRAINT",
+      "origin": "SCOPE_CONSTRAINT",
+      "description": "All dependency changes and proposed new stories require Product Owner review and approval.",
+      "source": "9. Scope and implementation safeguards / scope",
+      "source_text": "All dependency changes and proposed new stories require Product Owner review and approval.",
+      "section_heading": "9. Scope and implementation safeguards",
+      "parent_change_request": null,
+      "parent_requirement_id": null,
+      "extraction_method": "STRUCTURAL",
+      "needs_review": false,
+      "flags": [],
+      "possible_duplicate_of": [],
+      "line_number": 94
+    },
+    {
+      "requirement_id": "REQ-054",
+      "category": "CONSTRAINT",
+      "origin": "SCOPE_CONSTRAINT",
+      "description": "Existing policy, regulatory, security and audit controls remain in force unless an explicitly approved requirement changes them.",
+      "source": "9. Scope and implementation safeguards / scope",
+      "source_text": "Existing policy, regulatory, security and audit controls remain in force unless an explicitly approved requirement changes them.",
+      "section_heading": "9. Scope and implementation safeguards",
+      "parent_change_request": null,
+      "parent_requirement_id": null,
+      "extraction_method": "STRUCTURAL",
+      "needs_review": false,
+      "flags": [],
+      "possible_duplicate_of": [],
+      "line_number": 95
+    },
+    {
+      "requirement_id": "REQ-055",
+      "category": "CONSTRAINT",
+      "origin": "SCOPE_CONSTRAINT",
+      "description": "A Jira link alone may not represent a conditional dependency. Store the condition and rationale as dependency metadata.",
+      "source": "9. Scope and implementation safeguards / scope",
+      "source_text": "A Jira link alone may not represent a conditional dependency. Store the condition and rationale as dependency metadata.",
+      "section_heading": "9. Scope and implementation safeguards",
+      "parent_change_request": null,
+      "parent_requirement_id": null,
+      "extraction_method": "STRUCTURAL",
+      "needs_review": false,
+      "flags": [],
+      "possible_duplicate_of": [],
+      "line_number": 96
+    },
+    {
+      "requirement_id": "REQ-056",
+      "category": "CONSTRAINT",
+      "origin": "SCOPE_CONSTRAINT",
+      "description": "Distinguish confirmed dependencies from potential dependencies requiring Product Owner review.",
+      "source": "9. Scope and implementation safeguards / scope",
+      "source_text": "Distinguish confirmed dependencies from potential dependencies requiring Product Owner review.",
+      "section_heading": "9. Scope and implementation safeguards",
+      "parent_change_request": null,
+      "parent_requirement_id": null,
+      "extraction_method": "STRUCTURAL",
+      "needs_review": false,
+      "flags": [],
+      "possible_duplicate_of": [],
+      "line_number": 97
+    }
+  ],
+  "change_analysis": {
+    "impacts": [
+      {
+        "issue_key": "SDBP-2",
+        "summary": "Claim Approval and Settlement Decision",
+        "classification": "DIRECT_FUNCTIONAL_CHANGE",
+        "impact_type": "FUNCTIONAL_CHANGE",
+        "related_requirements": [
+          "REQ-007"
+        ],
+        "parent_change_requests": [
+          "CR-001"
+        ],
+        "contributing_assessments": [
+          "SDBP-2/CR-001"
+        ],
+        "current_behaviour": "All claims were required to undergo fraud risk assessment before approval.",
+        "required_behaviour": "Qualifying low-value claims may bypass the separate fraud risk assessment if they meet certain policy characteristics.",
+        "gap": "The current story does not account for the automatic approval path for low-value claims.",
+        "recommended_change": "The story should include the logic to determine if a claim qualifies for automatic approval based on the verified claim value and policy characteristics, and handle the approval path accordingly.",
+        "evidence": "Claims with a verified value below €500 and low-risk policy characteristics may be automatically approved without a separate fraud risk assessment.",
+        "reason": "The change request introduces a new approval path that the story is responsible for enforcing. The story must now include the logic to evaluate claims against the new criteria and handle the automatic approval process.",
+        "confidence": 0.9,
+        "needs_review": true,
+        "review_status": "REQUIRES_PRODUCT_OWNER_REVIEW",
+        "blocking_open_questions": [],
+        "assessments": [
+          "SDBP-2/CR-001",
+          "SDBP-2/CR-002",
+          "SDBP-2/CR-003"
+        ]
+      },
+      {
+        "issue_key": "SDBP-3",
+        "summary": "Insurance Policy Coverage Verification",
+        "classification": "DEPENDENCY_ONLY",
+        "impact_type": "DEPENDENCY_ONLY",
+        "related_requirements": [],
+        "parent_change_requests": [],
+        "contributing_assessments": [
+          "SDBP-3/CR-002"
+        ],
+        "current_behaviour": "Verify the customer's active insurance policy, identify the applicable coverage type, check policy dates, and verify coverage. Return a coverage decision and maximum eligible compensation.",
+        "required_behaviour": "The story's existing output is consumed as a prerequisite by another changed story.",
+        "gap": "The current story verifies policy coverage but does not explicitly state that a positive decision is required before proceeding to repair assignment.",
+        "recommended_change": "No functional change to this story; the dependency is handled in dependency analysis.",
+        "evidence": "Obtain a positive coverage decision before creating a repair assignment.",
+        "reason": "CR-002 changes a dependency in which SDBP-3 is only the prerequisite.",
+        "confidence": 0.9,
+        "needs_review": true,
+        "review_status": "REQUIRES_PRODUCT_OWNER_REVIEW",
+        "blocking_open_questions": [],
+        "assessments": [
+          "SDBP-3/CR-002",
+          "SDBP-3/CR-001",
+          "SDBP-3/CR-003"
+        ]
+      },
+      {
+        "issue_key": "SDBP-4",
+        "summary": "Fraud Risk Assessment",
+        "classification": "DIRECT_FUNCTIONAL_CHANGE",
+        "impact_type": "FUNCTIONAL_CHANGE",
+        "related_requirements": [
+          "REQ-023"
+        ],
+        "parent_change_requests": [
+          "CR-003"
+        ],
+        "contributing_assessments": [
+          "SDBP-4/CR-003"
+        ],
+        "current_behaviour": "Classify claims as low, medium or high risk. Send high-risk claims for investigation.",
+        "required_behaviour": "Classify claims as low, medium or high risk. Send high-risk claims for additional document verification before final fraud investigation recommendation is issued.",
+        "gap": "The current story does not include the additional document verification step for high-risk claims.",
+        "recommended_change": "Update the story to include the additional document verification step for high-risk claims before sending them for investigation.",
+        "evidence": "Claims classified as high risk must undergo additional document verification before the final fraud investigation recommendation is issued.",
+        "reason": "The change request directly alters the functionality of the story by requiring an additional step in the process for high-risk claims. The story is responsible for classifying and sending claims for investigation, so it must now enforce this new condition.",
+        "confidence": 0.9,
+        "needs_review": true,
+        "review_status": "REQUIRES_PRODUCT_OWNER_REVIEW",
+        "blocking_open_questions": [],
+        "assessments": [
+          "SDBP-4/CR-003",
+          "SDBP-4/CR-001",
+          "SDBP-4/CR-002"
+        ]
+      },
+      {
+        "issue_key": "SDBP-5",
+        "summary": "Claim Evidence Verification",
+        "classification": "REVIEW_REQUIRED",
+        "impact_type": "REVIEW_REQUIRED",
+        "related_requirements": [
+          "REQ-023"
+        ],
+        "parent_change_requests": [
+          "CR-003"
+        ],
+        "contributing_assessments": [
+          "SDBP-5/CR-003"
+        ],
+        "current_behaviour": "The story currently covers the validation of evidence submitted by customers, including verifying that required evidence has been submitted.",
+        "required_behaviour": "The story must now include the routing of high-risk claims for additional document verification.",
+        "gap": "The current story does not explicitly mention the routing of high-risk claims for additional verification, which is a new requirement.",
+        "recommended_change": "Product Owner clarification required before any change is proposed.",
+        "evidence": "Route high-risk claims for additional document verification.",
+        "reason": "An open question asks whether a proposed capability belongs to this story or is separate.; The model proposed a functional change, but the document states that this story's dependency relationship is unchanged; the claim is recorded, not applied.",
+        "confidence": 0.6,
+        "needs_review": true,
+        "review_status": "REQUIRES_PRODUCT_OWNER_REVIEW",
+        "blocking_open_questions": [
+          "REQ-051"
+        ],
+        "assessments": [
+          "SDBP-5/CR-003",
+          "SDBP-5/CR-001",
+          "SDBP-5/CR-002"
+        ]
+      },
+      {
+        "issue_key": "SDBP-6",
+        "summary": "Repair Assignment and Contractor Selection",
+        "classification": "DIRECT_FUNCTIONAL_CHANGE",
+        "impact_type": "FUNCTIONAL_CHANGE",
+        "related_requirements": [
+          "REQ-016"
+        ],
+        "parent_change_requests": [
+          "CR-002"
+        ],
+        "contributing_assessments": [
+          "SDBP-6/CR-002"
+        ],
+        "current_behaviour": "Previously, repair assignment could proceed using verified damage evidence and contractor availability.",
+        "required_behaviour": "The system must now ensure a positive coverage decision is obtained before proceeding with repair assignment.",
+        "gap": "The current story does not explicitly enforce the requirement for a positive coverage decision before assigning a repair job.",
+        "recommended_change": "The story should be updated to include the requirement for a positive coverage decision as a prerequisite for repair assignment.",
+        "evidence": "Obtain a positive coverage decision before creating a repair assignment.",
+        "reason": "The change request directly alters the functionality of the story by adding a new condition that must be met before proceeding with the repair assignment.",
+        "confidence": 0.9,
+        "needs_review": true,
+        "review_status": "REQUIRES_PRODUCT_OWNER_REVIEW",
+        "blocking_open_questions": [],
+        "assessments": [
+          "SDBP-6/CR-002",
+          "SDBP-6/CR-001",
+          "SDBP-6/CR-003"
+        ]
+      },
+      {
+        "issue_key": "SDBP-7",
+        "summary": "Contractor Availability and Cost Assessment",
+        "classification": "NO_FUNCTIONAL_CHANGE",
+        "impact_type": "NO_CHANGE",
+        "related_requirements": [],
+        "parent_change_requests": [],
+        "contributing_assessments": [
+          "SDBP-7/CR-001",
+          "SDBP-7/CR-002",
+          "SDBP-7/CR-003"
+        ],
+        "current_behaviour": "The story currently covers evaluating contractor availability, checking service areas, retrieving appointment slots, obtaining repair estimates, comparing estimates against configured limits, and returning eligible contractors and their estimated costs.",
+        "required_behaviour": "The change request introduces a new automatic approval path for claims below €500 with low-risk policy characteristics, bypassing the separate fraud risk assessment.",
+        "gap": "The story's responsibility is related to contractor management and does not involve claims or fraud risk assessments.",
+        "recommended_change": "No change justified by the available evidence.",
+        "evidence": "Claims with a verified value below €500 and low-risk policy characteristics may be automatically approved without a separate fraud risk assessment.",
+        "reason": "The story's responsibility is to manage contractors and their availability, not to handle claims or fraud risk assessments. The change request introduces a new process for claims, which is outside the scope of this story.",
+        "confidence": 0.9,
+        "needs_review": false,
+        "review_status": "NO_REVIEW_FLAGGED",
+        "blocking_open_questions": [],
+        "assessments": [
+          "SDBP-7/CR-001",
+          "SDBP-7/CR-002",
+          "SDBP-7/CR-003"
+        ]
+      }
+    ],
+    "assessments": [
+      {
+        "assessment_id": "SDBP-2/CR-001",
+        "issue_key": "SDBP-2",
+        "issue_summary": "Claim Approval and Settlement Decision",
+        "change_request_id": "CR-001",
+        "parent_change_request": "CR-001",
+        "requirement_id": "REQ-007",
+        "supporting_requirement_ids": [
+          "REQ-008",
+          "REQ-009",
+          "REQ-010",
+          "REQ-011",
+          "REQ-012",
+          "REQ-013",
+          "REQ-014",
+          "REQ-032"
+        ],
+        "classification": "DIRECT_FUNCTIONAL_CHANGE",
+        "classification_source": "LLM_CORROBORATED_BY_DOCUMENT_STRUCTURE",
+        "llm_classification": "DIRECT_FUNCTIONAL_CHANGE",
+        "structural_role": "DEPENDENT_CHANGED",
+        "requirement_evidence": {
+          "requirement_id": "REQ-007",
+          "quote": "Claims with a verified value below €500 and low-risk policy characteristics may be automatically approved without a separate fraud risk assessment.",
+          "verified": true,
+          "basis": "CHANGE_REQUEST_STATEMENT"
+        },
+        "dependency_evidence": [
+          {
+            "requirement_id": "REQ-013",
+            "text": "U1 continues to depend on U2 for policy coverage verification."
+          },
+          {
+            "requirement_id": "REQ-032",
+            "text": "U1 – Claim Approval | U2, U3 | U2; U3 conditionally | U3 becomes conditional under CR-001"
+          },
+          {
+            "requirement_id": "REQ-014",
+            "text": "U1's dependency on U3 becomes conditional: U3 is required for claims outside the automatic approval criteria."
+          }
+        ],
+        "story_responsibility_evidence": {
+          "quote": "As an insurance claims manager , I want the system to determine whether a claim can be approved and settled so that customers receive compensation according to their insurance policy. Receive the policy coverage decision.",
+          "source": "JIRA_TEXT_BEST_MATCH",
+          "verified": false,
+          "note": "Real Jira text selected by overlap with the change request; the model did not supply a verifiable quote."
+        },
+        "current_behaviour": "All claims were required to undergo fraud risk assessment before approval.",
+        "required_behaviour": "Qualifying low-value claims may bypass the separate fraud risk assessment if they meet certain policy characteristics.",
+        "gap": "The current story does not account for the automatic approval path for low-value claims.",
+        "recommended_change": "The story should include the logic to determine if a claim qualifies for automatic approval based on the verified claim value and policy characteristics, and handle the approval path accordingly.",
+        "explanation": "The change request introduces a new approval path that the story is responsible for enforcing. The story must now include the logic to evaluate claims against the new criteria and handle the automatic approval process.",
+        "reasons": [],
+        "confidence": 0.9,
+        "uncertainty": "Unresolved: REQ-015, REQ-043, REQ-044, REQ-045, REQ-046, REQ-047.",
+        "needs_review": true,
+        "blocking_open_questions": [],
+        "model_disagreement": false,
+        "model_suggestion": null,
+        "review_status": "REQUIRES_PRODUCT_OWNER_REVIEW"
+      },
+      {
+        "assessment_id": "SDBP-3/CR-001",
+        "issue_key": "SDBP-3",
+        "issue_summary": "Insurance Policy Coverage Verification",
+        "change_request_id": "CR-001",
+        "parent_change_request": "CR-001",
+        "requirement_id": "REQ-007",
+        "supporting_requirement_ids": [
+          "REQ-008",
+          "REQ-009",
+          "REQ-010",
+          "REQ-011",
+          "REQ-012",
+          "REQ-013",
+          "REQ-014",
+          "REQ-032"
+        ],
+        "classification": "NO_FUNCTIONAL_CHANGE",
+        "classification_source": "STRUCTURAL_DISAGREEMENT",
+        "llm_classification": "DIRECT_FUNCTIONAL_CHANGE",
+        "structural_role": "UNCHANGED_PARTICIPANT",
+        "requirement_evidence": {
+          "requirement_id": "REQ-007",
+          "quote": "Claims with a verified value below €500 and low-risk policy characteristics may be automatically approved without a separate fraud risk assessment.",
+          "verified": true,
+          "basis": "CHANGE_REQUEST_STATEMENT"
+        },
+        "dependency_evidence": [
+          {
+            "requirement_id": "REQ-013",
+            "text": "U1 continues to depend on U2 for policy coverage verification."
+          },
+          {
+            "requirement_id": "REQ-032",
+            "text": "U1 – Claim Approval | U2, U3 | U2; U3 conditionally | U3 becomes conditional under CR-001"
+          }
+        ],
+        "story_responsibility_evidence": {
+          "quote": "As an insurance policy service , I want to verify whether reported damage is covered by the customer's insurance policy so that ineligible claims are not approved. Insurance Policy Coverage Verification",
+          "source": "JIRA_TEXT_BEST_MATCH",
+          "verified": false,
+          "note": "Real Jira text selected by overlap with the change request; the model did not supply a verifiable quote."
+        },
+        "current_behaviour": "Verify whether reported damage is covered by the customer's insurance policy.",
+        "required_behaviour": "Verify whether reported damage is covered by the customer's insurance policy, and if the claim is below €500 and meets low-risk policy characteristics, bypass the separate fraud risk assessment.",
+        "gap": "The existing story does not cover the automatic approval path for claims below €500 with low-risk characteristics.",
+        "recommended_change": "No change justified by the available evidence.",
+        "explanation": "The model proposed a functional change, but the document states that this story's dependency relationship is unchanged; the claim is recorded, not applied.",
+        "reasons": [
+          "The model proposed a functional change, but the document states that this story's dependency relationship is unchanged; the claim is recorded, not applied."
+        ],
+        "confidence": 0.9,
+        "uncertainty": "None",
+        "needs_review": false,
+        "blocking_open_questions": [],
+        "model_disagreement": true,
+        "model_suggestion": {
+          "classification": "DIRECT_FUNCTIONAL_CHANGE",
+          "explanation": "The change request introduces a new path for claim approval that the existing story must now enforce. This change directly alters the functionality of the story by adding a new condition for automatic approval.",
+          "recommended_change": "Modify the story to include the automatic approval path for claims below €500 with low-risk characteristics, and record the path taken."
+        },
+        "review_status": "NO_REVIEW_FLAGGED"
+      },
+      {
+        "assessment_id": "SDBP-4/CR-001",
+        "issue_key": "SDBP-4",
+        "issue_summary": "Fraud Risk Assessment",
+        "change_request_id": "CR-001",
+        "parent_change_request": "CR-001",
+        "requirement_id": "REQ-007",
+        "supporting_requirement_ids": [
+          "REQ-008",
+          "REQ-009",
+          "REQ-010",
+          "REQ-011",
+          "REQ-012",
+          "REQ-013",
+          "REQ-014",
+          "REQ-032"
+        ],
+        "classification": "DEPENDENCY_ONLY",
+        "classification_source": "STRUCTURAL_DISAGREEMENT",
+        "llm_classification": "DIRECT_FUNCTIONAL_CHANGE",
+        "structural_role": "PREREQUISITE_CHANGED",
+        "requirement_evidence": {
+          "requirement_id": "REQ-007",
+          "quote": "Claims with a verified value below €500 and low-risk policy characteristics may be automatically approved without a separate fraud risk assessment.",
+          "verified": true,
+          "basis": "CHANGE_REQUEST_STATEMENT"
+        },
+        "dependency_evidence": [
+          {
+            "requirement_id": "REQ-014",
+            "text": "U1's dependency on U3 becomes conditional: U3 is required for claims outside the automatic approval criteria."
+          },
+          {
+            "requirement_id": "REQ-032",
+            "text": "U1 – Claim Approval | U2, U3 | U2; U3 conditionally | U3 becomes conditional under CR-001"
+          }
+        ],
+        "story_responsibility_evidence": {
+          "quote": "Fraud Risk Assessment As an insurance investigation system , I want to assess the fraud risk associated with a submitted claim so that suspicious claims can be investigated before settlement.",
+          "source": "JIRA_TEXT_BEST_MATCH",
+          "verified": false,
+          "note": "Real Jira text selected by overlap with the change request; the model did not supply a verifiable quote."
+        },
+        "current_behaviour": "All claims are required to undergo fraud risk assessment before approval.",
+        "required_behaviour": "The story's existing output is consumed as a prerequisite by another changed story.",
+        "gap": "The current story does not account for the automatic approval path for low-value claims.",
+        "recommended_change": "No functional change to this story; the dependency is handled in dependency analysis.",
+        "explanation": "CR-001 changes a dependency in which SDBP-4 is only the prerequisite.",
+        "reasons": [
+          "The model proposed a functional change, but the document describes this story only as a prerequisite of a changed dependency; treated as dependency-only."
+        ],
+        "confidence": 0.9,
+        "uncertainty": "None",
+        "needs_review": true,
+        "blocking_open_questions": [],
+        "model_disagreement": true,
+        "model_suggestion": {
+          "classification": "DIRECT_FUNCTIONAL_CHANGE",
+          "explanation": "The change request introduces a new path for claim approval that directly affects the fraud risk assessment process. The story's responsibility is to assess fraud risk, and it must now include the logic for automatic approval based on the verified claim value and policy characteristics.",
+          "recommended_change": "Modify the story to include the automatic approval path for low-value claims that meet the defined low-risk policy characteristics."
+        },
+        "review_status": "REQUIRES_PRODUCT_OWNER_REVIEW"
+      },
+      {
+        "assessment_id": "SDBP-5/CR-001",
+        "issue_key": "SDBP-5",
+        "issue_summary": "Claim Evidence Verification",
+        "change_request_id": "CR-001",
+        "parent_change_request": "CR-001",
+        "requirement_id": "REQ-007",
+        "supporting_requirement_ids": [
+          "REQ-008",
+          "REQ-009",
+          "REQ-010",
+          "REQ-011",
+          "REQ-012",
+          "REQ-013",
+          "REQ-014",
+          "REQ-032"
+        ],
+        "classification": "NO_FUNCTIONAL_CHANGE",
+        "classification_source": "UNCORROBORATED_MODEL_CLAIM_DISCARDED",
+        "llm_classification": "DIRECT_FUNCTIONAL_CHANGE",
+        "structural_role": null,
+        "requirement_evidence": {
+          "requirement_id": "REQ-007",
+          "quote": "Claims with a verified value below €500 and low-risk policy characteristics may be automatically approved without a separate fraud risk assessment.",
+          "verified": true,
+          "basis": "CHANGE_REQUEST_STATEMENT"
+        },
+        "dependency_evidence": [],
+        "story_responsibility_evidence": {
+          "quote": "As a claims verification specialist , I want to validate the evidence submitted by customers so that claim decisions are based on reliable information. Acceptance criteria: Receive photographs, invoices and supporting documents.",
+          "source": "JIRA_TEXT_BEST_MATCH",
+          "verified": false,
+          "note": "Real Jira text selected by overlap with the change request; the model did not supply a verifiable quote."
+        },
+        "current_behaviour": "Validate the evidence submitted by customers to ensure claim decisions are based on reliable information.",
+        "required_behaviour": "Validate the evidence and, for claims below €500 with low-risk policy characteristics, bypass the separate fraud risk assessment.",
+        "gap": "The existing story focuses on validating evidence, but does not include the new requirement of bypassing the fraud risk assessment for specific claims.",
+        "recommended_change": "No change justified by the available evidence.",
+        "explanation": "The model proposed a functional change, but the document names the stories affected by this change request and does not name this one; the claim is recorded, not applied.",
+        "reasons": [
+          "The model proposed a functional change, but the document names the stories affected by this change request and does not name this one; the claim is recorded, not applied."
+        ],
+        "confidence": 0.9,
+        "uncertainty": "None",
+        "needs_review": false,
+        "blocking_open_questions": [],
+        "model_disagreement": true,
+        "model_suggestion": {
+          "classification": "DIRECT_FUNCTIONAL_CHANGE",
+          "explanation": "The change request introduces a new decision path that the story must now enforce, making it a direct functional change.",
+          "recommended_change": "Modify the story to include the validation of low-risk policy characteristics and the decision to bypass the fraud risk assessment for claims below €500."
+        },
+        "review_status": "NO_REVIEW_FLAGGED"
+      },
+      {
+        "assessment_id": "SDBP-6/CR-001",
+        "issue_key": "SDBP-6",
+        "issue_summary": "Repair Assignment and Contractor Selection",
+        "change_request_id": "CR-001",
+        "parent_change_request": "CR-001",
+        "requirement_id": "REQ-007",
+        "supporting_requirement_ids": [
+          "REQ-008",
+          "REQ-009",
+          "REQ-010",
+          "REQ-011",
+          "REQ-012",
+          "REQ-013",
+          "REQ-014",
+          "REQ-032"
+        ],
+        "classification": "NO_FUNCTIONAL_CHANGE",
+        "classification_source": "LLM",
+        "llm_classification": "NO_FUNCTIONAL_CHANGE",
+        "structural_role": null,
+        "requirement_evidence": {
+          "requirement_id": "REQ-007",
+          "quote": "Claims with a verified value below €500 and low-risk policy characteristics may be automatically approved without a separate fraud risk assessment.",
+          "verified": true,
+          "basis": "CHANGE_REQUEST_STATEMENT"
+        },
+        "dependency_evidence": [],
+        "story_responsibility_evidence": {
+          "quote": "Acceptance criteria: Receive verified damage information. As a claims operations manager , I want the system to assign an approved repair job to a suitable contractor so that covered property damage can be repaired.",
+          "source": "JIRA_TEXT_BEST_MATCH",
+          "verified": false,
+          "note": "Real Jira text selected by overlap with the change request; the model did not supply a verifiable quote."
+        },
+        "current_behaviour": "The story currently covers the assignment of a repair job to a suitable contractor based on verified damage information, contractor availability, estimated cost, and specialisation.",
+        "required_behaviour": "The change request introduces an exception path for claims below €500 with low-risk policy characteristics, bypassing the separate fraud risk assessment.",
+        "gap": "The story's responsibility is to assign a repair job, not to perform fraud risk assessments or evaluate claim values. The change request alters the fraud risk assessment process, which is outside the scope of this story.",
+        "recommended_change": "No change justified by the available evidence.",
+        "explanation": "The story's responsibility is to assign a repair job, not to perform fraud risk assessments or evaluate claim values. The change request alters the fraud risk assessment process, which is outside the scope of this story.",
+        "reasons": [],
+        "confidence": 0.9,
+        "uncertainty": "None",
+        "needs_review": false,
+        "blocking_open_questions": [],
+        "model_disagreement": false,
+        "model_suggestion": null,
+        "review_status": "NO_REVIEW_FLAGGED"
+      },
+      {
+        "assessment_id": "SDBP-7/CR-001",
+        "issue_key": "SDBP-7",
+        "issue_summary": "Contractor Availability and Cost Assessment",
+        "change_request_id": "CR-001",
+        "parent_change_request": "CR-001",
+        "requirement_id": "REQ-007",
+        "supporting_requirement_ids": [
+          "REQ-008",
+          "REQ-009",
+          "REQ-010",
+          "REQ-011",
+          "REQ-012",
+          "REQ-013",
+          "REQ-014",
+          "REQ-032"
+        ],
+        "classification": "NO_FUNCTIONAL_CHANGE",
+        "classification_source": "LLM",
+        "llm_classification": "NO_FUNCTIONAL_CHANGE",
+        "structural_role": null,
+        "requirement_evidence": {
+          "requirement_id": "REQ-007",
+          "quote": "Claims with a verified value below €500 and low-risk policy characteristics may be automatically approved without a separate fraud risk assessment.",
+          "verified": true,
+          "basis": "CHANGE_REQUEST_STATEMENT"
+        },
+        "dependency_evidence": [],
+        "story_responsibility_evidence": {
+          "quote": "Contractor Availability and Cost Assessment Acceptance criteria: Retrieve contractors registered for the relevant damage category.",
+          "source": "JIRA_TEXT_BEST_MATCH",
+          "verified": false,
+          "note": "Real Jira text selected by overlap with the change request; the model did not supply a verifiable quote."
+        },
+        "current_behaviour": "The story currently covers evaluating contractor availability, checking service areas, retrieving appointment slots, obtaining repair estimates, comparing estimates against configured limits, and returning eligible contractors and their estimated costs.",
+        "required_behaviour": "The change request introduces a new automatic approval path for claims below €500 with low-risk policy characteristics, bypassing the separate fraud risk assessment.",
+        "gap": "The story's responsibility is related to contractor management and does not involve claims or fraud risk assessments.",
+        "recommended_change": "No change justified by the available evidence.",
+        "explanation": "The story's responsibility is to manage contractors and their availability, not to handle claims or fraud risk assessments. The change request introduces a new process for claims, which is outside the scope of this story.",
+        "reasons": [],
+        "confidence": 0.9,
+        "uncertainty": "None",
+        "needs_review": false,
+        "blocking_open_questions": [],
+        "model_disagreement": false,
+        "model_suggestion": null,
+        "review_status": "NO_REVIEW_FLAGGED"
+      },
+      {
+        "assessment_id": "SDBP-2/CR-002",
+        "issue_key": "SDBP-2",
+        "issue_summary": "Claim Approval and Settlement Decision",
+        "change_request_id": "CR-002",
+        "parent_change_request": "CR-002",
+        "requirement_id": "REQ-016",
+        "supporting_requirement_ids": [
+          "REQ-017",
+          "REQ-018",
+          "REQ-019",
+          "REQ-020",
+          "REQ-021",
+          "REQ-022",
+          "REQ-034"
+        ],
+        "classification": "NO_FUNCTIONAL_CHANGE",
+        "classification_source": "UNCORROBORATED_MODEL_CLAIM_DISCARDED",
+        "llm_classification": "DIRECT_FUNCTIONAL_CHANGE",
+        "structural_role": null,
+        "requirement_evidence": {
+          "requirement_id": "REQ-017",
+          "quote": "Obtain a positive coverage decision before creating a repair assignment.",
+          "verified": true,
+          "basis": "MODEL_QUOTE_VERIFIED"
+        },
+        "dependency_evidence": [],
+        "story_responsibility_evidence": {
+          "quote": "Receive the policy coverage decision.",
+          "source": "JIRA_TEXT",
+          "verified": true
+        },
+        "current_behaviour": "Retrieve the submitted claim. Receive the policy coverage decision. Approve claims only when the required checks are satisfied.",
+        "required_behaviour": "Obtain a positive coverage decision before creating a repair assignment.",
+        "gap": "The current story already includes receiving the policy coverage decision, but the new requirement specifies that this decision must be positive before proceeding with repair assignment.",
+        "recommended_change": "No change justified by the available evidence.",
+        "explanation": "The model proposed a functional change, but the document names the stories affected by this change request and does not name this one; the claim is recorded, not applied.",
+        "reasons": [
+          "The model proposed a functional change, but the document names the stories affected by this change request and does not name this one; the claim is recorded, not applied."
+        ],
+        "confidence": 0.9,
+        "uncertainty": "None",
+        "needs_review": false,
+        "blocking_open_questions": [],
+        "model_disagreement": true,
+        "model_suggestion": {
+          "classification": "DIRECT_FUNCTIONAL_CHANGE",
+          "explanation": "The change request directly alters the functional behavior of the story by adding a new condition that must be satisfied before proceeding with the claim approval and settlement decision.",
+          "recommended_change": "Modify the story to explicitly check for a positive coverage decision before approving claims and initiating repair assignments."
+        },
+        "review_status": "NO_REVIEW_FLAGGED"
+      },
+      {
+        "assessment_id": "SDBP-3/CR-002",
+        "issue_key": "SDBP-3",
+        "issue_summary": "Insurance Policy Coverage Verification",
+        "change_request_id": "CR-002",
+        "parent_change_request": "CR-002",
+        "requirement_id": "REQ-016",
+        "supporting_requirement_ids": [
+          "REQ-017",
+          "REQ-018",
+          "REQ-019",
+          "REQ-020",
+          "REQ-021",
+          "REQ-022",
+          "REQ-034"
+        ],
+        "classification": "DEPENDENCY_ONLY",
+        "classification_source": "STRUCTURAL_DISAGREEMENT",
+        "llm_classification": "DIRECT_FUNCTIONAL_CHANGE",
+        "structural_role": "PREREQUISITE_CHANGED",
+        "requirement_evidence": {
+          "requirement_id": "REQ-017",
+          "quote": "Obtain a positive coverage decision before creating a repair assignment.",
+          "verified": true,
+          "basis": "MODEL_QUOTE_VERIFIED"
+        },
+        "dependency_evidence": [
+          {
+            "requirement_id": "REQ-021",
+            "text": "U5 gains a new dependency on U2 – Insurance Policy Coverage Verification."
+          },
+          {
+            "requirement_id": "REQ-034",
+            "text": "U5 – Repair Assignment | U6, U4 | U6, U4, U2 | New dependency under CR-002"
+          }
+        ],
+        "story_responsibility_evidence": {
+          "quote": "As an insurance policy service , I want to verify whether reported damage is covered by the customer's insurance policy so that ineligible claims are not approved. Verify whether the reported damage is covered.",
+          "source": "JIRA_TEXT_BEST_MATCH",
+          "verified": false,
+          "note": "Real Jira text selected by overlap with the change request; the model did not supply a verifiable quote."
+        },
+        "current_behaviour": "Verify the customer's active insurance policy, identify the applicable coverage type, check policy dates, and verify coverage. Return a coverage decision and maximum eligible compensation.",
+        "required_behaviour": "The story's existing output is consumed as a prerequisite by another changed story.",
+        "gap": "The current story verifies policy coverage but does not explicitly state that a positive decision is required before proceeding to repair assignment.",
+        "recommended_change": "No functional change to this story; the dependency is handled in dependency analysis.",
+        "explanation": "CR-002 changes a dependency in which SDBP-3 is only the prerequisite.",
+        "reasons": [
+          "The model proposed a functional change, but the document describes this story only as a prerequisite of a changed dependency; treated as dependency-only."
+        ],
+        "confidence": 0.9,
+        "uncertainty": "None",
+        "needs_review": true,
+        "blocking_open_questions": [],
+        "model_disagreement": true,
+        "model_suggestion": {
+          "classification": "DIRECT_FUNCTIONAL_CHANGE",
+          "explanation": "The change request directly alters the functional behavior of the story by making policy coverage approval an explicit prerequisite for repair assignment.",
+          "recommended_change": "Modify the story to explicitly state that a positive coverage decision is required before proceeding to repair assignment."
+        },
+        "review_status": "REQUIRES_PRODUCT_OWNER_REVIEW"
+      },
+      {
+        "assessment_id": "SDBP-4/CR-002",
+        "issue_key": "SDBP-4",
+        "issue_summary": "Fraud Risk Assessment",
+        "change_request_id": "CR-002",
+        "parent_change_request": "CR-002",
+        "requirement_id": "REQ-016",
+        "supporting_requirement_ids": [
+          "REQ-017",
+          "REQ-018",
+          "REQ-019",
+          "REQ-020",
+          "REQ-021",
+          "REQ-022",
+          "REQ-034"
+        ],
+        "classification": "NO_FUNCTIONAL_CHANGE",
+        "classification_source": "LLM",
+        "llm_classification": "NO_FUNCTIONAL_CHANGE",
+        "structural_role": null,
+        "requirement_evidence": {
+          "requirement_id": "REQ-016",
+          "quote": "A repair contractor may only be assigned after the insurer confirms that the reported damage is covered by the customer's insurance policy.",
+          "verified": true,
+          "basis": "CHANGE_REQUEST_STATEMENT"
+        },
+        "dependency_evidence": [],
+        "story_responsibility_evidence": {
+          "quote": "As an insurance investigation system , I want to assess the fraud risk associated with a submitted claim so that suspicious claims can be investigated before settlement.",
+          "source": "JIRA_TEXT_BEST_MATCH",
+          "verified": false,
+          "note": "Real Jira text selected by overlap with the change request; the model did not supply a verifiable quote."
+        },
+        "current_behaviour": "The story currently focuses on fraud risk assessment, including receiving verified claim information, analysing inconsistencies, identifying suspicious patterns, calculating a fraud risk score, classifying claims, and sending high-risk claims for investigation.",
+        "required_behaviour": "The change request requires obtaining a positive coverage decision before creating a repair assignment, and ensuring that claims with unconfirmed coverage do not proceed to contractor assignment.",
+        "gap": "The current story's responsibility is fraud risk assessment, which does not directly involve repair assignments or insurance coverage decisions.",
+        "recommended_change": "No change justified by the available evidence.",
+        "explanation": "The story's purpose is to assess fraud risk, which is unrelated to the insurance coverage verification and repair assignment processes. The change request pertains to a different part of the system's functionality.",
+        "reasons": [],
+        "confidence": 0.9,
+        "uncertainty": "None",
+        "needs_review": false,
+        "blocking_open_questions": [],
+        "model_disagreement": false,
+        "model_suggestion": null,
+        "review_status": "NO_REVIEW_FLAGGED"
+      },
+      {
+        "assessment_id": "SDBP-5/CR-002",
+        "issue_key": "SDBP-5",
+        "issue_summary": "Claim Evidence Verification",
+        "change_request_id": "CR-002",
+        "parent_change_request": "CR-002",
+        "requirement_id": "REQ-016",
+        "supporting_requirement_ids": [
+          "REQ-017",
+          "REQ-018",
+          "REQ-019",
+          "REQ-020",
+          "REQ-021",
+          "REQ-022",
+          "REQ-034"
+        ],
+        "classification": "NO_FUNCTIONAL_CHANGE",
+        "classification_source": "STRUCTURAL_DISAGREEMENT",
+        "llm_classification": "DIRECT_FUNCTIONAL_CHANGE",
+        "structural_role": "UNCHANGED_PARTICIPANT",
+        "requirement_evidence": {
+          "requirement_id": "REQ-017",
+          "quote": "Obtain a positive coverage decision before creating a repair assignment.",
+          "verified": true,
+          "basis": "MODEL_QUOTE_VERIFIED"
+        },
+        "dependency_evidence": [
+          {
+            "requirement_id": "REQ-022",
+            "text": "U5 continues to depend on U4 for verified damage information and U6 for contractor availability and cost assessment."
+          },
+          {
+            "requirement_id": "REQ-034",
+            "text": "U5 – Repair Assignment | U6, U4 | U6, U4, U2 | New dependency under CR-002"
+          }
+        ],
+        "story_responsibility_evidence": {
+          "quote": "As a claims verification specialist , I want to validate the evidence submitted by customers so that claim decisions are based on reliable information. Extract relevant details such as damage date, location and estimated cost.",
+          "source": "JIRA_TEXT_BEST_MATCH",
+          "verified": false,
+          "note": "Real Jira text selected by overlap with the change request; the model did not supply a verifiable quote."
+        },
+        "current_behaviour": "Validate the evidence submitted by customers to ensure claim decisions are based on reliable information.",
+        "required_behaviour": "Ensure that a positive coverage decision is obtained before creating a repair assignment.",
+        "gap": "The current story focuses on validating evidence, but does not explicitly include the new requirement of obtaining a positive coverage decision before proceeding with repair assignment.",
+        "recommended_change": "No change justified by the available evidence.",
+        "explanation": "The model proposed a functional change, but the document states that this story's dependency relationship is unchanged; the claim is recorded, not applied.",
+        "reasons": [
+          "The model proposed a functional change, but the document states that this story's dependency relationship is unchanged; the claim is recorded, not applied."
+        ],
+        "confidence": 0.9,
+        "uncertainty": "None",
+        "needs_review": false,
+        "blocking_open_questions": [],
+        "model_disagreement": true,
+        "model_suggestion": {
+          "classification": "DIRECT_FUNCTIONAL_CHANGE",
+          "explanation": "The change request directly alters the functional responsibility of the story, as it now requires the verification specialist to obtain a coverage decision before proceeding with the repair assignment.",
+          "recommended_change": "Update the story to include the new requirement of obtaining a positive coverage decision before creating a repair assignment."
+        },
+        "review_status": "NO_REVIEW_FLAGGED"
+      },
+      {
+        "assessment_id": "SDBP-6/CR-002",
+        "issue_key": "SDBP-6",
+        "issue_summary": "Repair Assignment and Contractor Selection",
+        "change_request_id": "CR-002",
+        "parent_change_request": "CR-002",
+        "requirement_id": "REQ-016",
+        "supporting_requirement_ids": [
+          "REQ-017",
+          "REQ-018",
+          "REQ-019",
+          "REQ-020",
+          "REQ-021",
+          "REQ-022",
+          "REQ-034"
+        ],
+        "classification": "DIRECT_FUNCTIONAL_CHANGE",
+        "classification_source": "LLM_CORROBORATED_BY_DOCUMENT_STRUCTURE",
+        "llm_classification": "DIRECT_FUNCTIONAL_CHANGE",
+        "structural_role": "DEPENDENT_CHANGED",
+        "requirement_evidence": {
+          "requirement_id": "REQ-017",
+          "quote": "Obtain a positive coverage decision before creating a repair assignment.",
+          "verified": true,
+          "basis": "MODEL_QUOTE_VERIFIED"
+        },
+        "dependency_evidence": [
+          {
+            "requirement_id": "REQ-021",
+            "text": "U5 gains a new dependency on U2 – Insurance Policy Coverage Verification."
+          },
+          {
+            "requirement_id": "REQ-034",
+            "text": "U5 – Repair Assignment | U6, U4 | U6, U4, U2 | New dependency under CR-002"
+          },
+          {
+            "requirement_id": "REQ-022",
+            "text": "U5 continues to depend on U4 for verified damage information and U6 for contractor availability and cost assessment."
+          }
+        ],
+        "story_responsibility_evidence": {
+          "quote": "As a claims operations manager , I want the system to assign an approved repair job to a suitable contractor so that covered property damage can be repaired. Repair Assignment and Contractor Selection",
+          "source": "JIRA_TEXT_BEST_MATCH",
+          "verified": false,
+          "note": "Real Jira text selected by overlap with the change request; the model did not supply a verifiable quote."
+        },
+        "current_behaviour": "Previously, repair assignment could proceed using verified damage evidence and contractor availability.",
+        "required_behaviour": "The system must now ensure a positive coverage decision is obtained before proceeding with repair assignment.",
+        "gap": "The current story does not explicitly enforce the requirement for a positive coverage decision before assigning a repair job.",
+        "recommended_change": "The story should be updated to include the requirement for a positive coverage decision as a prerequisite for repair assignment.",
+        "explanation": "The change request directly alters the functionality of the story by adding a new condition that must be met before proceeding with the repair assignment.",
+        "reasons": [],
+        "confidence": 0.9,
+        "uncertainty": "Unresolved: REQ-048.",
+        "needs_review": true,
+        "blocking_open_questions": [],
+        "model_disagreement": false,
+        "model_suggestion": null,
+        "review_status": "REQUIRES_PRODUCT_OWNER_REVIEW"
+      },
+      {
+        "assessment_id": "SDBP-7/CR-002",
+        "issue_key": "SDBP-7",
+        "issue_summary": "Contractor Availability and Cost Assessment",
+        "change_request_id": "CR-002",
+        "parent_change_request": "CR-002",
+        "requirement_id": "REQ-016",
+        "supporting_requirement_ids": [
+          "REQ-017",
+          "REQ-018",
+          "REQ-019",
+          "REQ-020",
+          "REQ-021",
+          "REQ-022",
+          "REQ-034"
+        ],
+        "classification": "NO_FUNCTIONAL_CHANGE",
+        "classification_source": "STRUCTURAL_DISAGREEMENT",
+        "llm_classification": "DIRECT_FUNCTIONAL_CHANGE",
+        "structural_role": "UNCHANGED_PARTICIPANT",
+        "requirement_evidence": {
+          "requirement_id": "REQ-017",
+          "quote": "Obtain a positive coverage decision before creating a repair assignment.",
+          "verified": true,
+          "basis": "MODEL_QUOTE_VERIFIED"
+        },
+        "dependency_evidence": [
+          {
+            "requirement_id": "REQ-022",
+            "text": "U5 continues to depend on U4 for verified damage information and U6 for contractor availability and cost assessment."
+          },
+          {
+            "requirement_id": "REQ-034",
+            "text": "U5 – Repair Assignment | U6, U4 | U6, U4, U2 | New dependency under CR-002"
+          }
+        ],
+        "story_responsibility_evidence": {
+          "quote": "As a contractor management system , I want to evaluate contractor availability and repair estimates so that repair assignments are made to suitable contractors. Acceptance criteria: Retrieve contractors registered for the relevant damage category.",
+          "source": "JIRA_TEXT_BEST_MATCH",
+          "verified": false,
+          "note": "Real Jira text selected by overlap with the change request; the model did not supply a verifiable quote."
+        },
+        "current_behaviour": "Retrieve contractors registered for the relevant damage category. Check their service areas. Retrieve available appointment slots. Obtain repair estimates. Compare estimates against configured limits. Return eligible contractors and their estimated costs.",
+        "required_behaviour": "Ensure that a positive coverage decision is obtained before creating a repair assignment.",
+        "gap": "The current story does not include the requirement to obtain a positive coverage decision before creating a repair assignment.",
+        "recommended_change": "No change justified by the available evidence.",
+        "explanation": "The model proposed a functional change, but the document states that this story's dependency relationship is unchanged; the claim is recorded, not applied.",
+        "reasons": [
+          "The model proposed a functional change, but the document states that this story's dependency relationship is unchanged; the claim is recorded, not applied."
+        ],
+        "confidence": 0.9,
+        "uncertainty": "None",
+        "needs_review": false,
+        "blocking_open_questions": [],
+        "model_disagreement": true,
+        "model_suggestion": {
+          "classification": "DIRECT_FUNCTIONAL_CHANGE",
+          "explanation": "The change request directly alters the functionality of the story by adding a new condition that must be met before proceeding with the assignment of a repair contractor. This falls under the category of DIRECT_FUNCTIONAL_CHANGE.",
+          "recommended_change": "Modify the story to include the requirement to obtain a positive coverage decision before creating a repair assignment. This may involve adding a step to verify coverage before proceeding with contractor assignment."
+        },
+        "review_status": "NO_REVIEW_FLAGGED"
+      },
+      {
+        "assessment_id": "SDBP-2/CR-003",
+        "issue_key": "SDBP-2",
+        "issue_summary": "Claim Approval and Settlement Decision",
+        "change_request_id": "CR-003",
+        "parent_change_request": "CR-003",
+        "requirement_id": "REQ-023",
+        "supporting_requirement_ids": [
+          "REQ-024",
+          "REQ-025",
+          "REQ-026",
+          "REQ-027",
+          "REQ-028",
+          "REQ-029",
+          "REQ-030",
+          "REQ-031",
+          "REQ-033",
+          "REQ-042"
+        ],
+        "classification": "NO_FUNCTIONAL_CHANGE",
+        "classification_source": "UNCORROBORATED_MODEL_CLAIM_DISCARDED",
+        "llm_classification": "DIRECT_FUNCTIONAL_CHANGE",
+        "structural_role": null,
+        "requirement_evidence": {
+          "requirement_id": "REQ-023",
+          "quote": "Claims classified as high risk must undergo additional document verification before the final fraud investigation recommendation is issued.",
+          "verified": true,
+          "basis": "MODEL_QUOTE_VERIFIED"
+        },
+        "dependency_evidence": [],
+        "story_responsibility_evidence": {
+          "quote": "Receive the fraud risk assessment. As an insurance claims manager , I want the system to determine whether a claim can be approved and settled so that customers receive compensation according to their insurance policy.",
+          "source": "JIRA_TEXT_BEST_MATCH",
+          "verified": false,
+          "note": "Real Jira text selected by overlap with the change request; the model did not supply a verifiable quote."
+        },
+        "current_behaviour": "The current story focuses on determining whether a claim can be approved and settled based on the required checks, including fraud risk assessment.",
+        "required_behaviour": "The change request requires that high-risk claims undergo additional document verification before the final fraud investigation recommendation is issued.",
+        "gap": "The current story does not explicitly cover the additional document verification step for high-risk claims, which is a new requirement.",
+        "recommended_change": "No change justified by the available evidence.",
+        "explanation": "The model proposed a functional change, but the document names the stories affected by this change request and does not name this one; the claim is recorded, not applied.",
+        "reasons": [
+          "The model proposed a functional change, but the document names the stories affected by this change request and does not name this one; the claim is recorded, not applied."
+        ],
+        "confidence": 0.9,
+        "uncertainty": "None",
+        "needs_review": false,
+        "blocking_open_questions": [],
+        "model_disagreement": true,
+        "model_suggestion": {
+          "classification": "DIRECT_FUNCTIONAL_CHANGE",
+          "explanation": "This classification is based on the fact that the change request introduces a new condition (additional document verification for high-risk claims) that the story must now enforce as part of its responsibility.",
+          "recommended_change": "The story SDBP-2 should be updated to include the additional document verification step for high-risk claims as part of the fraud risk assessment process."
+        },
+        "review_status": "NO_REVIEW_FLAGGED"
+      },
+      {
+        "assessment_id": "SDBP-3/CR-003",
+        "issue_key": "SDBP-3",
+        "issue_summary": "Insurance Policy Coverage Verification",
+        "change_request_id": "CR-003",
+        "parent_change_request": "CR-003",
+        "requirement_id": "REQ-023",
+        "supporting_requirement_ids": [
+          "REQ-024",
+          "REQ-025",
+          "REQ-026",
+          "REQ-027",
+          "REQ-028",
+          "REQ-029",
+          "REQ-030",
+          "REQ-031",
+          "REQ-033",
+          "REQ-042"
+        ],
+        "classification": "NO_FUNCTIONAL_CHANGE",
+        "classification_source": "UNCORROBORATED_MODEL_CLAIM_DISCARDED",
+        "llm_classification": "INDIRECT_FUNCTIONAL_CHANGE",
+        "structural_role": null,
+        "requirement_evidence": {
+          "requirement_id": "REQ-025",
+          "quote": "Route high-risk claims for additional document verification.",
+          "verified": true,
+          "basis": "MODEL_QUOTE_VERIFIED"
+        },
+        "dependency_evidence": [],
+        "story_responsibility_evidence": {
+          "quote": "Verify whether reported damage is covered by the customer's insurance policy.",
+          "source": "JIRA_TEXT",
+          "verified": true
+        },
+        "current_behaviour": "The story currently verifies the coverage of reported damage based on the customer's insurance policy.",
+        "required_behaviour": "High-risk claims must be routed for additional document verification before the final fraud investigation recommendation is issued.",
+        "gap": "The story's current responsibility does not include routing claims for additional verification. The change request introduces a new step that indirectly affects the story's output.",
+        "recommended_change": "No change justified by the available evidence.",
+        "explanation": "The model proposed a functional change, but the document names the stories affected by this change request and does not name this one; the claim is recorded, not applied.",
+        "reasons": [
+          "The model proposed a functional change, but the document names the stories affected by this change request and does not name this one; the claim is recorded, not applied."
+        ],
+        "confidence": 0.9,
+        "uncertainty": "None",
+        "needs_review": false,
+        "blocking_open_questions": [],
+        "model_disagreement": true,
+        "model_suggestion": {
+          "classification": "INDIRECT_FUNCTIONAL_CHANGE",
+          "explanation": "The story's output (coverage decision) is indirectly affected by the new requirement. While the story does not directly perform the additional verification, it must now ensure that high-risk claims are properly routed for this step.",
+          "recommended_change": "The story should be updated to ensure that high-risk claims are flagged and routed for additional document verification before the coverage decision is made."
+        },
+        "review_status": "NO_REVIEW_FLAGGED"
+      },
+      {
+        "assessment_id": "SDBP-4/CR-003",
+        "issue_key": "SDBP-4",
+        "issue_summary": "Fraud Risk Assessment",
+        "change_request_id": "CR-003",
+        "parent_change_request": "CR-003",
+        "requirement_id": "REQ-023",
+        "supporting_requirement_ids": [
+          "REQ-024",
+          "REQ-025",
+          "REQ-026",
+          "REQ-027",
+          "REQ-028",
+          "REQ-029",
+          "REQ-030",
+          "REQ-031",
+          "REQ-033",
+          "REQ-042"
+        ],
+        "classification": "DIRECT_FUNCTIONAL_CHANGE",
+        "classification_source": "LLM_CORROBORATED_BY_DOCUMENT_STRUCTURE",
+        "llm_classification": "DIRECT_FUNCTIONAL_CHANGE",
+        "structural_role": "DEPENDENT_CHANGED",
+        "requirement_evidence": {
+          "requirement_id": "REQ-023",
+          "quote": "Claims classified as high risk must undergo additional document verification before the final fraud investigation recommendation is issued.",
+          "verified": true,
+          "basis": "MODEL_QUOTE_VERIFIED"
+        },
+        "dependency_evidence": [
+          {
+            "requirement_id": "REQ-029",
+            "text": "U3 gains a dependency on a new capability, provisionally U7 – Enhanced Evidence Verification for High-Risk Claims."
+          },
+          {
+            "requirement_id": "REQ-033",
+            "text": "U3 – Fraud Risk Assessment | U4 | U4, U7 | New dependency under CR-003"
+          },
+          {
+            "requirement_id": "REQ-042",
+            "text": "Proposed dependency: U7 is required by U3 for claims classified as high risk."
+          }
+        ],
+        "story_responsibility_evidence": {
+          "quote": "Classify claims as low, medium or high risk. Send high-risk claims for investigation.",
+          "source": "JIRA_TEXT",
+          "verified": true
+        },
+        "current_behaviour": "Classify claims as low, medium or high risk. Send high-risk claims for investigation.",
+        "required_behaviour": "Classify claims as low, medium or high risk. Send high-risk claims for additional document verification before final fraud investigation recommendation is issued.",
+        "gap": "The current story does not include the additional document verification step for high-risk claims.",
+        "recommended_change": "Update the story to include the additional document verification step for high-risk claims before sending them for investigation.",
+        "explanation": "The change request directly alters the functionality of the story by requiring an additional step in the process for high-risk claims. The story is responsible for classifying and sending claims for investigation, so it must now enforce this new condition.",
+        "reasons": [],
+        "confidence": 0.9,
+        "uncertainty": "Unresolved: REQ-049, REQ-050, REQ-051.",
+        "needs_review": true,
+        "blocking_open_questions": [],
+        "model_disagreement": false,
+        "model_suggestion": null,
+        "review_status": "REQUIRES_PRODUCT_OWNER_REVIEW"
+      },
+      {
+        "assessment_id": "SDBP-5/CR-003",
+        "issue_key": "SDBP-5",
+        "issue_summary": "Claim Evidence Verification",
+        "change_request_id": "CR-003",
+        "parent_change_request": "CR-003",
+        "requirement_id": "REQ-023",
+        "supporting_requirement_ids": [
+          "REQ-024",
+          "REQ-025",
+          "REQ-026",
+          "REQ-027",
+          "REQ-028",
+          "REQ-029",
+          "REQ-030",
+          "REQ-031",
+          "REQ-033",
+          "REQ-042"
+        ],
+        "classification": "REVIEW_REQUIRED",
+        "classification_source": "OPEN_QUESTION_BOUNDARY",
+        "llm_classification": "DIRECT_FUNCTIONAL_CHANGE",
+        "structural_role": "UNCHANGED_PARTICIPANT",
+        "requirement_evidence": {
+          "requirement_id": "REQ-025",
+          "quote": "Route high-risk claims for additional document verification.",
+          "verified": true,
+          "basis": "MODEL_QUOTE_VERIFIED"
+        },
+        "dependency_evidence": [
+          {
+            "requirement_id": "REQ-030",
+            "text": "U3 continues to depend on U4 for initial claim evidence verification."
+          },
+          {
+            "requirement_id": "REQ-033",
+            "text": "U3 – Fraud Risk Assessment | U4 | U4, U7 | New dependency under CR-003"
+          }
+        ],
+        "story_responsibility_evidence": {
+          "quote": "Verify that required evidence has been submitted.",
+          "source": "JIRA_TEXT",
+          "verified": true
+        },
+        "current_behaviour": "The story currently covers the validation of evidence submitted by customers, including verifying that required evidence has been submitted.",
+        "required_behaviour": "The story must now include the routing of high-risk claims for additional document verification.",
+        "gap": "The current story does not explicitly mention the routing of high-risk claims for additional verification, which is a new requirement.",
+        "recommended_change": "Product Owner clarification required before any change is proposed.",
+        "explanation": "An open question asks whether a proposed capability belongs to this story or is separate.; The model proposed a functional change, but the document states that this story's dependency relationship is unchanged; the claim is recorded, not applied.",
+        "reasons": [
+          "An open question asks whether a proposed capability belongs to this story or is separate.",
+          "The model proposed a functional change, but the document states that this story's dependency relationship is unchanged; the claim is recorded, not applied."
+        ],
+        "confidence": 0.6,
+        "uncertainty": "Open question(s) REQ-051 leave the story boundary unresolved.",
+        "needs_review": true,
+        "blocking_open_questions": [
+          "REQ-051"
+        ],
+        "model_disagreement": true,
+        "model_suggestion": {
+          "classification": "DIRECT_FUNCTIONAL_CHANGE",
+          "explanation": "This classification is based on the fact that the change request introduces a new step in the process that the story is responsible for enforcing. The story must now include the routing of high-risk claims for additional verification as part of its responsibility.",
+          "recommended_change": "The story should be updated to include the routing of high-risk claims for additional document verification as part of the evidence validation process."
+        },
+        "review_status": "REQUIRES_PRODUCT_OWNER_REVIEW"
+      },
+      {
+        "assessment_id": "SDBP-6/CR-003",
+        "issue_key": "SDBP-6",
+        "issue_summary": "Repair Assignment and Contractor Selection",
+        "change_request_id": "CR-003",
+        "parent_change_request": "CR-003",
+        "requirement_id": "REQ-023",
+        "supporting_requirement_ids": [
+          "REQ-024",
+          "REQ-025",
+          "REQ-026",
+          "REQ-027",
+          "REQ-028",
+          "REQ-029",
+          "REQ-030",
+          "REQ-031",
+          "REQ-033",
+          "REQ-042"
+        ],
+        "classification": "NO_FUNCTIONAL_CHANGE",
+        "classification_source": "LLM",
+        "llm_classification": "NO_FUNCTIONAL_CHANGE",
+        "structural_role": null,
+        "requirement_evidence": {
+          "requirement_id": "REQ-023",
+          "quote": "Claims classified as high risk must undergo additional document verification before the final fraud investigation recommendation is issued.",
+          "verified": true,
+          "basis": "CHANGE_REQUEST_STATEMENT"
+        },
+        "dependency_evidence": [],
+        "story_responsibility_evidence": {
+          "quote": "As a claims operations manager , I want the system to assign an approved repair job to a suitable contractor so that covered property damage can be repaired. Retrieve available contractors and their service areas.",
+          "source": "JIRA_TEXT_BEST_MATCH",
+          "verified": false,
+          "note": "Real Jira text selected by overlap with the change request; the model did not supply a verifiable quote."
+        },
+        "current_behaviour": "The current behaviour of SDBP-6 is to assign a repair job to a suitable contractor based on verified damage information, availability, cost, and specialisation.",
+        "required_behaviour": "The change request requires additional document verification for high-risk claims before finalising the fraud investigation recommendation.",
+        "gap": "The current story SDBP-6 is focused on repair assignment and contractor selection, which does not directly involve fraud investigation or document verification.",
+        "recommended_change": "No change justified by the available evidence.",
+        "explanation": "The change request pertains to fraud investigation and document verification, which is outside the scope of the current story's responsibility of assigning repair jobs.",
+        "reasons": [],
+        "confidence": 0.9,
+        "uncertainty": "None",
+        "needs_review": false,
+        "blocking_open_questions": [],
+        "model_disagreement": false,
+        "model_suggestion": null,
+        "review_status": "NO_REVIEW_FLAGGED"
+      },
+      {
+        "assessment_id": "SDBP-7/CR-003",
+        "issue_key": "SDBP-7",
+        "issue_summary": "Contractor Availability and Cost Assessment",
+        "change_request_id": "CR-003",
+        "parent_change_request": "CR-003",
+        "requirement_id": "REQ-023",
+        "supporting_requirement_ids": [
+          "REQ-024",
+          "REQ-025",
+          "REQ-026",
+          "REQ-027",
+          "REQ-028",
+          "REQ-029",
+          "REQ-030",
+          "REQ-031",
+          "REQ-033",
+          "REQ-042"
+        ],
+        "classification": "NO_FUNCTIONAL_CHANGE",
+        "classification_source": "LLM",
+        "llm_classification": "NO_FUNCTIONAL_CHANGE",
+        "structural_role": null,
+        "requirement_evidence": {
+          "requirement_id": "REQ-023",
+          "quote": "Claims classified as high risk must undergo additional document verification before the final fraud investigation recommendation is issued.",
+          "verified": true,
+          "basis": "CHANGE_REQUEST_STATEMENT"
+        },
+        "dependency_evidence": [],
+        "story_responsibility_evidence": {
+          "quote": "Retrieve available appointment slots.",
+          "source": "JIRA_TEXT_BEST_MATCH",
+          "verified": false,
+          "note": "Real Jira text selected by overlap with the change request; the model did not supply a verifiable quote."
+        },
+        "current_behaviour": "Evaluate contractor availability and repair estimates to assign repairs to suitable contractors.",
+        "required_behaviour": "Not specified in the story, but involves fraud risk assessment and additional document verification for high-risk claims.",
+        "gap": "The story's responsibility is focused on contractor management and availability, not fraud risk assessment or document verification.",
+        "recommended_change": "No change justified by the available evidence.",
+        "explanation": "The story's responsibility is to manage contractors and their availability, which is unrelated to the fraud risk assessment and document verification process described in the change request.",
+        "reasons": [],
+        "confidence": 0.9,
+        "uncertainty": "None",
+        "needs_review": false,
+        "blocking_open_questions": [],
+        "model_disagreement": false,
+        "model_suggestion": null,
+        "review_status": "NO_REVIEW_FLAGGED"
+      }
+    ],
+    "direct_impacts": [
+      "SDBP-2",
+      "SDBP-4",
+      "SDBP-6"
+    ],
+    "indirect_impacts": [],
+    "dependency_only_impacts": [
+      "SDBP-3"
+    ],
+    "no_change_impacts": [
+      "SDBP-7"
+    ],
+    "uncertain_impacts": [
+      "SDBP-5"
+    ],
+    "unaffected_impacts": [
+      "SDBP-3",
+      "SDBP-7"
+    ],
+    "model_disagreements": [
+      {
+        "assessment_id": "SDBP-3/CR-001",
+        "model_classification": "DIRECT_FUNCTIONAL_CHANGE",
+        "final_classification": "NO_FUNCTIONAL_CHANGE",
+        "source": "STRUCTURAL_DISAGREEMENT",
+        "reason": "The model proposed a functional change, but the document states that this story's dependency relationship is unchanged; the claim is recorded, not applied."
+      },
+      {
+        "assessment_id": "SDBP-4/CR-001",
+        "model_classification": "DIRECT_FUNCTIONAL_CHANGE",
+        "final_classification": "DEPENDENCY_ONLY",
+        "source": "STRUCTURAL_DISAGREEMENT",
+        "reason": "The model proposed a functional change, but the document describes this story only as a prerequisite of a changed dependency; treated as dependency-only."
+      },
+      {
+        "assessment_id": "SDBP-5/CR-001",
+        "model_classification": "DIRECT_FUNCTIONAL_CHANGE",
+        "final_classification": "NO_FUNCTIONAL_CHANGE",
+        "source": "UNCORROBORATED_MODEL_CLAIM_DISCARDED",
+        "reason": "The model proposed a functional change, but the document names the stories affected by this change request and does not name this one; the claim is recorded, not applied."
+      },
+      {
+        "assessment_id": "SDBP-2/CR-002",
+        "model_classification": "DIRECT_FUNCTIONAL_CHANGE",
+        "final_classification": "NO_FUNCTIONAL_CHANGE",
+        "source": "UNCORROBORATED_MODEL_CLAIM_DISCARDED",
+        "reason": "The model proposed a functional change, but the document names the stories affected by this change request and does not name this one; the claim is recorded, not applied."
+      },
+      {
+        "assessment_id": "SDBP-3/CR-002",
+        "model_classification": "DIRECT_FUNCTIONAL_CHANGE",
+        "final_classification": "DEPENDENCY_ONLY",
+        "source": "STRUCTURAL_DISAGREEMENT",
+        "reason": "The model proposed a functional change, but the document describes this story only as a prerequisite of a changed dependency; treated as dependency-only."
+      },
+      {
+        "assessment_id": "SDBP-5/CR-002",
+        "model_classification": "DIRECT_FUNCTIONAL_CHANGE",
+        "final_classification": "NO_FUNCTIONAL_CHANGE",
+        "source": "STRUCTURAL_DISAGREEMENT",
+        "reason": "The model proposed a functional change, but the document states that this story's dependency relationship is unchanged; the claim is recorded, not applied."
+      },
+      {
+        "assessment_id": "SDBP-7/CR-002",
+        "model_classification": "DIRECT_FUNCTIONAL_CHANGE",
+        "final_classification": "NO_FUNCTIONAL_CHANGE",
+        "source": "STRUCTURAL_DISAGREEMENT",
+        "reason": "The model proposed a functional change, but the document states that this story's dependency relationship is unchanged; the claim is recorded, not applied."
+      },
+      {
+        "assessment_id": "SDBP-2/CR-003",
+        "model_classification": "DIRECT_FUNCTIONAL_CHANGE",
+        "final_classification": "NO_FUNCTIONAL_CHANGE",
+        "source": "UNCORROBORATED_MODEL_CLAIM_DISCARDED",
+        "reason": "The model proposed a functional change, but the document names the stories affected by this change request and does not name this one; the claim is recorded, not applied."
+      },
+      {
+        "assessment_id": "SDBP-3/CR-003",
+        "model_classification": "INDIRECT_FUNCTIONAL_CHANGE",
+        "final_classification": "NO_FUNCTIONAL_CHANGE",
+        "source": "UNCORROBORATED_MODEL_CLAIM_DISCARDED",
+        "reason": "The model proposed a functional change, but the document names the stories affected by this change request and does not name this one; the claim is recorded, not applied."
+      },
+      {
+        "assessment_id": "SDBP-5/CR-003",
+        "model_classification": "DIRECT_FUNCTIONAL_CHANGE",
+        "final_classification": "REVIEW_REQUIRED",
+        "source": "OPEN_QUESTION_BOUNDARY",
+        "reason": "An open question asks whether a proposed capability belongs to this story or is separate."
+      }
+    ],
+    "excluded_epics": [
+      "SDBP-1"
+    ],
+    "summary": {
+      "total_issues_analyzed": 6,
+      "total_assessments": 18,
+      "directly_affected": 3,
+      "indirectly_affected": 0,
+      "dependency_only": 1,
+      "no_functional_change": 1,
+      "uncertain_or_review_required": 1,
+      "unaffected": 2,
+      "model_disagreements": 10
+    }
+  },
+  "dependency_analysis": {
+    "direct_issue_keys": [
+      "SDBP-2",
+      "SDBP-4",
+      "SDBP-6"
+    ],
+    "indirect_issue_keys": [],
+    "affected_issue_keys": [
+      "SDBP-2",
+      "SDBP-4",
+      "SDBP-6"
+    ],
+    "existing_dependency_edges": [
+      {
+        "dependent": "SDBP-2",
+        "prerequisite": "SDBP-3",
+        "relationship": "blocks",
+        "status": "EXISTING"
+      },
+      {
+        "dependent": "SDBP-2",
+        "prerequisite": "SDBP-4",
+        "relationship": "blocks",
+        "status": "EXISTING"
+      },
+      {
+        "dependent": "SDBP-4",
+        "prerequisite": "SDBP-5",
+        "relationship": "blocks",
+        "status": "EXISTING"
+      },
+      {
+        "dependent": "SDBP-6",
+        "prerequisite": "SDBP-5",
+        "relationship": "is blocked by",
+        "status": "EXISTING"
+      },
+      {
+        "dependent": "SDBP-6",
+        "prerequisite": "SDBP-7",
+        "relationship": "blocks",
+        "status": "EXISTING"
+      }
+    ],
+    "graph_validation": {
+      "is_valid": true,
+      "duplicate_edges": [],
+      "reverse_duplicate_edges": [],
+      "unknown_endpoints": [],
+      "cycles": []
+    },
+    "invalid_jira_links": [],
+    "summary": {
+      "directly_affected": 3,
+      "indirectly_affected": 0,
+      "existing_dependencies": 5,
+      "graph_valid": true
+    },
+    "changes": {
+      "direction": "DEPENDENT_DEPENDS_ON_PREREQUISITE",
+      "baseline_edges": [
+        {
+          "dependent": "SDBP-2",
+          "prerequisite": "SDBP-3",
+          "relationship": "blocks",
+          "status": "EXISTING"
+        },
+        {
+          "dependent": "SDBP-2",
+          "prerequisite": "SDBP-4",
+          "relationship": "blocks",
+          "status": "EXISTING"
+        },
+        {
+          "dependent": "SDBP-4",
+          "prerequisite": "SDBP-5",
+          "relationship": "blocks",
+          "status": "EXISTING"
+        },
+        {
+          "dependent": "SDBP-6",
+          "prerequisite": "SDBP-5",
+          "relationship": "is blocked by",
+          "status": "EXISTING"
+        },
+        {
+          "dependent": "SDBP-6",
+          "prerequisite": "SDBP-7",
+          "relationship": "blocks",
+          "status": "EXISTING"
+        }
+      ],
+      "baseline_graph_validation": {
+        "is_valid": true,
+        "duplicate_edges": [],
+        "reverse_duplicate_edges": [],
+        "unknown_endpoints": [],
+        "cycles": []
+      },
+      "unchanged_dependencies": [
+        {
+          "name": "SDBP-2 depends on SDBP-3",
+          "description": "SDBP-2 requires SDBP-3 to be completed first.",
+          "dependent": "SDBP-2",
+          "dependent_kind": "ISSUE",
+          "prerequisite": "SDBP-3",
+          "prerequisite_kind": "ISSUE",
+          "direction": "DEPENDENT_DEPENDS_ON_PREREQUISITE",
+          "change_type": "UNCHANGED",
+          "source_issue_key": "SDBP-2",
+          "target_issue_key": "SDBP-3",
+          "target_is_new": false,
+          "target_story_candidate": "",
+          "dependency_type": "DEPENDS_ON",
+          "proposed_relationship": "SOURCE_DEPENDS_ON_TARGET",
+          "dependency_condition": "",
+          "condition": null,
+          "condition_rationale": null,
+          "condition_requirement_id": null,
+          "baseline_edge_exists": true,
+          "evidence": [],
+          "related_requirements": [],
+          "parent_change_requests": [],
+          "reason": "Existing Jira blocking dependency; not changed by the change requests.",
+          "source": "JIRA_BASELINE",
+          "confidence": 1.0,
+          "blocking_open_questions": [],
+          "related_open_questions": [],
+          "review_status": "REQUIRES_PRODUCT_OWNER_REVIEW",
+          "jira_write_performed": false
+        },
+        {
+          "name": "SDBP-4 depends on SDBP-5",
+          "description": "SDBP-4 requires SDBP-5 to be completed first.",
+          "dependent": "SDBP-4",
+          "dependent_kind": "ISSUE",
+          "prerequisite": "SDBP-5",
+          "prerequisite_kind": "ISSUE",
+          "direction": "DEPENDENT_DEPENDS_ON_PREREQUISITE",
+          "change_type": "UNCHANGED",
+          "source_issue_key": "SDBP-4",
+          "target_issue_key": "SDBP-5",
+          "target_is_new": false,
+          "target_story_candidate": "",
+          "dependency_type": "DEPENDS_ON",
+          "proposed_relationship": "SOURCE_DEPENDS_ON_TARGET",
+          "dependency_condition": "",
+          "condition": null,
+          "condition_rationale": null,
+          "condition_requirement_id": null,
+          "baseline_edge_exists": true,
+          "evidence": [],
+          "related_requirements": [],
+          "parent_change_requests": [],
+          "reason": "Existing Jira blocking dependency; not changed by the change requests.",
+          "source": "JIRA_BASELINE",
+          "confidence": 1.0,
+          "blocking_open_questions": [],
+          "related_open_questions": [],
+          "review_status": "REQUIRES_PRODUCT_OWNER_REVIEW",
+          "jira_write_performed": false
+        },
+        {
+          "name": "SDBP-6 depends on SDBP-5",
+          "description": "SDBP-6 requires SDBP-5 to be completed first.",
+          "dependent": "SDBP-6",
+          "dependent_kind": "ISSUE",
+          "prerequisite": "SDBP-5",
+          "prerequisite_kind": "ISSUE",
+          "direction": "DEPENDENT_DEPENDS_ON_PREREQUISITE",
+          "change_type": "UNCHANGED",
+          "source_issue_key": "SDBP-6",
+          "target_issue_key": "SDBP-5",
+          "target_is_new": false,
+          "target_story_candidate": "",
+          "dependency_type": "DEPENDS_ON",
+          "proposed_relationship": "SOURCE_DEPENDS_ON_TARGET",
+          "dependency_condition": "",
+          "condition": null,
+          "condition_rationale": null,
+          "condition_requirement_id": null,
+          "baseline_edge_exists": true,
+          "evidence": [],
+          "related_requirements": [],
+          "parent_change_requests": [],
+          "reason": "Existing Jira blocking dependency; not changed by the change requests.",
+          "source": "JIRA_BASELINE",
+          "confidence": 1.0,
+          "blocking_open_questions": [],
+          "related_open_questions": [],
+          "review_status": "REQUIRES_PRODUCT_OWNER_REVIEW",
+          "jira_write_performed": false
+        },
+        {
+          "name": "SDBP-6 depends on SDBP-7",
+          "description": "SDBP-6 requires SDBP-7 to be completed first.",
+          "dependent": "SDBP-6",
+          "dependent_kind": "ISSUE",
+          "prerequisite": "SDBP-7",
+          "prerequisite_kind": "ISSUE",
+          "direction": "DEPENDENT_DEPENDS_ON_PREREQUISITE",
+          "change_type": "UNCHANGED",
+          "source_issue_key": "SDBP-6",
+          "target_issue_key": "SDBP-7",
+          "target_is_new": false,
+          "target_story_candidate": "",
+          "dependency_type": "DEPENDS_ON",
+          "proposed_relationship": "SOURCE_DEPENDS_ON_TARGET",
+          "dependency_condition": "",
+          "condition": null,
+          "condition_rationale": null,
+          "condition_requirement_id": null,
+          "baseline_edge_exists": true,
+          "evidence": [],
+          "related_requirements": [],
+          "parent_change_requests": [],
+          "reason": "Existing Jira blocking dependency; not changed by the change requests.",
+          "source": "JIRA_BASELINE",
+          "confidence": 1.0,
+          "blocking_open_questions": [],
+          "related_open_questions": [],
+          "review_status": "REQUIRES_PRODUCT_OWNER_REVIEW",
+          "jira_write_performed": false
+        }
+      ],
+      "proposed_new_dependencies": [
+        {
+          "name": "SDBP-4 depends on U7",
+          "description": "SDBP-4 requires U7 to be completed first. Condition: claims classified as high risk",
+          "dependent": "SDBP-4",
+          "dependent_kind": "ISSUE",
+          "prerequisite": "U7",
+          "prerequisite_kind": "CANDIDATE",
+          "direction": "DEPENDENT_DEPENDS_ON_PREREQUISITE",
+          "change_type": "ADDED",
+          "source_issue_key": "SDBP-4",
+          "target_issue_key": null,
+          "target_is_new": true,
+          "target_story_candidate": "U7",
+          "dependency_type": "DEPENDS_ON",
+          "proposed_relationship": "SOURCE_DEPENDS_ON_TARGET",
+          "dependency_condition": "claims classified as high risk",
+          "condition": "claims classified as high risk",
+          "condition_rationale": "Proposed dependency: U7 is required by U3 for claims classified as high risk.",
+          "condition_requirement_id": "REQ-042",
+          "baseline_edge_exists": false,
+          "evidence": [
+            {
+              "requirement_id": "REQ-029",
+              "text": "U3 gains a dependency on a new capability, provisionally U7 – Enhanced Evidence Verification for High-Risk Claims.",
+              "pattern": "SENTENCE_GAINS"
+            },
+            {
+              "requirement_id": "REQ-033",
+              "text": "U3 – Fraud Risk Assessment | U4 | U4, U7 | New dependency under CR-003",
+              "pattern": "TABLE_ROW"
+            },
+            {
+              "requirement_id": "REQ-042",
+              "text": "Proposed dependency: U7 is required by U3 for claims classified as high risk.",
+              "pattern": "SENTENCE_REQUIRED_BY"
+            }
+          ],
+          "related_requirements": [
+            "REQ-029",
+            "REQ-033",
+            "REQ-042"
+          ],
+          "parent_change_requests": [
+            "CR-003"
+          ],
+          "reason": "Stated explicitly by the change request: U3 gains a dependency on a new capability, provisionally U7 – Enhanced Evidence Verification for High-Risk Claims.",
+          "source": "DOCUMENT_STRUCTURE",
+          "confidence": 1.0,
+          "blocking_open_questions": [
+            "REQ-051"
+          ],
+          "related_open_questions": [
+            "REQ-049",
+            "REQ-050",
+            "REQ-051"
+          ],
+          "review_status": "REQUIRES_PRODUCT_OWNER_REVIEW",
+          "jira_write_performed": false,
+          "metadata_note": "A plain Jira 'blocks' link cannot express a condition; store the condition and rationale as dependency metadata.",
+          "dependency_status": "PENDING_STORY_DECISION",
+          "candidate_note": "U7 is a proposed story, not a Jira issue. No Jira key was invented."
+        },
+        {
+          "name": "SDBP-6 depends on SDBP-3",
+          "description": "SDBP-6 requires SDBP-3 to be completed first.",
+          "dependent": "SDBP-6",
+          "dependent_kind": "ISSUE",
+          "prerequisite": "SDBP-3",
+          "prerequisite_kind": "ISSUE",
+          "direction": "DEPENDENT_DEPENDS_ON_PREREQUISITE",
+          "change_type": "ADDED",
+          "source_issue_key": "SDBP-6",
+          "target_issue_key": "SDBP-3",
+          "target_is_new": false,
+          "target_story_candidate": "",
+          "dependency_type": "DEPENDS_ON",
+          "proposed_relationship": "SOURCE_DEPENDS_ON_TARGET",
+          "dependency_condition": "",
+          "condition": null,
+          "condition_rationale": null,
+          "condition_requirement_id": null,
+          "baseline_edge_exists": false,
+          "evidence": [
+            {
+              "requirement_id": "REQ-021",
+              "text": "U5 gains a new dependency on U2 – Insurance Policy Coverage Verification.",
+              "pattern": "SENTENCE_GAINS"
+            },
+            {
+              "requirement_id": "REQ-034",
+              "text": "U5 – Repair Assignment | U6, U4 | U6, U4, U2 | New dependency under CR-002",
+              "pattern": "TABLE_ROW"
+            }
+          ],
+          "related_requirements": [
+            "REQ-021",
+            "REQ-034"
+          ],
+          "parent_change_requests": [
+            "CR-002"
+          ],
+          "reason": "Stated explicitly by the change request: U5 gains a new dependency on U2 – Insurance Policy Coverage Verification.",
+          "source": "DOCUMENT_STRUCTURE",
+          "confidence": 1.0,
+          "blocking_open_questions": [],
+          "related_open_questions": [
+            "REQ-048"
+          ],
+          "review_status": "REQUIRES_PRODUCT_OWNER_REVIEW",
+          "jira_write_performed": false,
+          "proposed_jira_link": {
+            "link_type": "Blocks",
+            "outward_issue": "SDBP-3",
+            "inward_issue": "SDBP-6",
+            "applied": false,
+            "note": "Proposal only. Applying it requires explicit Product Owner approval."
+          }
+        }
+      ],
+      "proposed_removed_dependencies": [],
+      "proposed_conditional_dependencies": [
+        {
+          "name": "SDBP-2 depends on SDBP-4",
+          "description": "SDBP-2 requires SDBP-4 to be completed first. Condition: U3 is required for claims outside the automatic approval criteria",
+          "dependent": "SDBP-2",
+          "dependent_kind": "ISSUE",
+          "prerequisite": "SDBP-4",
+          "prerequisite_kind": "ISSUE",
+          "direction": "DEPENDENT_DEPENDS_ON_PREREQUISITE",
+          "change_type": "CONDITIONAL",
+          "source_issue_key": "SDBP-2",
+          "target_issue_key": "SDBP-4",
+          "target_is_new": false,
+          "target_story_candidate": "",
+          "dependency_type": "DEPENDS_ON",
+          "proposed_relationship": "SOURCE_DEPENDS_ON_TARGET",
+          "dependency_condition": "U3 is required for claims outside the automatic approval criteria",
+          "condition": "U3 is required for claims outside the automatic approval criteria",
+          "condition_rationale": "U1's dependency on U3 becomes conditional: U3 is required for claims outside the automatic approval criteria.",
+          "condition_requirement_id": "REQ-014",
+          "baseline_edge_exists": true,
+          "evidence": [
+            {
+              "requirement_id": "REQ-014",
+              "text": "U1's dependency on U3 becomes conditional: U3 is required for claims outside the automatic approval criteria.",
+              "pattern": "SENTENCE_CONDITIONAL"
+            },
+            {
+              "requirement_id": "REQ-032",
+              "text": "U1 – Claim Approval | U2, U3 | U2; U3 conditionally | U3 becomes conditional under CR-001",
+              "pattern": "TABLE_ROW"
+            }
+          ],
+          "related_requirements": [
+            "REQ-014",
+            "REQ-032"
+          ],
+          "parent_change_requests": [
+            "CR-001"
+          ],
+          "reason": "The existing dependency is retained but applies only under the stated condition.",
+          "source": "DOCUMENT_STRUCTURE",
+          "confidence": 1.0,
+          "blocking_open_questions": [],
+          "related_open_questions": [
+            "REQ-015",
+            "REQ-043",
+            "REQ-044",
+            "REQ-045",
+            "REQ-046",
+            "REQ-047"
+          ],
+          "review_status": "REQUIRES_PRODUCT_OWNER_REVIEW",
+          "jira_write_performed": false,
+          "metadata_note": "A plain Jira 'blocks' link cannot express a condition; store the condition and rationale as dependency metadata."
+        }
+      ],
+      "awaiting_clarification": [],
+      "rejected_proposals": [
+        {
+          "proposal": {
+            "dependent_key": "SDBP-2",
+            "prerequisite_key": "U7",
+            "change_type": "ADDED",
+            "condition": "",
+            "requirement_id": "REQ-029",
+            "evidence_quote": "U7 is proposed because the baseline does not explicitly describe this additional verification stage.",
+            "reason": "The requirement states that U7 is needed for claims classified as high risk, which is a prerequisite for SDBP-2.",
+            "confidence": 1.0
+          },
+          "reason": "EVIDENCE_QUOTE_NOT_FOUND_IN_REQUIREMENT"
+        },
+        {
+          "proposal": {
+            "dependent_key": "U3",
+            "prerequisite_key": "U7",
+            "change_type": "ADDED",
+            "condition": "",
+            "requirement_id": "REQ-032",
+            "evidence_quote": "U3 – Fraud Risk Assessment | U4 | U4, U7 | New dependency under CR-003",
+            "reason": "The requirement explicitly states that U3 now depends on U7 for claims classified as high risk.",
+            "confidence": 1.0
+          },
+          "reason": "UNKNOWN_OR_EPIC_DEPENDENT"
+        }
+      ],
+      "baseline_document_mismatches": [],
+      "warnings": [],
+      "cycles_after_proposals": [],
+      "summary": {
+        "baseline": 5,
+        "unchanged": 4,
+        "proposed_new": 2,
+        "proposed_removed": 0,
+        "proposed_conditional": 1,
+        "awaiting_clarification": 0,
+        "rejected": 2
+      }
+    }
+  },
+  "new_dependencies": [
+    {
+      "name": "SDBP-4 depends on U7",
+      "description": "SDBP-4 requires U7 to be completed first. Condition: claims classified as high risk",
+      "dependent": "SDBP-4",
+      "dependent_kind": "ISSUE",
+      "prerequisite": "U7",
+      "prerequisite_kind": "CANDIDATE",
+      "direction": "DEPENDENT_DEPENDS_ON_PREREQUISITE",
+      "change_type": "ADDED",
+      "source_issue_key": "SDBP-4",
+      "target_issue_key": null,
+      "target_is_new": true,
+      "target_story_candidate": "U7",
+      "dependency_type": "DEPENDS_ON",
+      "proposed_relationship": "SOURCE_DEPENDS_ON_TARGET",
+      "dependency_condition": "claims classified as high risk",
+      "condition": "claims classified as high risk",
+      "condition_rationale": "Proposed dependency: U7 is required by U3 for claims classified as high risk.",
+      "condition_requirement_id": "REQ-042",
+      "baseline_edge_exists": false,
+      "evidence": [
+        {
+          "requirement_id": "REQ-029",
+          "text": "U3 gains a dependency on a new capability, provisionally U7 – Enhanced Evidence Verification for High-Risk Claims.",
+          "pattern": "SENTENCE_GAINS"
+        },
+        {
+          "requirement_id": "REQ-033",
+          "text": "U3 – Fraud Risk Assessment | U4 | U4, U7 | New dependency under CR-003",
+          "pattern": "TABLE_ROW"
+        },
+        {
+          "requirement_id": "REQ-042",
+          "text": "Proposed dependency: U7 is required by U3 for claims classified as high risk.",
+          "pattern": "SENTENCE_REQUIRED_BY"
+        }
+      ],
+      "related_requirements": [
+        "REQ-029",
+        "REQ-033",
+        "REQ-042"
+      ],
+      "parent_change_requests": [
+        "CR-003"
+      ],
+      "reason": "Stated explicitly by the change request: U3 gains a dependency on a new capability, provisionally U7 – Enhanced Evidence Verification for High-Risk Claims.",
+      "source": "DOCUMENT_STRUCTURE",
+      "confidence": 1.0,
+      "blocking_open_questions": [
+        "REQ-051"
+      ],
+      "related_open_questions": [
+        "REQ-049",
+        "REQ-050",
+        "REQ-051"
+      ],
+      "review_status": "REQUIRES_PRODUCT_OWNER_REVIEW",
+      "jira_write_performed": false,
+      "metadata_note": "A plain Jira 'blocks' link cannot express a condition; store the condition and rationale as dependency metadata.",
+      "dependency_status": "PENDING_STORY_DECISION",
+      "candidate_note": "U7 is a proposed story, not a Jira issue. No Jira key was invented."
+    },
+    {
+      "name": "SDBP-6 depends on SDBP-3",
+      "description": "SDBP-6 requires SDBP-3 to be completed first.",
+      "dependent": "SDBP-6",
+      "dependent_kind": "ISSUE",
+      "prerequisite": "SDBP-3",
+      "prerequisite_kind": "ISSUE",
+      "direction": "DEPENDENT_DEPENDS_ON_PREREQUISITE",
+      "change_type": "ADDED",
+      "source_issue_key": "SDBP-6",
+      "target_issue_key": "SDBP-3",
+      "target_is_new": false,
+      "target_story_candidate": "",
+      "dependency_type": "DEPENDS_ON",
+      "proposed_relationship": "SOURCE_DEPENDS_ON_TARGET",
+      "dependency_condition": "",
+      "condition": null,
+      "condition_rationale": null,
+      "condition_requirement_id": null,
+      "baseline_edge_exists": false,
+      "evidence": [
+        {
+          "requirement_id": "REQ-021",
+          "text": "U5 gains a new dependency on U2 – Insurance Policy Coverage Verification.",
+          "pattern": "SENTENCE_GAINS"
+        },
+        {
+          "requirement_id": "REQ-034",
+          "text": "U5 – Repair Assignment | U6, U4 | U6, U4, U2 | New dependency under CR-002",
+          "pattern": "TABLE_ROW"
+        }
+      ],
+      "related_requirements": [
+        "REQ-021",
+        "REQ-034"
+      ],
+      "parent_change_requests": [
+        "CR-002"
+      ],
+      "reason": "Stated explicitly by the change request: U5 gains a new dependency on U2 – Insurance Policy Coverage Verification.",
+      "source": "DOCUMENT_STRUCTURE",
+      "confidence": 1.0,
+      "blocking_open_questions": [],
+      "related_open_questions": [
+        "REQ-048"
+      ],
+      "review_status": "REQUIRES_PRODUCT_OWNER_REVIEW",
+      "jira_write_performed": false,
+      "proposed_jira_link": {
+        "link_type": "Blocks",
+        "outward_issue": "SDBP-3",
+        "inward_issue": "SDBP-6",
+        "applied": false,
+        "note": "Proposal only. Applying it requires explicit Product Owner approval."
+      }
+    }
+  ],
+  "missing_stories": [
+    {
+      "candidate_id": "U7",
+      "title": "Enhanced Evidence Verification for High-Risk Claims",
+      "description": "As a claims investigation specialist, I want additional evidence documents for high-risk claims to be verified so that the fraud investigation recommendation is based on sufficiently reviewed information.",
+      "acceptance_criteria": [
+        {
+          "requirement_id": "REQ-036",
+          "text": "Receive a request containing the claim reference and evidence requiring additional verification."
+        },
+        {
+          "requirement_id": "REQ-037",
+          "text": "Check that requested documents are associated with the correct claim."
+        },
+        {
+          "requirement_id": "REQ-038",
+          "text": "Identify missing, unreadable or inconsistent information and record the verification outcome."
+        },
+        {
+          "requirement_id": "REQ-039",
+          "text": "Make the verification result available to U3."
+        },
+        {
+          "requirement_id": "REQ-040",
+          "text": "Do not mark verification complete when required documents are missing or unreadable."
+        },
+        {
+          "requirement_id": "REQ-041",
+          "text": "Maintain a traceable record of the verification result."
+        }
+      ],
+      "status": "BOUNDARY_UNRESOLVED",
+      "coverage_status": "UNCERTAIN",
+      "reason": "An open question asks whether this capability is separate from existing story SDBP-5. The boundary is unresolved, so no separate story is created.",
+      "creates_new_story": false,
+      "coverage_evidence": [
+        {
+          "issue_key": "SDBP-5",
+          "explanation": "title overlap 0.4, text overlap 0.38"
+        },
+        {
+          "issue_key": "SDBP-4",
+          "explanation": "title overlap 0.2, text overlap 0.27"
+        },
+        {
+          "issue_key": "SDBP-2",
+          "explanation": "title overlap 0.0, text overlap 0.16"
+        }
+      ],
+      "overlapping_issue_keys": [],
+      "overlaps_with_proposed_updates": [],
+      "related_requirements": [
+        "REQ-035",
+        "REQ-036",
+        "REQ-037",
+        "REQ-038",
+        "REQ-039",
+        "REQ-040",
+        "REQ-041"
+      ],
+      "specification_requirement_id": "REQ-035",
+      "parent_change_requests": [
+        "CR-003"
+      ],
+      "related_dependencies": [
+        "SDBP-4 depends on U7"
+      ],
+      "blocking_open_questions": [
+        "REQ-051"
+      ],
+      "assumptions": [],
+      "review_status": "REQUIRES_PRODUCT_OWNER_REVIEW"
+    }
+  ],
+  "story_proposals": {
+    "updated_stories": [
+      {
+        "issue_key": "SDBP-2",
+        "existing_summary": "Claim Approval and Settlement Decision",
+        "proposed_summary": "Claim Approval and Settlement Decision",
+        "summary_change": null,
+        "description_patch": {
+          "operation": "APPEND_SECTION",
+          "existing_description_preserved": true,
+          "section_text": "--- PROPOSED CHANGE (pending Product Owner review; not applied) ---\nCR-001: Claims with a verified value below €500 and low-risk policy characteristics may be automatically approved without a separate fraud risk assessment.\n  - Obtain the policy coverage decision before approving a claim.\n  - Use the verified claim value when evaluating the €500 threshold.\n  - A claim below €500 may bypass the separate fraud risk assessment only when it also satisfies the defined low-risk policy characteristics.\n  - Claims outside the automatic approval criteria must continue through fraud risk assessment.\n  - Record whether the claim followed the automatic approval path or the fraud-assessment path.",
+          "applied": false
+        },
+        "proposed_description": "As an insurance claims manager , I want the system to determine whether a claim can be approved and settled so that customers receive compensation according to their insurance policy. Acceptance criteria: Retrieve the submitted claim. Receive the policy coverage decision. Receive the fraud risk assessment. Approve claims only when the required checks are satisfied. Reject claims that violate policy conditions. Calculate the eligible settlement amount. Record the final decision and its justification.\n\n--- PROPOSED CHANGE (pending Product Owner review; not applied) ---\nCR-001: Claims with a verified value below €500 and low-risk policy characteristics may be automatically approved without a separate fraud risk assessment.\n  - Obtain the policy coverage decision before approving a claim.\n  - Use the verified claim value when evaluating the €500 threshold.\n  - A claim below €500 may bypass the separate fraud risk assessment only when it also satisfies the defined low-risk policy characteristics.\n  - Claims outside the automatic approval criteria must continue through fraud risk assessment.\n  - Record whether the claim followed the automatic approval path or the fraud-assessment path.",
+        "reason": "The change request introduces a new approval path that the story is responsible for enforcing. The story must now include the logic to evaluate claims against the new criteria and handle the automatic approval process.",
+        "classification": "DIRECT_FUNCTIONAL_CHANGE",
+        "related_requirements": [
+          "REQ-007",
+          "REQ-008",
+          "REQ-009",
+          "REQ-010",
+          "REQ-011",
+          "REQ-012"
+        ],
+        "parent_change_requests": [
+          "CR-001"
+        ],
+        "acceptance_criteria": [
+          {
+            "requirement_id": "REQ-008",
+            "text": "Obtain the policy coverage decision before approving a claim."
+          },
+          {
+            "requirement_id": "REQ-009",
+            "text": "Use the verified claim value when evaluating the €500 threshold."
+          },
+          {
+            "requirement_id": "REQ-010",
+            "text": "A claim below €500 may bypass the separate fraud risk assessment only when it also satisfies the defined low-risk policy characteristics."
+          },
+          {
+            "requirement_id": "REQ-011",
+            "text": "Claims outside the automatic approval criteria must continue through fraud risk assessment."
+          },
+          {
+            "requirement_id": "REQ-012",
+            "text": "Record whether the claim followed the automatic approval path or the fraud-assessment path."
+          }
+        ],
+        "acceptance_criteria_note": null,
+        "dependency_implications": [
+          {
+            "name": "SDBP-2 depends on SDBP-4",
+            "change_type": "CONDITIONAL",
+            "role_of_story": "DEPENDENT",
+            "condition": "U3 is required for claims outside the automatic approval criteria",
+            "requirement_ids": [
+              "REQ-014",
+              "REQ-032"
+            ]
+          }
+        ],
+        "evidence": [
+          {
+            "requirement_id": "REQ-007",
+            "quote": "Claims with a verified value below €500 and low-risk policy characteristics may be automatically approved without a separate fraud risk assessment.",
+            "verified": true,
+            "basis": "CHANGE_REQUEST_STATEMENT"
+          }
+        ],
+        "rationale": [
+          "The change request introduces a new approval path that the story is responsible for enforcing. The story must now include the logic to evaluate claims against the new criteria and handle the automatic approval process."
+        ],
+        "assumptions": [
+          {
+            "requirement_id": "REQ-044",
+            "origin": "ASSUMPTION",
+            "text": "The wording currently means strictly less than €500."
+          }
+        ],
+        "unresolved_questions": [
+          {
+            "requirement_id": "REQ-015",
+            "origin": "OPEN_QUESTION",
+            "text": "The source of verified claim value and the definition of low-risk characteristics must be confirmed."
+          },
+          {
+            "requirement_id": "REQ-043",
+            "origin": "OPEN_QUESTION",
+            "text": "Does “below €500” exclude claims valued at exactly €500? The wording currently means strictly less than €500."
+          },
+          {
+            "requirement_id": "REQ-045",
+            "origin": "OPEN_QUESTION",
+            "text": "What precise policy characteristics qualify a claim as low risk for automatic approval?"
+          },
+          {
+            "requirement_id": "REQ-046",
+            "origin": "OPEN_QUESTION",
+            "text": "Which component supplies the verified claim value used by CR-001?"
+          },
+          {
+            "requirement_id": "REQ-047",
+            "origin": "OPEN_QUESTION",
+            "text": "Does CR-001 bypass only the separate fraud risk assessment, or any other investigation controls as well?"
+          }
+        ],
+        "needs_clarification_before_implementation": true,
+        "review_status": "REQUIRES_PRODUCT_OWNER_REVIEW",
+        "status": "PROPOSED_FOR_REVIEW",
+        "jira_write_performed": false
+      },
+      {
+        "issue_key": "SDBP-4",
+        "existing_summary": "Fraud Risk Assessment",
+        "proposed_summary": "Fraud Risk Assessment",
+        "summary_change": null,
+        "description_patch": {
+          "operation": "APPEND_SECTION",
+          "existing_description_preserved": true,
+          "section_text": "--- PROPOSED CHANGE (pending Product Owner review; not applied) ---\nCR-003: Claims classified as high risk must undergo additional document verification before the final fraud investigation recommendation is issued.\n  - Identify claims classified as high risk.\n  - Route high-risk claims for additional document verification.\n  - Associate the additional verification result with the original claim.\n  - Do not finalise the fraud investigation recommendation until the additional verification result is available.\n  - Claims not classified as high risk may continue using the existing evidence verification process, subject to the approved workflow.",
+          "applied": false
+        },
+        "proposed_description": "As an insurance investigation system , I want to assess the fraud risk associated with a submitted claim so that suspicious claims can be investigated before settlement. Acceptance criteria: Receive verified claim information. Analyse inconsistencies in submitted evidence. Identify suspicious claim patterns. Calculate a fraud risk score. Classify claims as low, medium or high risk. Send high-risk claims for investigation. Return the assessment and supporting reasons.\n\n--- PROPOSED CHANGE (pending Product Owner review; not applied) ---\nCR-003: Claims classified as high risk must undergo additional document verification before the final fraud investigation recommendation is issued.\n  - Identify claims classified as high risk.\n  - Route high-risk claims for additional document verification.\n  - Associate the additional verification result with the original claim.\n  - Do not finalise the fraud investigation recommendation until the additional verification result is available.\n  - Claims not classified as high risk may continue using the existing evidence verification process, subject to the approved workflow.",
+        "reason": "The change request directly alters the functionality of the story by requiring an additional step in the process for high-risk claims. The story is responsible for classifying and sending claims for investigation, so it must now enforce this new condition.",
+        "classification": "DIRECT_FUNCTIONAL_CHANGE",
+        "related_requirements": [
+          "REQ-023",
+          "REQ-024",
+          "REQ-025",
+          "REQ-026",
+          "REQ-027",
+          "REQ-028"
+        ],
+        "parent_change_requests": [
+          "CR-003"
+        ],
+        "acceptance_criteria": [
+          {
+            "requirement_id": "REQ-024",
+            "text": "Identify claims classified as high risk."
+          },
+          {
+            "requirement_id": "REQ-025",
+            "text": "Route high-risk claims for additional document verification."
+          },
+          {
+            "requirement_id": "REQ-026",
+            "text": "Associate the additional verification result with the original claim."
+          },
+          {
+            "requirement_id": "REQ-027",
+            "text": "Do not finalise the fraud investigation recommendation until the additional verification result is available."
+          },
+          {
+            "requirement_id": "REQ-028",
+            "text": "Claims not classified as high risk may continue using the existing evidence verification process, subject to the approved workflow."
+          }
+        ],
+        "acceptance_criteria_note": null,
+        "dependency_implications": [
+          {
+            "name": "SDBP-4 depends on U7",
+            "change_type": "ADDED",
+            "role_of_story": "DEPENDENT",
+            "condition": "claims classified as high risk",
+            "requirement_ids": [
+              "REQ-029",
+              "REQ-033",
+              "REQ-042"
+            ]
+          },
+          {
+            "name": "SDBP-2 depends on SDBP-4",
+            "change_type": "CONDITIONAL",
+            "role_of_story": "PREREQUISITE",
+            "condition": "U3 is required for claims outside the automatic approval criteria",
+            "requirement_ids": [
+              "REQ-014",
+              "REQ-032"
+            ]
+          }
+        ],
+        "evidence": [
+          {
+            "requirement_id": "REQ-023",
+            "quote": "Claims classified as high risk must undergo additional document verification before the final fraud investigation recommendation is issued.",
+            "verified": true,
+            "basis": "MODEL_QUOTE_VERIFIED"
+          }
+        ],
+        "rationale": [
+          "The change request directly alters the functionality of the story by requiring an additional step in the process for high-risk claims. The story is responsible for classifying and sending claims for investigation, so it must now enforce this new condition."
+        ],
+        "assumptions": [],
+        "unresolved_questions": [
+          {
+            "requirement_id": "REQ-049",
+            "origin": "OPEN_QUESTION",
+            "text": "What documents and verification checks are required by U7?"
+          },
+          {
+            "requirement_id": "REQ-050",
+            "origin": "OPEN_QUESTION",
+            "text": "Can a high-risk claim proceed if additional verification is inconclusive, or must it remain on hold for manual review?"
+          },
+          {
+            "requirement_id": "REQ-051",
+            "origin": "OPEN_QUESTION",
+            "text": "Should U7 be a separate Jira story or an extension of U4? Product Owner confirmation is required."
+          }
+        ],
+        "needs_clarification_before_implementation": true,
+        "review_status": "REQUIRES_PRODUCT_OWNER_REVIEW",
+        "status": "PROPOSED_FOR_REVIEW",
+        "jira_write_performed": false
+      },
+      {
+        "issue_key": "SDBP-6",
+        "existing_summary": "Repair Assignment and Contractor Selection",
+        "proposed_summary": "Repair Assignment and Contractor Selection",
+        "summary_change": null,
+        "description_patch": {
+          "operation": "APPEND_SECTION",
+          "existing_description_preserved": true,
+          "section_text": "--- PROPOSED CHANGE (pending Product Owner review; not applied) ---\nCR-002: A repair contractor may only be assigned after the insurer confirms that the reported damage is covered by the customer's insurance policy.\n  - Obtain a positive coverage decision before creating a repair assignment.\n  - A claim with rejected, expired, pending or otherwise unconfirmed coverage must not proceed to contractor assignment.\n  - The repair assignment must reference the relevant claim and coverage decision.\n  - If coverage is corrected or withdrawn before assignment, re-evaluate whether assignment can proceed.",
+          "applied": false
+        },
+        "proposed_description": "As a claims operations manager , I want the system to assign an approved repair job to a suitable contractor so that covered property damage can be repaired. Acceptance criteria: Receive verified damage information. Retrieve available contractors and their service areas. Compare contractor availability, estimated cost and specialisation. Select an eligible contractor. Generate a repair assignment. Record contractor acceptance or rejection. Prevent duplicate repair assignments.\n\n--- PROPOSED CHANGE (pending Product Owner review; not applied) ---\nCR-002: A repair contractor may only be assigned after the insurer confirms that the reported damage is covered by the customer's insurance policy.\n  - Obtain a positive coverage decision before creating a repair assignment.\n  - A claim with rejected, expired, pending or otherwise unconfirmed coverage must not proceed to contractor assignment.\n  - The repair assignment must reference the relevant claim and coverage decision.\n  - If coverage is corrected or withdrawn before assignment, re-evaluate whether assignment can proceed.",
+        "reason": "The change request directly alters the functionality of the story by adding a new condition that must be met before proceeding with the repair assignment.",
+        "classification": "DIRECT_FUNCTIONAL_CHANGE",
+        "related_requirements": [
+          "REQ-016",
+          "REQ-017",
+          "REQ-018",
+          "REQ-019",
+          "REQ-020"
+        ],
+        "parent_change_requests": [
+          "CR-002"
+        ],
+        "acceptance_criteria": [
+          {
+            "requirement_id": "REQ-017",
+            "text": "Obtain a positive coverage decision before creating a repair assignment."
+          },
+          {
+            "requirement_id": "REQ-018",
+            "text": "A claim with rejected, expired, pending or otherwise unconfirmed coverage must not proceed to contractor assignment."
+          },
+          {
+            "requirement_id": "REQ-019",
+            "text": "The repair assignment must reference the relevant claim and coverage decision."
+          },
+          {
+            "requirement_id": "REQ-020",
+            "text": "If coverage is corrected or withdrawn before assignment, re-evaluate whether assignment can proceed."
+          }
+        ],
+        "acceptance_criteria_note": null,
+        "dependency_implications": [
+          {
+            "name": "SDBP-6 depends on SDBP-3",
+            "change_type": "ADDED",
+            "role_of_story": "DEPENDENT",
+            "condition": null,
+            "requirement_ids": [
+              "REQ-021",
+              "REQ-034"
+            ]
+          }
+        ],
+        "evidence": [
+          {
+            "requirement_id": "REQ-017",
+            "quote": "Obtain a positive coverage decision before creating a repair assignment.",
+            "verified": true,
+            "basis": "MODEL_QUOTE_VERIFIED"
+          }
+        ],
+        "rationale": [
+          "The change request directly alters the functionality of the story by adding a new condition that must be met before proceeding with the repair assignment."
+        ],
+        "assumptions": [],
+        "unresolved_questions": [
+          {
+            "requirement_id": "REQ-048",
+            "origin": "OPEN_QUESTION",
+            "text": "Which coverage statuses count as confirmed approval for CR-002?"
+          }
+        ],
+        "needs_clarification_before_implementation": true,
+        "review_status": "REQUIRES_PRODUCT_OWNER_REVIEW",
+        "status": "PROPOSED_FOR_REVIEW",
+        "jira_write_performed": false
+      }
+    ],
+    "new_stories": [],
+    "blocked_proposals": [
+      {
+        "issue_key": "SDBP-5",
+        "classification": "REVIEW_REQUIRED",
+        "status": "BLOCKED_PENDING_CLARIFICATION",
+        "blocker": "An open question asks whether a proposed capability belongs to this story or is separate.; The model proposed a functional change, but the document states that this story's dependency relationship is unchanged; the claim is recorded, not applied.",
+        "blocking_open_questions": [
+          "REQ-051"
+        ],
+        "unresolved_questions": [
+          {
+            "requirement_id": "REQ-049",
+            "origin": "OPEN_QUESTION",
+            "text": "What documents and verification checks are required by U7?"
+          },
+          {
+            "requirement_id": "REQ-050",
+            "origin": "OPEN_QUESTION",
+            "text": "Can a high-risk claim proceed if additional verification is inconclusive, or must it remain on hold for manual review?"
+          },
+          {
+            "requirement_id": "REQ-051",
+            "origin": "OPEN_QUESTION",
+            "text": "Should U7 be a separate Jira story or an extension of U4? Product Owner confirmation is required."
+          }
+        ],
+        "related_requirements": [
+          "REQ-023"
+        ],
+        "review_status": "REQUIRES_PRODUCT_OWNER_REVIEW"
+      }
+    ],
+    "deferred_candidates": [
+      {
+        "candidate_id": "U7",
+        "status": "BOUNDARY_UNRESOLVED",
+        "proposed_summary": "Enhanced Evidence Verification for High-Risk Claims",
+        "proposed_description": "As a claims investigation specialist, I want additional evidence documents for high-risk claims to be verified so that the fraud investigation recommendation is based on sufficiently reviewed information.",
+        "acceptance_criteria": [
+          {
+            "requirement_id": "REQ-036",
+            "text": "Receive a request containing the claim reference and evidence requiring additional verification."
+          },
+          {
+            "requirement_id": "REQ-037",
+            "text": "Check that requested documents are associated with the correct claim."
+          },
+          {
+            "requirement_id": "REQ-038",
+            "text": "Identify missing, unreadable or inconsistent information and record the verification outcome."
+          },
+          {
+            "requirement_id": "REQ-039",
+            "text": "Make the verification result available to U3."
+          },
+          {
+            "requirement_id": "REQ-040",
+            "text": "Do not mark verification complete when required documents are missing or unreadable."
+          },
+          {
+            "requirement_id": "REQ-041",
+            "text": "Maintain a traceable record of the verification result."
+          }
+        ],
+        "related_requirements": [
+          "REQ-035",
+          "REQ-036",
+          "REQ-037",
+          "REQ-038",
+          "REQ-039",
+          "REQ-040",
+          "REQ-041"
+        ],
+        "parent_change_requests": [
+          "CR-003"
+        ],
+        "related_dependencies": [
+          "SDBP-4 depends on U7"
+        ],
+        "reason": "An open question asks whether this capability is separate from existing story SDBP-5. The boundary is unresolved, so no separate story is created.",
+        "blocking_open_questions": [
+          "REQ-051"
+        ],
+        "review_status": "REQUIRES_PRODUCT_OWNER_REVIEW",
+        "jira_write_performed": false
+      }
+    ],
+    "summary": {
+      "updates": 3,
+      "blocked": 1,
+      "new_stories": 0,
+      "deferred_candidates": 1
+    }
+  },
+  "validation": {
+    "is_valid": true,
+    "status": "NEEDS_PRODUCT_OWNER_REVIEW",
+    "errors": [],
+    "error_details": [],
+    "warnings": [
+      "SDBP-3/CR-001: the model suggested DIRECT_FUNCTIONAL_CHANGE but the document's structure does not support it; recorded, no proposal made.",
+      "SDBP-4/CR-001: the model suggested DIRECT_FUNCTIONAL_CHANGE but the document's structure does not support it; recorded, no proposal made.",
+      "SDBP-5/CR-001: the model suggested DIRECT_FUNCTIONAL_CHANGE but the document's structure does not support it; recorded, no proposal made.",
+      "SDBP-2/CR-002: the model suggested DIRECT_FUNCTIONAL_CHANGE but the document's structure does not support it; recorded, no proposal made.",
+      "SDBP-3/CR-002: the model suggested DIRECT_FUNCTIONAL_CHANGE but the document's structure does not support it; recorded, no proposal made.",
+      "SDBP-5/CR-002: the model suggested DIRECT_FUNCTIONAL_CHANGE but the document's structure does not support it; recorded, no proposal made.",
+      "SDBP-7/CR-002: the model suggested DIRECT_FUNCTIONAL_CHANGE but the document's structure does not support it; recorded, no proposal made.",
+      "SDBP-2/CR-003: the model suggested DIRECT_FUNCTIONAL_CHANGE but the document's structure does not support it; recorded, no proposal made.",
+      "SDBP-3/CR-003: the model suggested INDIRECT_FUNCTIONAL_CHANGE but the document's structure does not support it; recorded, no proposal made.",
+      "SDBP-5/CR-003: the model suggested DIRECT_FUNCTIONAL_CHANGE but the document's structure does not support it; recorded, no proposal made.",
+      "2 model-suggested dependency proposal(s) were rejected by validation."
+    ],
+    "review_items": [
+      "SDBP-5 requires Product Owner review (REVIEW_REQUIRED).",
+      "SDBP-4 depends on U7: waits on unresolved question(s) ['REQ-051'].",
+      "Candidate U7 is BOUNDARY_UNRESOLVED and needs a Product Owner decision.",
+      "SDBP-2: proposal has 5 unresolved question(s).",
+      "SDBP-4: proposal has 3 unresolved question(s).",
+      "SDBP-6: proposal has 1 unresolved question(s).",
+      "10 open question(s)/assumption(s) are unresolved."
+    ],
+    "checks_run": [
+      "requirements",
+      "impact_assessments",
+      "dependencies",
+      "missing_stories",
+      "story_proposals"
+    ]
+  }
+}

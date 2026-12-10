@@ -1,128 +1,58 @@
-
-from collections import deque
-
-
-def get_related_issue_keys(issue: dict) -> set[str]:
-    """
-    Extract Jira issue references from existing relationships.
-    Supports linked issues and parent relationships.
-    """
-
-    related_keys = set()
-
-    parent = issue.get("parent_epic")
-
-    if isinstance(parent, str) and parent:
-        related_keys.add(parent)
-
-    elif isinstance(parent, dict):
-        parent_key = parent.get("key") or parent.get("issue_key")
-        if parent_key:
-            related_keys.add(parent_key)
-
-    linked_issues = issue.get("linked_issues", [])
-
-    if isinstance(linked_issues, list):
-        for link in linked_issues:
-
-            if isinstance(link, str):
-                related_keys.add(link)
-
-            elif isinstance(link, dict):
-                key = (
-                    link.get("issue_key")
-                    or link.get("key")
-                    or link.get("outwardIssue", {}).get("key")
-                    or link.get("inwardIssue", {}).get("key")
-                )
-
-                if key:
-                    related_keys.add(key)
-
-    return related_keys
+"""Review the immediate blocking neighbours of semantically impacted issues."""
+from collections import defaultdict
+from dependency_graph import build_dependency_graph
 
 
+def _impacts(change_analysis):
+    direct, indirect = set(), set()
+    items = change_analysis.get("impacts", []) if isinstance(change_analysis, dict) else []
+    if not items and isinstance(change_analysis, dict):
+        items = change_analysis.get("direct_impacts", []) + change_analysis.get("indirect_impacts", [])
+    for item in items:
+        if not isinstance(item, dict) or not item.get("issue_key"):
+            continue
+        cls = str(item.get("classification", "")).upper()
+        if cls in {"DIRECT", "DIRECT_FUNCTIONAL_CHANGE"}:
+            direct.add(item["issue_key"])
+        elif cls in {"INDIRECT", "INDIRECT_FUNCTIONAL_CHANGE"}:
+            indirect.add(item["issue_key"])
+        # DEPENDENCY_ONLY, NO_FUNCTIONAL_CHANGE, UNCERTAIN and REVIEW_REQUIRED never seed
+        # functional dependency review; they are handled by the dependency-change analysis.
+    return direct, indirect - direct
 
-def analyze_dependencies(
-    change_analysis: dict,
-    jira_issues: list[dict]
-) -> dict:
 
-    """
-    Discover existing Jira relationships connected to affected issues.
-
-    These relationships are candidates for further impact review.
-    A Jira link alone does not prove that an issue is affected.
-    """
-
-    issues_by_key = {
-        issue["issue_key"]: issue
-        for issue in jira_issues
-        if issue.get("issue_key")
-    }
-
-    adjacency = {
-        key: get_related_issue_keys(issue)
-        for key, issue in issues_by_key.items()
-    }
-
-    direct_keys = {
-        item["issue_key"]
-        for item in change_analysis.get("direct_impacts", [])
-    }
-
-    indirect_keys = {
-        item["issue_key"]
-        for item in change_analysis.get("indirect_impacts", [])
-    }
-
-    # Include all issues already classified as affected.
-    affected_keys = direct_keys | indirect_keys
-
-    # Explore relationships starting from affected issues.
-    visited = set(affected_keys)
-    queue = deque(affected_keys)
-
-    relationship_candidates = []
-
-    while queue:
-
-        current_key = queue.popleft()
-
-        for related_key in adjacency.get(current_key, set()):
-
-            # Only consider issues retrieved from this Jira project.
-            if related_key not in issues_by_key:
+def analyze_dependencies(change_analysis, jira_issues):
+    graph = build_dependency_graph(jira_issues)
+    issues = {x["issue_key"]: x for x in jira_issues if isinstance(x, dict) and x.get("issue_key")}
+    direct, indirect = _impacts(change_analysis)
+    outgoing, incoming = defaultdict(list), defaultdict(list)
+    for edge in graph["edges"]:
+        outgoing[edge["dependent"]].append(edge)
+        incoming[edge["prerequisite"]].append(edge)
+    candidates, seen = [], set()
+    for affected in sorted(direct | indirect):
+        if affected not in issues:
+            continue
+        for edge, neighbour, direction in (
+            *((e, e["prerequisite"], "AFFECTED_ISSUE_DEPENDS_ON_THIS_ISSUE") for e in outgoing[affected]),
+            *((e, e["dependent"], "THIS_ISSUE_IS_A_PREREQUISITE") for e in incoming[affected]),
+        ):
+            key = (edge["dependent"], edge["prerequisite"])
+            if key in seen:
                 continue
-
-            if related_key in visited:
-                continue
-
-            visited.add(related_key)
-            queue.append(related_key)
-
-            relationship_candidates.append({
-                "issue_key": related_key,
-                "summary": issues_by_key[related_key].get(
-                    "summary", ""
-                ),
-                "issue_type": issues_by_key[related_key].get(
-                    "issue_type", ""
-                ),
-                "relationship_source": current_key,
-                "relationship_type": "EXISTING_JIRA_LINK",
-                "classification": "REQUIRES_REVIEW",
-                "reason": (
-                    f"This issue is connected to affected issue "
-                    f"{current_key} through an existing Jira relationship. "
-                    "The relationship does not establish actual impact. "
-                    "Review its functionality before deciding whether "
-                    "it requires an update."
-                )
-            })
-
-    return {
-        "direct_issue_keys": sorted(direct_keys),
-        "indirect_issue_keys": sorted(indirect_keys),
-        "relationship_candidates": relationship_candidates
-    }
+            seen.add(key)
+            issue = issues.get(neighbour, {})
+            candidates.append({"issue_key": neighbour, "summary": issue.get("summary", ""),
+                "issue_type": issue.get("issue_type", ""), "relationship_source": affected,
+                "relationship_type": "EXISTING_BLOCKING_DEPENDENCY",
+                "dependency_direction": direction, "classification": "REQUIRES_REVIEW",
+                "reason": "Review whether this existing blocking relationship changes because of the requirement update.",
+                "evidence": {"dependent": edge["dependent"], "prerequisite": edge["prerequisite"]}})
+    return {"direct_issue_keys": sorted(direct), "indirect_issue_keys": sorted(indirect),
+        "affected_issue_keys": sorted(direct | indirect), "existing_dependency_edges": graph["edges"],
+        "relationship_candidates": candidates, "graph_validation": graph["validation"],
+        "invalid_jira_links": graph["invalid_links"],
+        "summary": {"directly_affected": len(direct), "indirectly_affected": len(indirect),
+                    "existing_dependencies": len(graph["edges"]),
+                    "dependency_review_candidates": len(candidates),
+                    "graph_valid": graph["validation"]["is_valid"]}}

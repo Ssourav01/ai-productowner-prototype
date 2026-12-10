@@ -1,122 +1,93 @@
+"""Text extraction from DOCX and PDF.
 
+The extracted text keeps light structure markers that the requirement extractor
+relies on:  '#', '##' ... for headings, '- ' for list items and
+[TABLE START] / [TABLE END] around tables (cells separated by ' | ').
+"""
+import re
 from pathlib import Path
 
-import pymupdf
 from docx import Document
-from docx.oxml.text.paragraph import CT_P
 from docx.oxml.table import CT_Tbl
-from docx.text.paragraph import Paragraph
+from docx.oxml.text.paragraph import CT_P
 from docx.table import Table
+from docx.text.paragraph import Paragraph
 
 
 def extract_text_from_pdf(file_path: Path) -> str:
-    """Extract text from a PDF while preserving page boundaries."""
-
-    extracted_pages = []
-
+    try:
+        import pymupdf  # imported lazily so DOCX processing works without PyMuPDF
+    except ImportError as exc:
+        raise RuntimeError("PyMuPDF is required for PDF input. Run: py -m pip install -r requirements.txt") from exc
+    pages = []
     with pymupdf.open(file_path) as pdf:
+        for number, page in enumerate(pdf, start=1):
+            text = page.get_text("text").strip()
+            if text:
+                pages.append(f"\n--- PAGE {number} ---\n{text}")
+    extracted = "\n".join(pages)
+    if len(extracted.strip()) < 40:
+        raise ValueError("The PDF contains little or no selectable text. It may be scanned; "
+                         "OCR is not included in this version.")
+    return extracted
 
-        for page_number, page in enumerate(pdf, start=1):
 
-            page_text = page.get_text("text").strip()
+def _heading_level(style_name: str) -> int:
+    match = re.match(r"Heading\s*(\d+)", style_name or "", flags=re.IGNORECASE)
+    return int(match.group(1)) if match else 0
 
-            if page_text:
-                extracted_pages.append(
-                    f"\n--- PAGE {page_number} ---\n{page_text}"
-                )
 
-    return "\n".join(extracted_pages)
+def _is_list_item(paragraph: Paragraph) -> bool:
+    style = paragraph.style.name if paragraph.style else ""
+    if style.lower().startswith("list"):
+        return True
+    properties = paragraph._p.pPr
+    return properties is not None and properties.numPr is not None
 
 
 def extract_text_from_docx(file_path: Path) -> str:
-    """
-    Extract DOCX paragraphs and tables in their original document order.
-    Preserve heading styles and table contents.
-    """
-
     document = Document(file_path)
-    extracted_content = []
-
+    parts = []
     for element in document.element.body.iterchildren():
-
-        # -----------------------------------------------------
-        # Extract paragraphs
-        # -----------------------------------------------------
-
         if isinstance(element, CT_P):
-
             paragraph = Paragraph(element, document)
-
-            text = paragraph.text.strip()
-
-            if not text:
+            value = paragraph.text.strip()
+            if not value:
                 continue
-
-            style_name = (
-                paragraph.style.name
-                if paragraph.style
-                else ""
-            )
-
-            if style_name.startswith("Heading"):
-                extracted_content.append(
-                    f"\n## {text}\n"
-                )
+            style = paragraph.style.name if paragraph.style else ""
+            level = _heading_level(style)
+            if level:
+                parts.append("#" * level + " " + value)
+            elif _is_list_item(paragraph):
+                parts.append("- " + value)
             else:
-                extracted_content.append(text)
-
-        # -----------------------------------------------------
-        # Extract tables
-        # -----------------------------------------------------
-
+                parts.append(value)
         elif isinstance(element, CT_Tbl):
-
             table = Table(element, document)
-
-            extracted_content.append("\n[TABLE START]")
-
+            parts.append("[TABLE START]")
             for row in table.rows:
-
-                cells = [
-                    " ".join(cell.text.split())
-                    for cell in row.cells
-                ]
-
-                extracted_content.append(
-                    " | ".join(cells)
-                )
-
-            extracted_content.append("[TABLE END]\n")
-
-    return "\n".join(extracted_content)
+                cells, seen = [], set()
+                for cell in row.cells:
+                    if id(cell._tc) in seen:   # merged cells repeat in python-docx
+                        continue
+                    seen.add(id(cell._tc))
+                    cells.append(" ".join(cell.text.split()))
+                parts.append(" | ".join(cells))
+            parts.append("[TABLE END]")
+    return "\n".join(parts)
 
 
 def extract_document_text(file_path: str) -> str:
-    """Extract readable text from an uploaded PDF or DOCX."""
-
     path = Path(file_path)
-
-    if not path.exists():
-        raise FileNotFoundError(
-            f"File not found: {path}"
-        )
-
-    extension = path.suffix.lower()
-
-    if extension == ".pdf":
-        extracted_text = extract_text_from_pdf(path)
-
-    elif extension == ".docx":
-        extracted_text = extract_text_from_docx(path)
-
+    if not path.is_file():
+        raise FileNotFoundError(f"Document not found: {path}")
+    suffix = path.suffix.lower()
+    if suffix == ".pdf":
+        result = extract_text_from_pdf(path)
+    elif suffix == ".docx":
+        result = extract_text_from_docx(path)
     else:
-        raise ValueError(
-            "Unsupported file format. Please upload PDF or DOCX."
-        )
-
-    if not extracted_text.strip():
-        raise ValueError(
-            "No readable text found in the document."
-        )
-
-    return extracted_text
+        raise ValueError("Supported document formats are PDF and DOCX.")
+    if not result.strip():
+        raise ValueError("No readable text was extracted from the document.")
+    return result
