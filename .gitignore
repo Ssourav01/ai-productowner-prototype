@@ -5,3 +5,4 @@
 backend/.env
 backend/venv/
 *.progress_backup
+.vscode/backend/.env
