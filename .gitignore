@@ -1,0 +1,7 @@
+*.pyc
+*.backup
+.vscode/
+.vscode/backend/.env
+backend/.env
+backend/venv/
+*.progress_backup
