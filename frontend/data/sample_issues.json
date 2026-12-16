@@ -1,0 +1,10 @@
+[
+  {"key":"PAY-101","summary":"Implement payment gateway API","description":"Process credit card payments and route transactions through the payment service.","component":"Payment API","depends_on":[]},
+  {"key":"PAY-102","summary":"Build checkout payment selector","description":"Let customers choose a payment method at checkout.","component":"Checkout UI","depends_on":["PAY-101"]},
+  {"key":"PAY-103","summary":"Send order confirmation after payment","description":"Notify customers when their order payment succeeds.","component":"Order Service","depends_on":["PAY-101"]},
+  {"key":"PAY-104","summary":"Customer profile management","description":"Edit personal profile and saved addresses.","component":"Account Service","depends_on":[]},
+  {"key":"PAY-105","summary":"Automate payment regression tests","description":"Validate successful and failed card payment and checkout scenarios.","component":"QA Automation","depends_on":["PAY-101","PAY-102"]},
+  {"key":"PAY-106","summary":"Monitor payment provider errors","description":"Track transaction failures and payment API timeouts.","component":"Observability","depends_on":["PAY-101"]},
+  {"key":"PAY-107","summary":"Process refunds","description":"Issue refunds through the payment provider gateway.","component":"Refund Service","depends_on":["PAY-101"]},
+  {"key":"PAY-108","summary":"Warehouse stock reconciliation","description":"Update product stock after inventory count.","component":"Inventory Service","depends_on":[]}
+]
