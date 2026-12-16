@@ -1,0 +1,54 @@
+  GNU nano 7.2                                            data/processed/analysis_result_9d5cab0c-eddd-4731-8626-64895029de18.json                                                      
+{
+  "run_id": "9d5cab0c-eddd-4731-8626-64895029de18",
+  "started_at": "2026-12-15T11:50:22.645455+00:00",
+  "approval_status": "PENDING_PRODUCT_OWNER_REVIEW",
+  "jira_write_enabled": false,
+  "jira_write_performed": false,
+  "source_document": {
+    "filename": "ClaimFlow_Changed_Business_Requirements.docx",
+    "file_type": ".docx",
+    "sha256": "8fcec6d9f1039baee683343ed8fb159c0cf4cad5f721109d8b08df109e01a5ff"
+  },
+  "completed_at": "2026-12-15T11:50:23.066981+00:00",
+  "status": "ANALYSIS_FAILED",
+  "failed_stage": "jira_fetch",
+  "error_type": "ValueError",
+  "error": "No Jira issues were returned; analysis stopped.",
+  "validation": {
+    "is_valid": false,
+    "status": "ANALYSIS_FAILED",
+    "errors": [
+      "jira_fetch: No Jira issues were returned; analysis stopped."
+    ],
+    "warnings": [],
+    "review_items": []
+  }
+}
+{
+  "run_id": "9d5cab0c-eddd-4731-8626-64895029de18",
+  "started_at": "2026-12-15T11:50:22.645455+00:00",
+  "approval_status": "PENDING_PRODUCT_OWNER_REVIEW",
+  "jira_write_enabled": false,
+  "jira_write_performed": false,
+  "source_document": {
+    "filename": "ClaimFlow_Changed_Business_Requirements.docx",
+    "file_type": ".docx",
+    "sha256": "8fcec6d9f1039baee683343ed8fb159c0cf4cad5f721109d8b08df109e01a5ff"
+  },
+  "completed_at": "2026-12-15T11:50:23.066981+00:00",
+  "status": "ANALYSIS_FAILED",
+  "failed_stage": "jira_fetch",
+  "error_type": "ValueError",
+  "error": "No Jira issues were returned; analysis stopped.",
+  "validation": {
+    "is_valid": false,
+    "status": "ANALYSIS_FAILED",
+    "errors": [
+      "jira_fetch: No Jira issues were returned; analysis stopped."
+    ],
+    "warnings": [],
+    "review_items": []
+  }
+}
+	

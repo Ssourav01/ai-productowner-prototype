@@ -1,0 +1,26 @@
+{
+  "run_id": "a454d6ab-6633-4bed-be7b-c35fdf7ec672",
+  "started_at": "2026-12-15T15:57:54.126029+00:00",
+  "approval_status": "PENDING_PRODUCT_OWNER_REVIEW",
+  "jira_write_enabled": false,
+  "jira_write_performed": false,
+  "source_document": {
+    "filename": "ClaimFlow_Changed_Business_Requirements.docx",
+    "file_type": ".docx",
+    "sha256": "8fcec6d9f1039baee683343ed8fb159c0cf4cad5f721109d8b08df109e01a5ff"
+  },
+  "completed_at": "2026-12-15T16:32:04.518582+00:00",
+  "status": "ANALYSIS_FAILED",
+  "failed_stage": "dependency_analysis",
+  "error_type": "LLMUnavailableError",
+  "error": "Could not get a response from local Ollama (qwen2.5:3b at http://localhost:11434/api/generate): HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=600)",
+  "validation": {
+    "is_valid": false,
+    "status": "ANALYSIS_FAILED",
+    "errors": [
+      "dependency_analysis: Could not get a response from local Ollama (qwen2.5:3b at http://localhost:11434/api/generate): HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=600)"
+    ],
+    "warnings": [],
+    "review_items": []
+  }
+}

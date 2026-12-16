@@ -1,0 +1,26 @@
+{
+  "run_id": "1e20a49a-ff08-45da-9dd5-0813e1107750",
+  "started_at": "2026-12-16T15:08:09.941107+00:00",
+  "approval_status": "PENDING_PRODUCT_OWNER_REVIEW",
+  "jira_write_enabled": false,
+  "jira_write_performed": false,
+  "source_document": {
+    "filename": "streamlit_upload_sercu02e.docx",
+    "file_type": ".docx",
+    "sha256": "8fcec6d9f1039baee683343ed8fb159c0cf4cad5f721109d8b08df109e01a5ff"
+  },
+  "completed_at": "2026-12-16T15:58:27.358047+00:00",
+  "status": "ANALYSIS_FAILED",
+  "failed_stage": "dependency_analysis",
+  "error_type": "LLMUnavailableError",
+  "error": "Could not get a response from local Ollama (qwen2.5:3b at http://localhost:11434/api/generate): HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=600)",
+  "validation": {
+    "is_valid": false,
+    "status": "ANALYSIS_FAILED",
+    "errors": [
+      "dependency_analysis: Could not get a response from local Ollama (qwen2.5:3b at http://localhost:11434/api/generate): HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=600)"
+    ],
+    "warnings": [],
+    "review_items": []
+  }
+}
