@@ -70,8 +70,11 @@ def aggregate_assessments(assessments: list, jira_issues: list) -> dict:
     }
 
 
-def detect_changes(requirements, jira_issues, alias_map=None):
-    raw = analyze_semantic_relevance(requirements, jira_issues, alias_map=alias_map)
+def detect_changes(requirements, jira_issues, alias_map=None, progress_callback=None):
+    raw = analyze_semantic_relevance(
+        requirements, jira_issues, alias_map=alias_map,
+        progress_callback=progress_callback
+    )
     if not isinstance(raw, list):
         raise ValueError("Semantic analyzer must return a list of assessments.")
     return aggregate_assessments(raw, jira_issues)

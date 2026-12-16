@@ -30,7 +30,7 @@ from story_alias_resolver import build_alias_map, find_boundary_questions
 from text_utils import best_sentences, containment, quote_in_text, tokenize
 
 BATCH_SIZE = 1  # retained for backward compatibility; each story/change-request pair is assessed alone
-MAX_ATTEMPTS = 2
+MAX_ATTEMPTS = 1
 
 LEGACY_NAMES = {"DIRECT": DIRECT, "INDIRECT": INDIRECT, "NOT_AFFECTED": NO_CHANGE, "NO_CHANGE": NO_CHANGE,
                 "FUNCTIONAL_CHANGE": DIRECT, "NO_FUNCTIONAL_IMPACT": NO_CHANGE}
@@ -372,7 +372,7 @@ def _assess_pair(cr: dict, issue: dict, role, boundary_ids: list, valid_ids: set
 
 
 def analyze_semantic_relevance(requirements: list, jira_issues: list, batch_size: int = BATCH_SIZE,
-                               alias_map: dict = None) -> list:
+                               alias_map: dict = None, progress_callback=None) -> list:
     """Assess every non-Epic Jira issue against every change request.
 
     Raises LLMUnavailableError when the local model cannot be reached (the pipeline then reports
@@ -405,6 +405,9 @@ def analyze_semantic_relevance(requirements: list, jira_issues: list, batch_size
         c["change_request_id"] in s["parent_change_requests"] and s["change_type"] in ("ADDED", "CONDITIONAL", "REMOVED")
         for s in statements) for c in contexts}
 
+    total_assessments = len(stories) * len(contexts)
+    completed_assessments = 0
+
     print(f"\nSemantic analysis: {len(stories)} stories x {len(contexts)} change requests")
     assessments = []
     for cr in contexts:
@@ -418,6 +421,21 @@ def analyze_semantic_relevance(requirements: list, jira_issues: list, batch_size
             assessment = _assess_pair(cr, issue, role, boundary_ids, valid_ids, story_statements,
                                       cr_structure[cr["change_request_id"]])
             assessments.append(assessment)
+            completed_assessments += 1
+
+            message = (
+                f"Completed assessment {completed_assessments} of {total_assessments}: "
+                f"{assessment['assessment_id']} — {assessment['classification']}"
+            )
             print(f"  {assessment['assessment_id']}: {assessment['classification']} "
                   f"(model: {assessment['llm_classification']}, source: {assessment['classification_source']})")
+
+            if progress_callback:
+                progress_callback({
+                    "stage": "impact_analysis",
+                    "message": message,
+                    "completed": completed_assessments,
+                    "total": total_assessments,
+                })
+
     return assessments

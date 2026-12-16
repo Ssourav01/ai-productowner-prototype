@@ -75,7 +75,29 @@ def _summary(change_analysis, changes, proposals, validation):
     }
 
 
-def run_analysis_pipeline(document_path: str, jira_issues: list = None, output_dir=None) -> dict:
+def _report_progress(callback, stage, message, percent, completed=None, total=None):
+    if callback is None:
+        return
+
+    event = {
+        "stage": stage,
+        "message": message,
+        "percent": max(0, min(100, int(percent))),
+    }
+    if completed is not None:
+        event["completed"] = completed
+    if total is not None:
+        event["total"] = total
+
+    try:
+        callback(event)
+    except Exception as exc:
+        # A display/progress callback must never interrupt the actual analysis.
+        print(f"Progress display warning: {exc}")
+
+
+def run_analysis_pipeline(document_path: str, jira_issues: list = None, output_dir=None,
+                          progress_callback=None) -> dict:
     """Run the analysis. `jira_issues` (already processed Jira data) and `output_dir` exist for tests."""
     source = Path(document_path)
     if not source.is_file():
@@ -90,30 +112,64 @@ def run_analysis_pipeline(document_path: str, jira_issues: list = None, output_d
     stage = "start"
     try:
         stage = "document_extraction"
+        _report_progress(progress_callback, stage, "Reading the requirements document...", 2)
         document_text = extract_document_text(str(source))
+
         stage = "requirement_extraction"
+        _report_progress(progress_callback, stage, "Extracting requirements from the document...", 10)
         requirements = extract_requirements(document_text)
         if not requirements:
             raise ValueError("No requirements were extracted; analysis stopped.")
+
         stage = "jira_fetch"
+        _report_progress(progress_callback, stage, "Retrieving Jira issues...", 20)
         issues = jira_issues if jira_issues is not None else get_project_issues()
         if not issues:
             raise ValueError("No Jira issues were returned; analysis stopped.")
+
         alias_map = build_alias_map(requirements, issues)
+
         stage = "impact_analysis"
-        change_analysis = detect_changes(requirements, issues, alias_map=alias_map)
+        _report_progress(progress_callback, stage, "Starting story impact assessments...", 25)
+
+        def report_semantic_progress(event):
+            completed = event.get("completed", 0)
+            total = event.get("total", 0)
+            fraction = completed / total if total else 0
+            percent = 25 + 35 * fraction
+            _report_progress(
+                progress_callback,
+                "impact_analysis",
+                event.get("message", "Assessing story impacts..."),
+                percent,
+                completed,
+                total,
+            )
+
+        change_analysis = detect_changes(
+            requirements, issues, alias_map=alias_map,
+            progress_callback=report_semantic_progress
+        )
+
         stage = "dependency_analysis"
+        _report_progress(progress_callback, stage, "Analyzing dependencies...", 65)
         dependency_analysis = analyze_dependencies(change_analysis, issues)
         changes = analyze_dependency_changes(requirements, issues, alias_map=alias_map)
         dependency_analysis["changes"] = changes
         new_dependencies = changes["proposed_new_dependencies"]
         all_changes = (changes["proposed_new_dependencies"] + changes["proposed_conditional_dependencies"]
                        + changes["proposed_removed_dependencies"] + changes["awaiting_clarification"])
+
         stage = "missing_story_analysis"
+        _report_progress(progress_callback, stage, "Checking for missing stories...", 75)
         missing_stories = identify_missing_stories(requirements, issues, all_changes, change_analysis, alias_map)
+
         stage = "story_proposals"
+        _report_progress(progress_callback, stage, "Generating proposed stories...", 85)
         proposals = generate_story_proposals(requirements, issues, change_analysis, missing_stories, all_changes)
+
         stage = "validation"
+        _report_progress(progress_callback, stage, "Validating the analysis results...", 95)
         validation = validate_analysis(requirements, issues, change_analysis, dependency_analysis,
                                        new_dependencies, missing_stories, proposals)
         result = dict(header)
@@ -140,8 +196,16 @@ def run_analysis_pipeline(document_path: str, jira_issues: list = None, output_d
                        "failed_stage": stage, "error_type": type(exc).__name__, "error": str(exc),
                        "validation": {"is_valid": False, "status": STATUS_ANALYSIS_FAILED,
                                       "errors": [f"{stage}: {exc}"], "warnings": [], "review_items": []}})
+    if result.get("status") == STATUS_ANALYSIS_FAILED:
+        _report_progress(
+            progress_callback, stage,
+            f"Analysis stopped during {stage}: {result.get('error', 'Unknown error')}", 100
+        )
+    else:
+        _report_progress(progress_callback, "complete", "Analysis completed successfully.", 100)
+
     payload = _serialisable(result)
-    destination = out_dir / f"analysis_result_{run_id}.json"
+    destination = out_dir / f"analysis_result_{run_id}.json" 
     _atomic_json_write(payload, destination)
     _atomic_json_write(payload, out_dir / "analysis_result.json")
     result["output_file"] = str(destination)
